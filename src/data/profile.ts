@@ -236,7 +236,6 @@ export const softSkills: string[] = [
   'Responsabilidad',
   'Organización y puntualidad',
   'Minuciosidad',
-  'Carné B y vehículo propio',
 ];
 
 export const languages: Language[] = [

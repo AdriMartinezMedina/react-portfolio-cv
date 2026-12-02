@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { coreStack, experience } from '../data/profile';
 import type { Experience } from '../types';
 import { duration, formatMonths, formatRange, initials, jobId, monthsBetween } from '../utils';
@@ -146,6 +146,13 @@ export function ExperienceSection() {
   const [active, setActive] = useState<string | null>(null);
   const [tech, setTech] = useState<string | null>(null);
   const matching = sorted.filter((j) => usesTech(j, tech)).length;
+
+  // Otras secciones (p. ej. Habilidades) pueden pedir que se resalte una tecnología
+  useEffect(() => {
+    const onFilter = (e: Event) => setTech((e as CustomEvent<string>).detail);
+    window.addEventListener('xp:filter', onFilter);
+    return () => window.removeEventListener('xp:filter', onFilter);
+  }, []);
 
   return (
     <Section

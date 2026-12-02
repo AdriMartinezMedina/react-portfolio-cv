@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { coreStack, experience, languages, skills, softSkills } from '../data/profile';
 import type { CoreTech } from '../types';
+import { formatMonths } from '../utils';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
@@ -24,13 +25,34 @@ function usedAt(item: string): string[] {
   ];
 }
 
-/** Convierte el nivel de idioma en un porcentaje para la barra. */
-function levelPercent(level: string): number {
+const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const CEFR_NAME: Record<string, string> = {
+  A1: 'Básico',
+  A2: 'Elemental',
+  B1: 'Intermedio',
+  B2: 'Intermedio alto',
+  C1: 'Avanzado',
+  C2: 'Maestría',
+};
+
+/** Nivel de idioma en la escala del MCER: cuántos tramos se rellenan y cómo se describe. */
+function cefr(level: string): { filled: number; label: string } {
   const l = level.toLowerCase();
-  if (l.includes('nativ') || l.includes('bilingüe')) return 100;
-  const map: Record<string, number> = { c2: 95, c1: 85, b2: 70, b1: 55, a2: 35, a1: 20 };
-  const code = Object.keys(map).find((k) => l.includes(k));
-  return code ? map[code] : 50;
+  if (l.includes('nativ') || l.includes('bilingüe')) return { filled: CEFR.length, label: 'Lengua materna' };
+  const i = CEFR.findIndex((c) => l.includes(c.toLowerCase()));
+  return i >= 0 ? { filled: i + 1, label: CEFR_NAME[CEFR[i]] } : { filled: 3, label: level };
+}
+
+/** Separa el texto entre paréntesis: 'Office (Word, Excel)' -> ['Office', 'Word, Excel']. */
+function splitParen(item: string): [string, string | undefined] {
+  const m = item.match(/^(.*?)\s*\((.*)\)$/);
+  return m ? [m[1], m[2]] : [item, undefined];
+}
+
+/** Lleva a la sección de experiencia resaltando los puestos con esta tecnología. */
+function showInExperience(tech: string) {
+  window.dispatchEvent(new CustomEvent('xp:filter', { detail: tech }));
+  document.getElementById('experiencia')?.scrollIntoView({ behavior: 'smooth' });
 }
 
 /** Texto oscuro o claro según lo claro que sea el color de fondo. */
@@ -50,19 +72,31 @@ function usage(tech: CoreTech) {
   const to = jobs.some((j) => !j.end)
     ? 'actualidad'
     : jobs.map((j) => j.end as string).sort().at(-1)!.slice(0, 4);
+  // Meses con esta tecnología, sin contar dos veces los solapes entre empleos
+  const months = new Set<number>();
+  const toM = (ym: string) => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7)) - 1;
+  const now = new Date();
+  jobs.forEach((j) => {
+    const end = j.end ? toM(j.end) : now.getFullYear() * 12 + now.getMonth();
+    for (let m = toM(j.start); m <= end; m++) months.add(m);
+  });
   return {
     period: from === to ? from : `${from} — ${to}`,
     companies: [...new Set(jobs.map((j) => j.company))],
+    months: months.size,
   };
 }
 
 export function SkillsSection() {
   const [query, setQuery] = useState('');
+  const [onlyPro, setOnlyPro] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const q = norm(query);
 
   const total = skills.reduce((n, g) => n + g.items.length, 0);
   const pro = useMemo(() => new Map(skills.flatMap((g) => g.items).map((i) => [i, usedAt(i)])), []);
+  const uses = useMemo(() => coreStack.map(usage), []);
+  const maxMonths = Math.max(1, ...uses.map((u) => u?.months ?? 0));
   const matches = q ? skills.reduce((n, g) => n + g.items.filter((i) => norm(i).includes(q)).length, 0) : 0;
 
   // Atajo: "/" lleva al buscador (si no se está escribiendo en otro campo)
@@ -91,7 +125,7 @@ export function SkillsSection() {
           </Reveal>
           <div className="stack-grid">
             {coreStack.map((tech, i) => {
-              const use = usage(tech);
+              const use = uses[i];
               return (
                 <Reveal
                   as="article"
@@ -110,14 +144,30 @@ export function SkillsSection() {
                     </div>
                   </div>
                   {use && (
-                    <div className="stack-card__used">
-                      <small>Usado en</small>
-                      <ul>
-                        {use.companies.map((c) => (
-                          <li key={c}>{c}</li>
-                        ))}
-                      </ul>
-                    </div>
+                    <>
+                      <div className="stack-card__time">
+                        <strong>{formatMonths(use.months)}</strong>
+                        <small>de experiencia profesional</small>
+                        <span className="stack-card__meter" aria-hidden="true">
+                          <span style={{ width: `${(use.months / maxMonths) * 100}%` }} />
+                        </span>
+                      </div>
+                      <div className="stack-card__used">
+                        <small>Usado en</small>
+                        <ul>
+                          {use.companies.map((c) => (
+                            <li key={c}>{c}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <button
+                        type="button"
+                        className="stack-card__go no-print"
+                        onClick={() => showInExperience(tech.match[0])}
+                      >
+                        Ver puestos <Icon name="arrow" size={14} />
+                      </button>
+                    </>
                   )}
                 </Reveal>
               );
@@ -157,19 +207,28 @@ export function SkillsSection() {
               : `Sin coincidencias para «${query.trim()}»`
             : 'Escribe para resaltar dónde aparece'}
         </p>
-        <span className="skills-legend">
-          <span className="pro-dot" aria-hidden="true" /> Usada en un trabajo
-        </span>
+        <button
+          type="button"
+          className={`skills-legend ${onlyPro ? 'is-on' : ''}`}
+          aria-pressed={onlyPro}
+          onClick={() => setOnlyPro((v) => !v)}
+          title="Resaltar solo las tecnologías que he usado en un trabajo"
+        >
+          <span className="pro-dot" aria-hidden="true" /> Solo las usadas en un trabajo
+          <span className="skills-legend__switch" aria-hidden="true" />
+        </button>
       </Reveal>
 
       <div className="skills-masonry">
         {skills.map((group, i) => {
           const groupHits = q ? group.items.filter((item) => norm(item).includes(q)).length : 0;
+          const groupPro = group.items.filter((item) => (pro.get(item) ?? []).length > 0).length;
+          const groupDim = (q && groupHits === 0) || (onlyPro && groupPro === 0);
           return (
             <Reveal
               as="article"
               key={group.category}
-              className={`card skill-card ${q && groupHits === 0 ? 'is-dim' : ''}`}
+              className={`card skill-card ${groupDim ? 'is-dim' : ''}`}
               delay={(i % 3) * 90}
             >
               <header className="skill-card__head">
@@ -182,14 +241,22 @@ export function SkillsSection() {
               <div className="tags">
                 {group.items.map((item) => {
                   const companies = pro.get(item) ?? [];
-                  const state = q ? (norm(item).includes(q) ? 'is-match' : 'is-dim') : '';
+                  const [main, sub] = splitParen(item);
+                  const state = q
+                    ? norm(item).includes(q)
+                      ? 'is-match'
+                      : 'is-dim'
+                    : onlyPro && companies.length === 0
+                      ? 'is-dim'
+                      : '';
                   return (
                     <span
                       key={item}
                       className={`tag tag--lg ${companies.length ? 'tag--pro' : ''} ${state}`}
                       title={companies.length ? `Usada en: ${companies.join(', ')}` : undefined}
                     >
-                      {item}
+                      {main}
+                      {sub && <small className="tag__sub">{sub}</small>}
                       {companies.length > 0 && <span className="sr-only"> (usada en {companies.join(', ')})</span>}
                     </span>
                   );
@@ -224,19 +291,30 @@ export function SkillsSection() {
                 <Icon name="globe" size={20} />
               </span>
               <h3>Idiomas</h3>
+              <span className="lang-scale">Escala MCER</span>
             </header>
             <ul className="lang-list">
-              {languages.map((l) => (
-                <li key={l.name}>
-                  <div className="lang-list__row">
-                    <span>{l.name}</span>
-                    <span className="lang-list__level">{l.level}</span>
-                  </div>
-                  <span className="bar" aria-hidden="true">
-                    <span style={{ width: `${levelPercent(l.level)}%` }} />
-                  </span>
-                </li>
-              ))}
+              {languages.map((l) => {
+                const lv = cefr(l.level);
+                return (
+                  <li key={l.name}>
+                    <div className="lang-list__row">
+                      <span>{l.name}</span>
+                      <span className="lang-list__level">
+                        {l.level}
+                        {lv.label !== l.level && <small> · {lv.label}</small>}
+                      </span>
+                    </div>
+                    <span className="cefr" aria-hidden="true">
+                      {CEFR.map((c, k) => (
+                        <span key={c} className={k < lv.filled ? 'is-on' : ''} style={{ '--k': k } as CSSProperties}>
+                          {c}
+                        </span>
+                      ))}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
           </Reveal>
         )}
