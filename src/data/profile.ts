@@ -1,91 +1,161 @@
 /**
  * ✏️  EDITA ESTE ARCHIVO CON TUS DATOS.
  * Todo el contenido de CV de la web sale de aquí.
+ *
+ * ⚠️  La web es pública: no añadas datos como domicilio o fecha de nacimiento.
  */
 import type {
+  Award,
   Certification,
   Education,
   Experience,
   Language,
   Profile,
+  Recommendation,
   SkillGroup,
 } from '../types';
 
 export const profile: Profile = {
-  name: 'Tu Nombre Apellido',
-  role: 'Desarrollador/a Frontend',
-  location: 'Madrid, España',
-  email: 'tu.email@ejemplo.com',
-  phone: '+34 600 000 000',
-  avatar: '', // p. ej. '/avatar.jpg' (pon la imagen en la carpeta /public)
+  name: 'Adrián Martínez Medina',
+  role: 'Desarrollador de software',
+  location: 'Palma de Mallorca, España',
+  email: 'amartinezmedina21@gmail.com',
+  phone: '', // p. ej. '+34 600 000 000' (se mostrará públicamente)
+  avatar: '/avatar.jpg',
   tagline:
-    'Construyo interfaces web rápidas, accesibles y cuidadas al detalle con React y TypeScript.',
+    'Programador todoterreno: desarrollo webs y aplicaciones con Java, PHP, .NET y JavaScript.',
   about: [
-    'Soy desarrollador/a web con pasión por crear productos digitales útiles y bien hechos. Me muevo con soltura en todo el ciclo de desarrollo frontend: desde la maquetación y el diseño de componentes hasta la integración con APIs y el despliegue.',
-    'Me gusta aprender continuamente, trabajar en equipo y escribir código limpio y mantenible. En esta web puedes ver mi trayectoria y proyectos reales que he desarrollado.',
+    'Soy desarrollador de software con más de 5 años de experiencia profesional en empresas de Mallorca, trabajando tanto en proyectos web como en aplicaciones. Me considero un programador todoterreno: he desarrollado con Java, PHP, .NET/C# y JavaScript, y con frameworks y CMS como Laravel, WordPress, OctoberCMS o PrestaShop.',
+    'Me formé como Técnico Superior en Administración de Sistemas Informáticos en Red y en Programación de Sistemas Informáticos (FP Dual), además de cursar varios años de Ingeniería Informática en la UIB.',
+    'Me considero una persona formal, aplicada y comprometida con el trabajo, autodidacta y en constante formación. Disfruto resolviendo problemas y trabajando en equipo.',
   ],
-  cvPdf: '', // p. ej. '/cv.pdf' (pon el PDF en la carpeta /public)
-  availability: 'Disponible para nuevas oportunidades',
+  cvPdf: '', // vacío: el botón "Descargar CV" genera un PDF desde la propia web
+  availability: 'Disponibilidad inmediata',
   socials: [
     { label: 'GitHub', url: 'https://github.com/AdriMartinezMedina', icon: 'github' },
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/tu-usuario', icon: 'linkedin' },
-    { label: 'Email', url: 'mailto:tu.email@ejemplo.com', icon: 'mail' },
+    { label: 'Email', url: 'mailto:amartinezmedina21@gmail.com', icon: 'mail' },
   ],
 };
 
 export const experience: Experience[] = [
   {
-    company: 'Empresa Actual S.L.',
-    role: 'Desarrollador/a Frontend',
-    start: '2024-03',
-    location: 'Madrid (híbrido)',
+    company: 'Grupo Dynasoft',
+    role: 'Desarrollador de software',
+    start: '2026-06',
+    end: '2026-11',
+    location: 'Sant Joan, Mallorca',
     description:
-      'Desarrollo y mantenimiento de aplicaciones web para clientes del sector retail.',
-    achievements: [
-      'Migración de una aplicación legacy a React + TypeScript, reduciendo errores en producción un 40%.',
-      'Creación de una librería de componentes reutilizables usada en 5 proyectos.',
-    ],
-    tech: ['React', 'TypeScript', 'Vite', 'REST APIs'],
+      'Desarrollo de software con .NET, C#, JavaScript, PHP, HTML y CSS, entre otras tecnologías.',
+    tech: ['.NET', 'C#', 'JavaScript', 'PHP', 'HTML', 'CSS'],
   },
   {
-    company: 'Agencia Digital',
-    role: 'Desarrollador/a Web Junior',
-    start: '2022-09',
-    end: '2024-02',
-    location: 'Remoto',
-    description: 'Maquetación y desarrollo de webs corporativas y landing pages.',
-    achievements: ['Más de 15 webs entregadas en plazo con puntuaciones Lighthouse > 90.'],
-    tech: ['HTML', 'CSS', 'JavaScript', 'WordPress'],
+    company: 'Travel Compositor',
+    role: 'Desarrollador de software',
+    start: '2025-10',
+    end: '2026-05',
+    location: 'Palma de Mallorca',
+  },
+  {
+    company: 'Soft Line Informática',
+    role: 'Programador de aplicaciones',
+    start: '2021-08',
+    end: '2025-11',
+    location: 'Palma de Mallorca',
+    description:
+      'Desarrollo en Java y PHP de las aplicaciones que la empresa suministra a sus clientes, así como correcciones y mantenimiento de dichas aplicaciones.',
+    tech: ['Java', 'PHP'],
+  },
+  {
+    company: 'Refineria Web',
+    role: 'Desarrollador web (prácticas)',
+    start: '2021-03',
+    end: '2021-05',
+    location: 'Palma de Mallorca',
+    description:
+      'Prácticas en el equipo de desarrollo, trabajando tanto en frontend como en backend con distintos frameworks y CMS.',
+    achievements: [
+      'Desarrollo de webs como Dentizon, Redivins o Marabans, entre otras.',
+      'Maquetación con un framework propio basado en Bootstrap.',
+      'Integraciones con OctoberCMS y gestión de contenidos en webs WordPress.',
+    ],
+    tech: ['Laravel', 'OctoberCMS', 'PrestaShop', 'WordPress', 'PHP', 'JavaScript', 'jQuery', 'Bootstrap', 'SCSS'],
   },
 ];
 
 export const education: Education[] = [
   {
-    title: 'CFGS Desarrollo de Aplicaciones Web',
-    center: 'IES Ejemplo',
-    start: '2020-09',
-    end: '2022-06',
-    description: 'Proyecto final: plataforma de reservas con React y Node.js.',
+    title: 'FP Superior Dual — Programación de Sistemas Informáticos (IFCT0609)',
+    center: 'Escola Mallorquina (SOIB)',
+    start: '2021-08',
+    end: '2022-03',
+  },
+  {
+    title: 'Técnico Superior en Administración de Sistemas Informáticos en Red',
+    center: 'Sant Josep Obrer',
+    start: '2019-09',
+    end: '2021-03',
   },
 ];
 
-export const certifications: Certification[] = [
+export const certifications: Certification[] = [];
+
+export const awards: Award[] = [
   {
-    name: 'Curso de React avanzado',
-    issuer: 'Plataforma de formación',
-    date: '2023-05',
-    url: '',
+    title: '3er puesto en el concurso EUREKA',
+    issuer: 'PalmaActiva',
+    date: '2021-11',
+    description: 'Tercer premio en el concurso EUREKA, que consistía en la creación de un proyecto empresarial.',
+  },
+];
+
+export const recommendations: Recommendation[] = [
+  {
+    author: 'Rebeca Pérez',
+    role: 'Consultora IT',
+    company: 'Refineria Web',
+    text: 'Durante ese tiempo no solo mostró una actitud proactiva centrada en mejorar sus habilidades, sino también una gran resiliencia en la solución de conflictos. Adrián Martínez siempre ha manifestado su preocupación por mejorar, capacitarse y actualizar sus conocimientos.',
   },
 ];
 
 export const skills: SkillGroup[] = [
-  { category: 'Frontend', items: ['React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Vite'] },
-  { category: 'Backend', items: ['Node.js', 'Express', 'REST APIs'] },
-  { category: 'Herramientas', items: ['Git', 'GitHub', 'VS Code', 'Figma', 'npm'] },
-  { category: 'Otras', items: ['Diseño responsive', 'Accesibilidad', 'Metodologías ágiles'] },
+  {
+    category: 'Lenguajes',
+    items: ['Java', 'PHP', 'C#', 'JavaScript', 'HTML', 'CSS', 'SCSS / SASS', 'Kotlin (nociones)'],
+  },
+  {
+    category: 'Frameworks y CMS',
+    items: ['.NET', 'Laravel', 'WordPress', 'OctoberCMS', 'PrestaShop', 'jQuery', 'Bootstrap', 'WinDev'],
+  },
+  { category: 'Bases de datos', items: ['MySQL', 'SQL', 'Oracle', 'PostgreSQL'] },
+  {
+    category: 'Herramientas',
+    items: ['Git', 'GitFlow', 'GitHub', 'Sourcetree', 'Subversion', 'Maven', 'Gradle', 'TomEE', 'XAMPP / WAMP / MAMP', 'Linux', 'Codex'],
+  },
+  {
+    category: 'Entornos de desarrollo',
+    items: ['IntelliJ', 'Eclipse', 'NetBeans', 'Visual Studio', 'VS Code', 'PyCharm'],
+  },
+  {
+    category: 'Ofimática',
+    items: ['Microsoft Office (Word, Excel, PowerPoint)', 'Google Workspace (Gmail, Drive, Forms)'],
+  },
+  {
+    category: 'Competencias personales',
+    items: [
+      'Resolución de problemas',
+      'Trabajo en equipo',
+      'Autoaprendizaje',
+      'Gestión del tiempo',
+      'Responsabilidad',
+      'Organización y puntualidad',
+      'Minuciosidad',
+      'Carné B y vehículo propio',
+    ],
+  },
 ];
 
 export const languages: Language[] = [
   { name: 'Español', level: 'Nativo' },
+  { name: 'Catalán', level: 'Nativo' },
   { name: 'Inglés', level: 'B2' },
 ];

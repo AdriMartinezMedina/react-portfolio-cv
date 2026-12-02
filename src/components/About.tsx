@@ -15,7 +15,7 @@ export function About() {
   const years = yearsOfExperience();
   const stats = [
     { value: years > 0 ? `${years}+` : '<1', label: years === 1 ? 'año de experiencia' : 'años de experiencia' },
-    { value: projects.length, label: 'proyectos' },
+    { value: projects.length, label: projects.length === 1 ? 'proyecto' : 'proyectos' },
     { value: languages.length, label: 'idiomas' },
   ];
 

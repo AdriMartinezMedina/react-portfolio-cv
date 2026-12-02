@@ -583,6 +583,34 @@ img {
   flex-direction: column;
 }
 
+/* Recomendaciones */
+.quote {
+  margin: 0;
+  position: relative;
+  padding-left: 3.25rem;
+}
+
+.quote::before {
+  content: '“';
+  position: absolute;
+  left: 1.1rem;
+  top: 0.4rem;
+  font-size: 4rem;
+  line-height: 1;
+  font-family: Georgia, serif;
+  color: var(--primary);
+}
+
+.quote blockquote {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.quote figcaption strong {
+  display: block;
+}
+
 /* Idiomas */
 .lang-list {
   list-style: none;

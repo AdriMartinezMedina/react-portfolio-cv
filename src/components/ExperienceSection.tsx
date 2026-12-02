@@ -24,7 +24,7 @@ export function ExperienceSection() {
                   <small>{duration(job.start, job.end)}</small>
                 </div>
               </div>
-              <p>{job.description}</p>
+              {job.description && <p>{job.description}</p>}
               {job.achievements && job.achievements.length > 0 && (
                 <ul className="list">
                   {job.achievements.map((a) => (

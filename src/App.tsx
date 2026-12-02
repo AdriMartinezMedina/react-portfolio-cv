@@ -5,6 +5,7 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
+import { Recommendations } from './components/Recommendations';
 import { SkillsSection } from './components/SkillsSection';
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
         <Hero />
         <About />
         <ExperienceSection />
+        <Recommendations />
         <EducationSection />
         <SkillsSection />
         <ProjectsSection />

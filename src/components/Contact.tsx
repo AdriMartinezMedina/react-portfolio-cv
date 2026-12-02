@@ -4,7 +4,7 @@ import { Section } from './Section';
 
 export function Contact() {
   return (
-    <Section id="contacto" title="Contacto" subtitle="¿Hablamos? Estaré encantado/a de conocer tu proyecto o tu equipo.">
+    <Section id="contacto" title="Contacto" subtitle="¿Hablamos? Estaré encantado de conocer tu proyecto o tu equipo.">
       <div className="card contact">
         <a href={`mailto:${profile.email}`} className="btn btn--primary btn--lg">
           <Icon name="mail" /> {profile.email}

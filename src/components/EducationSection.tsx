@@ -1,4 +1,4 @@
-import { certifications, education } from '../data/profile';
+import { awards, certifications, education } from '../data/profile';
 import { formatDate, formatRange } from '../utils';
 import { Icon } from './Icon';
 import { Section } from './Section';
@@ -34,6 +34,25 @@ export function EducationSection() {
                     <Icon name="external" size={16} />
                   </a>
                 )}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {awards.length > 0 && (
+        <>
+          <h3 className="subheading">Premios y distinciones</h3>
+          <ul className="cert-list">
+            {awards.map((a) => (
+              <li key={`${a.title}-${a.date}`} className="card cert">
+                <div>
+                  <strong>🏆 {a.title}</strong>
+                  <span className="muted small">
+                    {a.issuer} · {formatDate(a.date)}
+                  </span>
+                  {a.description && <span className="small">{a.description}</span>}
+                </div>
               </li>
             ))}
           </ul>

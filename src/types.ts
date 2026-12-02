@@ -33,7 +33,7 @@ export interface Experience {
   /** Formato 'AAAA-MM'. Omítelo si es tu trabajo actual. */
   end?: string;
   location?: string;
-  description: string;
+  description?: string;
   achievements?: string[];
   tech?: string[];
 }
@@ -61,6 +61,21 @@ export interface Certification {
   issuer: string;
   date: string;
   url?: string;
+}
+
+export interface Award {
+  title: string;
+  issuer: string;
+  /** Formato 'AAAA-MM' */
+  date: string;
+  description?: string;
+}
+
+export interface Recommendation {
+  author: string;
+  role: string;
+  company?: string;
+  text: string;
 }
 
 export type ProjectStatus = 'completado' | 'en desarrollo';
