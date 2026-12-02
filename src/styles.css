@@ -4594,6 +4594,73 @@ button.skills-legend.is-on {
   translate: -50% 0;
 }
 
+/* Borrador guardado */
+.contact-form__draft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--success);
+}
+
+.contact-form__draft button {
+  margin-left: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.contact-form__draft button:hover {
+  color: var(--text);
+}
+
+/* Guardar el contacto (.vcf) */
+.vcard {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+  padding: 0.8rem 1rem 0.8rem 0.85rem;
+  border: 1px dashed color-mix(in srgb, var(--primary) 50%, var(--border));
+  border-radius: 14px;
+  color: var(--text);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.vcard:hover {
+  border-style: solid;
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  text-decoration: none;
+}
+
+.vcard__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.vcard__text small {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.vcard > svg {
+  flex: none;
+  color: var(--primary);
+  transition: translate 0.2s;
+}
+
+.vcard:hover > svg {
+  translate: 0 2px;
+}
+
 /* Solo para lectores de pantalla */
 .sr-only {
   position: absolute;

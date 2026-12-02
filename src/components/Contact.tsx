@@ -51,7 +51,53 @@ const reasons: Reason[] = [
 
 const MAX_MESSAGE = 1500;
 const MIN_MESSAGE = 10;
-const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
+const DRAFT_KEY = 'portfolio:contact-draft';
+
+interface Draft {
+  name?: string;
+  company?: string;
+  reasonId?: string;
+  message?: string;
+}
+
+function loadDraft(): Draft {
+  try {
+    return JSON.parse(localStorage.getItem(DRAFT_KEY) ?? '{}') as Draft;
+  } catch {
+    return {};
+  }
+}
+
+/** Tarjeta de contacto (vCard) para guardarme en la agenda del móvil o del correo. */
+function vCard(): string {
+  const [first, ...rest] = profile.name.split(/\s+/);
+  const city = profile.location.split(',')[0];
+  const country = profile.location.split(',').slice(1).join(',').trim();
+  const site = typeof window !== 'undefined' ? window.location.href.split('#')[0] : '';
+  return [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    `N:${rest.join(' ')};${first};;;`,
+    `FN:${profile.name}`,
+    `TITLE:${profile.role}`,
+    `EMAIL;TYPE=INTERNET:${profile.email}`,
+    profile.phone && `TEL;TYPE=CELL:${profile.phone.replace(/\s/g, '')}`,
+    `ADR;TYPE=WORK:;;;${city};;;${country}`,
+    site && `URL:${site}`,
+    ...profile.socials.filter((s) => s.icon !== 'mail').map((s) => `URL;TYPE=${s.label}:${s.url}`),
+    'END:VCARD',
+  ]
+    .filter(Boolean)
+    .join('\r\n');
+}
+
+const vcardFile = `${profile.name
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[̀-ͯ]/g, '')
+  .replace(/\s+/g, '-')}.vcf`;
+
+const isMac =typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
 interface Method {
   icon: IconName;
@@ -233,10 +279,34 @@ function ContactInfo() {
 type Errors = Partial<Record<'name' | 'message', string>>;
 
 function MessageForm() {
-  const [name, setName] = useState('');
-  const [company, setCompany] = useState('');
-  const [reasonId, setReasonId] = useState(reasons[0].id);
-  const [message, setMessage] = useState('');
+  const [draft] = useState(loadDraft);
+  const [name, setName] = useState(draft.name ?? '');
+  const [company, setCompany] = useState(draft.company ?? '');
+  const [reasonId, setReasonId] = useState(
+    reasons.some((r) => r.id === draft.reasonId) ? draft.reasonId! : reasons[0].id,
+  );
+  const [message, setMessage] = useState(draft.message ?? '');
+  const hasDraft = !!(name.trim() || company.trim() || message.trim());
+
+  // Borrador en este navegador: si se sale de la página, lo escrito no se pierde
+  useEffect(() => {
+    try {
+      if (hasDraft) localStorage.setItem(DRAFT_KEY, JSON.stringify({ name, company, reasonId, message }));
+      else localStorage.removeItem(DRAFT_KEY);
+    } catch {
+      /* almacenamiento no disponible (modo privado, etc.) */
+    }
+  }, [name, company, reasonId, message, hasDraft]);
+
+  const discardDraft = () => {
+    setName('');
+    setCompany('');
+    setMessage('');
+    setReasonId(reasons[0].id);
+    setErrors({});
+    setTried(false);
+    setSent(false);
+  };
   const [errors, setErrors] = useState<Errors>({});
   const [tried, setTried] = useState(false);
   const [sent, setSent] = useState(false);
@@ -303,7 +373,16 @@ function MessageForm() {
     <form className="card contact-form" onSubmit={submit} noValidate>
       <div className="contact-form__head">
         <h3>Envíame un mensaje</h3>
-        <span className="contact-form__step">Tarda menos de un minuto</span>
+        {hasDraft ? (
+          <span className="contact-form__draft" aria-live="polite">
+            <Icon name="check" size={13} /> Borrador guardado
+            <button type="button" onClick={discardDraft}>
+              Descartar
+            </button>
+          </span>
+        ) : (
+          <span className="contact-form__step">Tarda menos de un minuto</span>
+        )}
       </div>
 
       <div className="field-row">
@@ -477,6 +556,21 @@ export function Contact() {
           </ul>
 
           <ContactInfo />
+
+          <a
+            href={`data:text/vcard;charset=utf-8,${encodeURIComponent(vCard())}`}
+            download={vcardFile}
+            className="vcard no-print"
+          >
+            <span className="icon-tile icon-tile--soft" aria-hidden="true">
+              <Icon name="users" size={18} />
+            </span>
+            <span className="vcard__text">
+              <strong>Guardar mi contacto</strong>
+              <small>Descarga una tarjeta .vcf con mi email, teléfono y perfiles para tu agenda</small>
+            </span>
+            <Icon name="download" size={18} />
+          </a>
         </div>
 
         <MessageForm />
