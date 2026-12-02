@@ -25,9 +25,38 @@ export const profile: Profile = {
   tagline:
     'Programador todoterreno: desarrollo webs y aplicaciones con Java, Kotlin, PHP, .NET y JavaScript.',
   about: [
-    'Soy desarrollador de software con más de 5 años de experiencia profesional en empresas de Mallorca, trabajando tanto en proyectos web como en aplicaciones. Me considero un programador todoterreno: he desarrollado con Java, Kotlin, PHP, .NET/C# y JavaScript, y con frameworks y CMS como Laravel, WordPress, OctoberCMS o PrestaShop.',
-    'Me formé como Técnico Superior en Administración de Sistemas Informáticos en Red y en Programación de Sistemas Informáticos (FP Dual), además de cursar dos años de Ingeniería Informática en la UIB.',
-    'Me considero una persona formal, aplicada y comprometida con el trabajo, autodidacta y en constante formación. Disfruto resolviendo problemas y trabajando en equipo.',
+    'Soy desarrollador de software con **más de 5 años de experiencia** en empresas de Mallorca, creando tanto **webs como aplicaciones** de principio a fin.',
+    'Me considero un programador todoterreno: he trabajado con **Java, Kotlin, PHP, .NET/C# y JavaScript**, y con frameworks y CMS como Laravel, WordPress, OctoberCMS o PrestaShop. En mi última etapa he desarrollado software full stack para el sector turístico, incluido un motor de búsqueda y reservas con inteligencia artificial.',
+    'Me formé como Técnico Superior en Administración de Sistemas Informáticos en Red y en Programación de Sistemas Informáticos (FP Dual), además de cursar dos años de Ingeniería Informática en la UIB. Soy una persona formal, comprometida y **en constante formación**.',
+  ],
+  facts: [
+    { icon: 'location', label: 'Ubicación', value: 'Palma de Mallorca' },
+    { icon: 'briefcase', label: 'Disponibilidad', value: 'Inmediata' },
+    { icon: 'globe', label: 'Idiomas', value: 'Español, catalán, inglés B2' },
+    { icon: 'cap', label: 'Formación', value: 'CFGS ASIR · FP Dual Programación' },
+    { icon: 'car', label: 'Movilidad', value: 'Carné B y vehículo propio' },
+  ],
+  highlights: [
+    {
+      icon: 'code',
+      title: 'Todoterreno',
+      text: 'Desarrollo webs y aplicaciones, en frontend y backend, adaptándome al lenguaje y al framework de cada proyecto.',
+    },
+    {
+      icon: 'book',
+      title: 'Autodidacta',
+      text: 'Aprendo de forma continua y me pongo al día rápido con nuevas tecnologías y herramientas.',
+    },
+    {
+      icon: 'users',
+      title: 'Trabajo en equipo',
+      text: 'Acostumbrado al desarrollo colaborativo con Git y GitFlow y a una comunicación clara con equipo y clientes.',
+    },
+    {
+      icon: 'zap',
+      title: 'Resolutivo',
+      text: 'Afronto los problemas con método y minuciosidad hasta dar con la solución.',
+    },
   ],
   cvPdf: '', // vacío: el botón "Descargar CV" genera un PDF desde la propia web
   availability: 'Disponibilidad inmediata',

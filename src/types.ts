@@ -1,9 +1,36 @@
-export type IconName = 'github' | 'linkedin' | 'mail' | 'web' | 'x' | 'phone' | 'location';
+export type IconName =
+  | 'github'
+  | 'linkedin'
+  | 'mail'
+  | 'web'
+  | 'x'
+  | 'phone'
+  | 'location'
+  | 'code'
+  | 'briefcase'
+  | 'users'
+  | 'book'
+  | 'zap'
+  | 'car'
+  | 'cap'
+  | 'globe';
 
 export interface Social {
   label: string;
   url: string;
   icon: IconName;
+}
+
+export interface Fact {
+  icon: IconName;
+  label: string;
+  value: string;
+}
+
+export interface Highlight {
+  icon: IconName;
+  title: string;
+  text: string;
 }
 
 export interface Profile {
@@ -16,8 +43,15 @@ export interface Profile {
   avatar?: string;
   /** Frase corta que aparece bajo tu nombre. */
   tagline: string;
-  /** Párrafos de la sección "Sobre mí". */
+  /**
+   * Párrafos de la sección "Sobre mí". El primero se muestra como entradilla.
+   * Rodea texto con **dobles asteriscos** para resaltarlo.
+   */
   about: string[];
+  /** Datos rápidos de la tarjeta "En resumen". */
+  facts?: Fact[];
+  /** Tarjetas de "Lo que me define". */
+  highlights?: Highlight[];
   /** Ruta a tu CV en PDF dentro de /public, p. ej. '/cv.pdf'. Si no hay, el botón imprime la web. */
   cvPdf?: string;
   /** Texto de disponibilidad (p. ej. "Disponible para nuevas oportunidades"). Déjalo vacío para ocultarlo. */
