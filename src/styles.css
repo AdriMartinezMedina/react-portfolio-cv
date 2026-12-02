@@ -2135,28 +2135,6 @@ img {
   translate: 0 2px;
 }
 
-.letter__body {
-  margin-top: 1rem;
-  padding: 1.25rem 1.4rem;
-  border-radius: 12px;
-  border-left: 3px solid var(--primary);
-  background: color-mix(in srgb, var(--bg) 70%, transparent);
-  color: var(--muted);
-  font-size: 0.95rem;
-  animation: letter-in 0.3s ease;
-}
-
-.letter__body p {
-  margin: 0 0 0.85rem;
-}
-
-.letter__sign {
-  margin-bottom: 0 !important;
-  color: var(--text);
-  font-style: italic;
-  font-weight: 500;
-}
-
 @keyframes letter-in {
   from { opacity: 0; translate: 0 -6px; }
 }
@@ -2206,6 +2184,261 @@ img {
 
 .reco__box .check-list {
   font-size: 0.95rem;
+}
+
+/* Cabecera de la cita: comillas + tipo de documento */
+.quote__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.quote__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 50%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.quote__kind svg {
+  color: var(--primary);
+}
+
+/* Frase iluminada al señalar su punto destacado */
+.quote blockquote strong {
+  transition: background-size 0.3s, color 0.3s;
+}
+
+.quote blockquote[data-hl] strong {
+  color: color-mix(in srgb, var(--text) 55%, transparent);
+}
+
+.quote blockquote[data-hl='0'] strong:nth-of-type(1),
+.quote blockquote[data-hl='1'] strong:nth-of-type(2),
+.quote blockquote[data-hl='2'] strong:nth-of-type(3),
+.quote blockquote[data-hl='3'] strong:nth-of-type(4),
+.quote blockquote[data-hl='4'] strong:nth-of-type(5) {
+  color: var(--text);
+  background-size: 100% 100%;
+  background-position: 0 0;
+  border-radius: 4px;
+}
+
+.quote__avatar--sm {
+  width: 38px;
+  height: 38px;
+  font-size: 0.85rem;
+}
+
+/* Botón de la carta: cambia el texto al abrirla */
+.letter__close,
+.letter[open] .letter__open {
+  display: none;
+}
+
+.letter[open] .letter__close {
+  display: inline;
+}
+
+/* Carta con aspecto de documento */
+.letter__paper {
+  position: relative;
+  margin-top: 1.1rem;
+  padding: 1.5rem 1.6rem 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.6);
+  animation: letter-in 0.3s ease;
+}
+
+.letter__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.letter__kind {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.letter__paper p {
+  margin: 0 0 0.9rem;
+}
+
+.letter__quoted {
+  position: relative;
+  padding: 0.6rem 0.85rem;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--primary) 10%, var(--bg));
+  color: var(--text);
+}
+
+.letter__tag {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
+
+.letter__paper .letter__sign {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border);
+  font-style: normal;
+}
+
+.letter__sign > span:last-child {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.letter__sign strong {
+  color: var(--text);
+}
+
+.letter__sign small {
+  color: var(--muted);
+}
+
+/* Columna de contexto: ocupa toda la altura de la cita */
+.reco {
+  align-items: stretch;
+}
+
+.reco__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Con la carta abierta la columna no se estira hasta el final */
+.reco:has(.letter[open]) {
+  align-items: start;
+}
+
+.reco__box--grow {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.reco__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.reco__more svg {
+  transition: translate 0.2s;
+}
+
+.reco__more:hover {
+  text-decoration: none;
+}
+
+.reco__more:hover svg {
+  translate: 3px 0;
+}
+
+.reco__points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.reco__points li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+  font-weight: 600;
+  font-size: 0.93rem;
+  cursor: default;
+  transition: border-color 0.2s, background 0.2s, translate 0.2s;
+}
+
+.reco__points li.is-on {
+  border-color: color-mix(in srgb, var(--primary) 60%, var(--border));
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  translate: 3px 0;
+}
+
+.reco__num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--primary);
+}
+
+.reco__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: auto 0 0;
+  padding-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (hover: none) {
+  .reco__hint {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .quote__top {
+    flex-direction: column-reverse;
+    gap: 0;
+  }
+
+  .letter__paper {
+    padding: 1.1rem 1rem;
+  }
+}
+
+@media print {
+  .letter__paper {
+    background: none;
+    box-shadow: none;
+  }
 }
 
 @media (max-width: 860px) {

@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { coreStack, experience } from '../data/profile';
 import type { Experience } from '../types';
-import { duration, formatMonths, formatRange, initials, monthsBetween } from '../utils';
+import { duration, formatMonths, formatRange, initials, jobId, monthsBetween } from '../utils';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
@@ -9,16 +9,6 @@ import { Section } from './Section';
 /** Color de marca de las tecnologías del stack principal, para marcar sus etiquetas. */
 const coreColor = new Map<string, string>();
 coreStack.forEach((t) => t.match.forEach((m) => coreColor.set(m, t.color)));
-
-const slug = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-
-const jobId = (job: Experience) => `xp-${slug(job.company)}-${job.start}`;
 
 /** 'AAAA-MM' -> número de mes absoluto */
 const toMonth = (ym: string) => {

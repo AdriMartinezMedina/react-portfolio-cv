@@ -177,7 +177,7 @@ export const recommendations: Recommendation[] = [
     author: 'Rebeca Pérez',
     role: 'Consultora IT',
     company: 'Refineria Web',
-    text: 'Durante ese tiempo no solo mostró una **actitud proactiva** centrada en mejorar sus habilidades, sino también una **gran resiliencia en la solución de conflictos**. Adrián Martínez siempre ha manifestado su preocupación por mejorar, capacitarse y actualizar sus conocimientos.',
+    text: 'Durante ese tiempo no solo mostró una **actitud proactiva** centrada en mejorar sus habilidades, sino también una **gran resiliencia en la solución de conflictos**. Adrián Martínez siempre ha manifestado su **preocupación por mejorar, capacitarse y actualizar sus conocimientos**.',
     highlights: ['Actitud proactiva', 'Resiliencia ante conflictos', 'Ganas de mejorar y aprender'],
     fullText: [
       'Reciba un cordial saludo. A través de estas líneas me gustaría hacer de su conocimiento que Adrián Martínez cursó parcialmente su período de prácticas formativas en Refineria web como parte de nuestro equipo de desarrollos.',

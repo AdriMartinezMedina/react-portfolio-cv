@@ -1,3 +1,5 @@
+import type { Experience } from './types';
+
 const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
 /** '2024-03' -> 'mar 2024' */
@@ -53,3 +55,15 @@ export function asset(path: string): string {
   if (!path.startsWith('/') || path.startsWith('//')) return path;
   return import.meta.env.BASE_URL + path.slice(1);
 }
+
+/** Texto apto para un id de HTML: minúsculas, sin tildes y con guiones. */
+export const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+/** Ancla de cada puesto en la sección de experiencia. */
+export const jobId = (job: Experience) => `xp-${slug(job.company)}-${job.start}`;

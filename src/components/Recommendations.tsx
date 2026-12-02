@@ -1,9 +1,151 @@
+import { useState } from 'react';
 import { experience, recommendations } from '../data/profile';
-import { formatRange, initials } from '../utils';
+import type { Recommendation } from '../types';
+import { formatRange, initials, jobId } from '../utils';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { RichText } from './RichText';
 import { Section } from './Section';
+
+const plain = (s: string) => s.replace(/\*\*/g, '').trim();
+
+/** Carta completa con aspecto de documento; el párrafo citado arriba queda marcado. */
+function Letter({ reco }: { reco: Recommendation }) {
+  if (!reco.fullText || reco.fullText.length === 0) return null;
+  const quoted = plain(reco.text);
+
+  return (
+    <details className="letter">
+      <summary>
+        <Icon name="file" size={16} />
+        <span className="letter__open">Leer carta completa</span>
+        <span className="letter__close">Ocultar carta</span>
+        <span className="letter__chevron" aria-hidden="true" />
+      </summary>
+      <div className="letter__paper">
+        <header className="letter__head">
+          <span className="letter__kind">Carta de recomendación</span>
+          {reco.company && <span>{reco.company}</span>}
+        </header>
+        {reco.fullText.map((p, j) =>
+          plain(p) === quoted ? (
+            <p key={j} className="letter__quoted">
+              <span className="letter__tag">Fragmento citado</span>
+              {p}
+            </p>
+          ) : (
+            <p key={j}>{p}</p>
+          ),
+        )}
+        <footer className="letter__sign">
+          <span className="quote__avatar quote__avatar--sm" aria-hidden="true">
+            {initials(reco.author)}
+          </span>
+          <span>
+            <strong>{reco.author}</strong>
+            <small>
+              {reco.role}
+              {reco.company && ` en ${reco.company}`}
+            </small>
+          </span>
+        </footer>
+      </div>
+    </details>
+  );
+}
+
+function RecommendationItem({ reco, delay }: { reco: Recommendation; delay: number }) {
+  // Frase de la cita que se ilumina al señalar un punto destacado (van en el mismo orden)
+  const [hl, setHl] = useState<number | null>(null);
+  // Puesto compartido: el trabajo de la experiencia en la misma empresa
+  const job = reco.company ? experience.find((e) => e.company === reco.company) : undefined;
+  const marks = (reco.text.match(/\*\*/g)?.length ?? 0) / 2;
+
+  return (
+    <Reveal as="article" className="reco" delay={delay}>
+      <figure className="card quote">
+        <div className="quote__top">
+          <span className="quote__mark" aria-hidden="true">
+            “
+          </span>
+          <span className="quote__kind">
+            <Icon name="file" size={14} /> Carta de recomendación
+          </span>
+        </div>
+        <blockquote data-hl={hl ?? undefined}>
+          <RichText text={reco.text} />
+        </blockquote>
+        <figcaption>
+          <span className="quote__avatar" aria-hidden="true">
+            {initials(reco.author)}
+          </span>
+          <span>
+            <strong>{reco.author}</strong>
+            <small>
+              {reco.role}
+              {reco.company && ` · ${reco.company}`}
+            </small>
+          </span>
+        </figcaption>
+
+        <Letter reco={reco} />
+      </figure>
+
+      <aside className="reco__aside">
+        {job && (
+          <div className="card reco__box">
+            <small className="reco__label">Trabajamos juntos en</small>
+            <div className="reco__job">
+              <span className="xp__logo" aria-hidden="true">
+                {initials(job.company)}
+              </span>
+              <div>
+                <strong>{job.company}</strong>
+                <span>
+                  {job.role}
+                  {job.type && ` · ${job.type}`}
+                </span>
+                <span className="reco__dates">{formatRange(job.start, job.end)}</span>
+              </div>
+            </div>
+            <a href={`#${jobId(job)}`} className="reco__more no-print">
+              Ver en mi experiencia <Icon name="arrow" size={14} />
+            </a>
+          </div>
+        )}
+
+        {reco.highlights && reco.highlights.length > 0 && (
+          <div className="card reco__box reco__box--grow">
+            <small className="reco__label">Destaca de mí</small>
+            <ul className="reco__points">
+              {reco.highlights.map((h, i) => {
+                const linked = i < marks;
+                return (
+                  <li
+                    key={h}
+                    className={hl === i ? 'is-on' : ''}
+                    onMouseEnter={() => linked && setHl(i)}
+                    onMouseLeave={() => setHl(null)}
+                  >
+                    <span className="reco__num" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    {h}
+                  </li>
+                );
+              })}
+            </ul>
+            {marks > 0 && (
+              <p className="reco__hint no-print">
+                <Icon name="search" size={13} /> Pasa el ratón para ver dónde lo dice en la cita.
+              </p>
+            )}
+          </div>
+        )}
+      </aside>
+    </Reveal>
+  );
+}
 
 export function Recommendations() {
   if (recommendations.length === 0) return null;
@@ -11,85 +153,9 @@ export function Recommendations() {
   return (
     <Section id="recomendaciones" title="Recomendaciones" subtitle="Lo que dicen quienes han trabajado conmigo.">
       <div className="recos">
-        {recommendations.map((r, i) => {
-          // Puesto compartido: el trabajo de tu experiencia en la misma empresa
-          const job = r.company ? experience.find((e) => e.company === r.company) : undefined;
-          return (
-            <Reveal as="article" key={r.author} className="reco" delay={i * 100}>
-              <figure className="card quote">
-                <span className="quote__mark" aria-hidden="true">
-                  “
-                </span>
-                <blockquote>
-                  <RichText text={r.text} />
-                </blockquote>
-                <figcaption>
-                  <span className="quote__avatar" aria-hidden="true">
-                    {initials(r.author)}
-                  </span>
-                  <span>
-                    <strong>{r.author}</strong>
-                    <small>
-                      {r.role}
-                      {r.company && ` · ${r.company}`}
-                    </small>
-                  </span>
-                </figcaption>
-
-                {r.fullText && r.fullText.length > 0 && (
-                  <details className="letter">
-                    <summary>
-                      <Icon name="file" size={16} />
-                      <span>Leer carta completa</span>
-                      <span className="letter__chevron" aria-hidden="true" />
-                    </summary>
-                    <div className="letter__body">
-                      {r.fullText.map((p, j) => (
-                        <p key={j}>{p}</p>
-                      ))}
-                      <p className="letter__sign">
-                        — {r.author}, {r.role}
-                        {r.company && ` en ${r.company}`}
-                      </p>
-                    </div>
-                  </details>
-                )}
-              </figure>
-
-              <aside className="reco__aside">
-                {job && (
-                  <div className="card reco__box">
-                    <small className="reco__label">Trabajamos juntos en</small>
-                    <div className="reco__job">
-                      <span className="xp__logo" aria-hidden="true">
-                        {initials(job.company)}
-                      </span>
-                      <div>
-                        <strong>{job.company}</strong>
-                        <span>
-                          {job.role}
-                          {job.type && ` · ${job.type}`}
-                        </span>
-                        <span className="reco__dates">{formatRange(job.start, job.end)}</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {r.highlights && r.highlights.length > 0 && (
-                  <div className="card reco__box">
-                    <small className="reco__label">Destaca de mí</small>
-                    <ul className="check-list">
-                      {r.highlights.map((h) => (
-                        <li key={h}>{h}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </aside>
-            </Reveal>
-          );
-        })}
+        {recommendations.map((r, i) => (
+          <RecommendationItem key={r.author} reco={r} delay={i * 100} />
+        ))}
       </div>
     </Section>
   );
