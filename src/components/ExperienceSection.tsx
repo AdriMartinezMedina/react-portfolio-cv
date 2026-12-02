@@ -1,7 +1,7 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { coreStack, experience } from '../data/profile';
 import type { Experience } from '../types';
-import { duration, formatRange, initials } from '../utils';
+import { duration, formatMonths, formatRange, initials, monthsBetween } from '../utils';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
@@ -31,8 +31,36 @@ const currentMonth = () => {
   return d.getFullYear() * 12 + d.getMonth();
 };
 
+const usesTech = (job: Experience, tech: string | null) => !tech || !!job.tech?.includes(tech);
+
+/** Cifras de resumen de toda la trayectoria. */
+function careerSummary(jobs: Experience[]) {
+  // Meses trabajados sin contar dos veces los que se solapan entre empleos
+  const months = new Set<number>();
+  jobs.forEach((j) => {
+    const end = j.end ? toMonth(j.end) : currentMonth();
+    for (let m = toMonth(j.start); m <= end; m++) months.add(m);
+  });
+  const longest = [...jobs].sort((a, b) => monthsBetween(b.start, b.end) - monthsBetween(a.start, a.end))[0];
+  const tech = new Set(jobs.flatMap((j) => j.tech ?? []));
+  return [
+    { value: formatMonths(months.size), label: 'de experiencia' },
+    { value: String(new Set(jobs.map((j) => j.company)).size), label: 'empresas' },
+    { value: duration(longest.start, longest.end), label: `en ${longest.company}, mi etapa más larga` },
+    { value: String(tech.size), label: 'tecnologías en proyectos reales' },
+  ];
+}
+
+interface Highlight {
+  /** Puesto señalado (al pasar el ratón por su barra o su tarjeta) */
+  active: string | null;
+  setActive: (id: string | null) => void;
+  /** Tecnología por la que se está filtrando */
+  tech: string | null;
+}
+
 /** Gráfico de la trayectoria: una barra por puesto, proporcional a su duración. */
-function CareerChart({ jobs }: { jobs: Experience[] }) {
+function CareerChart({ jobs, active, setActive, tech }: { jobs: Experience[] } & Highlight) {
   const asc = [...jobs].sort((a, b) => a.start.localeCompare(b.start));
   const startOf = (j: Experience) => toMonth(j.start);
   const endOf = (j: Experience) => (j.end ? toMonth(j.end) : currentMonth()) + 1;
@@ -43,9 +71,10 @@ function CareerChart({ jobs }: { jobs: Experience[] }) {
   const span = lastYear * 12 - r0;
   const pct = (m: number) => ((m - r0) / span) * 100;
   const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i);
+  const summary = careerSummary(jobs);
 
   return (
-    <Reveal className="career card no-print">
+    <Reveal className="career card">
       <div className="career__head">
         <h3>Trayectoria</h3>
         <span>
@@ -53,42 +82,70 @@ function CareerChart({ jobs }: { jobs: Experience[] }) {
         </span>
       </div>
 
-      <div className="career__chart">
-        <div className="career__grid" aria-hidden="true">
+      <dl className="career__summary">
+        {summary.map((s) => (
+          <div key={s.label}>
+            <dt>{s.value}</dt>
+            <dd>{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="career__body no-print">
+        <div className="career__chart">
+          <div className="career__grid" aria-hidden="true">
+            {years.map((y) => (
+              <i key={y} style={{ left: `${pct(y * 12)}%` }} />
+            ))}
+          </div>
+          <ol className="career__rows">
+            {asc.map((job, i) => {
+              const id = jobId(job);
+              const left = pct(startOf(job));
+              const right = pct(endOf(job));
+              const width = right - left;
+              const dim = (active && active !== id) || !usesTech(job, tech);
+              // La duración va dentro de las barras largas; en las cortas, detrás (o delante si no cabe)
+              const lenPos = width > 25 ? 'inside' : right > 80 ? 'before' : 'after';
+              return (
+                <li
+                  key={id}
+                  className={`career__row ${active === id ? 'is-active' : ''} ${dim ? 'is-dim' : ''}`}
+                  style={{ '--i': i } as CSSProperties}
+                  onMouseEnter={() => setActive(id)}
+                  onMouseLeave={() => setActive(null)}
+                >
+                  <span className="career__label">{job.company}</span>
+                  <div className="career__track">
+                    <a
+                      href={`#${id}`}
+                      className="career__bar"
+                      style={{ left: `${left}%`, width: `${width}%` }}
+                      aria-label={`${job.company}: ${job.role}, ${formatRange(job.start, job.end)}`}
+                      onFocus={() => setActive(id)}
+                      onBlur={() => setActive(null)}
+                    />
+                    <span
+                      className={`career__len career__len--${lenPos}`}
+                      style={lenPos === 'after' ? { left: `${right}%` } : { right: `${100 - (lenPos === 'inside' ? right : left)}%` }}
+                      aria-hidden="true"
+                    >
+                      {duration(job.start, job.end)}
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        <div className="career__axis" aria-hidden="true">
           {years.map((y) => (
-            <i key={y} style={{ left: `${pct(y * 12)}%` }} />
+            <span key={y} style={{ left: `${pct(y * 12)}%` }}>
+              {y}
+            </span>
           ))}
         </div>
-        <ol className="career__rows">
-          {asc.map((job, i) => {
-            const left = pct(startOf(job));
-            const width = pct(endOf(job)) - left;
-            const label = `${job.role} · ${formatRange(job.start, job.end)}`;
-            return (
-              <li key={jobId(job)} className="career__row">
-                <span className="career__label">{job.company}</span>
-                <div className="career__track">
-                  <a
-                    href={`#${jobId(job)}`}
-                    className={`career__bar ${left > 55 ? 'career__bar--end' : ''}`}
-                    style={{ left: `${left}%`, width: `${width}%`, '--i': i } as CSSProperties}
-                    aria-label={`${job.company}: ${label}`}
-                  >
-                    <span className="career__tip">{label}</span>
-                  </a>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-
-      <div className="career__axis" aria-hidden="true">
-        {years.map((y) => (
-          <span key={y} style={{ left: `${pct(y * 12)}%` }}>
-            {y}
-          </span>
-        ))}
       </div>
     </Reveal>
   );
@@ -96,6 +153,9 @@ function CareerChart({ jobs }: { jobs: Experience[] }) {
 
 export function ExperienceSection() {
   const sorted = [...experience].sort((a, b) => b.start.localeCompare(a.start));
+  const [active, setActive] = useState<string | null>(null);
+  const [tech, setTech] = useState<string | null>(null);
+  const matching = sorted.filter((j) => usesTech(j, tech)).length;
 
   return (
     <Section
@@ -104,14 +164,41 @@ export function ExperienceSection() {
       title="Experiencia"
       subtitle="Mi trayectoria profesional como desarrollador."
     >
-      {sorted.length > 1 && <CareerChart jobs={sorted} />}
+      {sorted.length > 1 && <CareerChart jobs={sorted} active={active} setActive={setActive} tech={tech} />}
+
+      <div className={`xp-filter no-print ${tech ? 'is-on' : ''}`} aria-live="polite">
+        {tech ? (
+          <>
+            <p>
+              Resaltando dónde he usado <strong>{tech}</strong>: {matching} de {sorted.length}{' '}
+              {sorted.length === 1 ? 'puesto' : 'puestos'}
+            </p>
+            <button type="button" className="xp-filter__clear" onClick={() => setTech(null)}>
+              <Icon name="close" size={14} /> Quitar
+            </button>
+          </>
+        ) : (
+          <span>
+            <Icon name="search" size={14} /> Pulsa una tecnología para ver en qué puestos la he usado.
+          </span>
+        )}
+      </div>
 
       <ol className="timeline">
         {sorted.map((job, i) => {
+          const id = jobId(job);
           const range = formatRange(job.start, job.end);
           const dur = duration(job.start, job.end);
+          const dim = !usesTech(job, tech);
           return (
-            <Reveal as="li" key={jobId(job)} id={jobId(job)} className="xp">
+            <Reveal
+              as="li"
+              key={id}
+              id={id}
+              className={`xp ${active === id ? 'is-active' : ''} ${dim ? 'is-dim' : ''}`}
+              onMouseEnter={() => setActive(id)}
+              onMouseLeave={() => setActive(null)}
+            >
               {/* Escritorio: fechas a la izquierda de la línea */}
               <aside className="xp__aside">
                 <span className="xp__range">{range}</span>
@@ -163,17 +250,22 @@ export function ExperienceSection() {
                 )}
 
                 {job.tech && job.tech.length > 0 && (
-                  <div className="tags">
+                  <div className="tags" role="group" aria-label={`Tecnologías en ${job.company}`}>
                     {job.tech.map((t) => {
                       const brand = coreColor.get(t);
+                      const on = tech === t;
                       return (
-                        <span
+                        <button
+                          type="button"
                           key={t}
-                          className={`tag ${brand ? 'tag--core' : ''}`}
+                          className={`tag tag--btn ${brand ? 'tag--core' : ''} ${on ? 'is-on' : ''}`}
                           style={brand ? ({ '--brand': brand } as CSSProperties) : undefined}
+                          aria-pressed={on}
+                          title={on ? 'Quitar el resaltado' : `Ver en qué puestos he usado ${t}`}
+                          onClick={() => setTech(on ? null : t)}
                         >
                           {t}
-                        </span>
+                        </button>
                       );
                     })}
                   </div>

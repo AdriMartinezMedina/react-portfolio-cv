@@ -1529,9 +1529,8 @@ img {
 }
 
 .xp__aside {
-  position: sticky;
-  top: calc(var(--header-h) + 1.5rem);
-  padding-top: 1.4rem;
+  /* Alineado con el punto de la línea y el inicio de la tarjeta */
+  padding-top: 1.45rem;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -1705,6 +1704,246 @@ img {
     linear-gradient(135deg, var(--primary), var(--accent));
 }
 
+/* Cifras de resumen de la trayectoria */
+.career__summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+}
+
+.career__summary > div {
+  min-width: 0;
+  padding: 0.85rem 1rem;
+}
+
+.career__summary > div + div {
+  border-left: 1px solid var(--border);
+}
+
+.career__summary dt {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.career__summary dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* Filas del gráfico enlazadas con las tarjetas */
+.career__row {
+  transition: opacity 0.25s;
+}
+
+.career__row.is-dim {
+  opacity: 0.35;
+}
+
+.career__row.is-active .career__label {
+  color: var(--primary);
+}
+
+.career__row.is-active .career__bar {
+  filter: brightness(1.2);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--primary) 45%, transparent),
+    0 6px 18px -4px color-mix(in srgb, var(--primary) 70%, transparent);
+}
+
+/* Duración junto a cada barra */
+.career__len {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  padding: 0 0.5rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s calc(var(--i, 0) * 120ms + 900ms), color 0.2s;
+}
+
+.career.is-visible .career__len {
+  opacity: 1;
+}
+
+.career__row.is-active .career__len {
+  color: var(--text);
+}
+
+.career__len--inside {
+  z-index: 1;
+  color: #fff;
+  font-weight: 600;
+}
+
+.career__row.is-active .career__len--inside {
+  color: #fff;
+}
+
+/* Aviso del resaltado por tecnología */
+.xp-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  min-height: 2.6rem;
+  margin: -1rem 0 1.5rem;
+  padding: 0.45rem 0.6rem 0.45rem 0.95rem;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.xp-filter span {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.xp-filter.is-on {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--text);
+}
+
+.xp-filter p {
+  margin: 0;
+}
+
+.xp-filter strong {
+  color: var(--primary);
+}
+
+.xp-filter__clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.xp-filter__clear:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Etiquetas pulsables */
+.tag--btn {
+  border: 1px solid transparent;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.tag--btn:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+}
+
+.tag--btn.is-on {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 22%, var(--tag-bg));
+  color: var(--text);
+}
+
+/* Puestos que no usan la tecnología resaltada */
+.xp {
+  transition: opacity 0.3s;
+}
+
+.xp.is-visible.is-dim {
+  opacity: 0.4;
+}
+
+.xp.is-dim .xp__dot {
+  border-color: var(--border);
+  background: var(--bg);
+  box-shadow: none;
+}
+
+.xp.is-active .xp__card {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--primary) 60%, transparent);
+}
+
+.xp.is-active .xp__dot {
+  background: var(--primary);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+@media (max-width: 860px) {
+  .career__summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .career__summary dt {
+    font-size: 1.05rem;
+  }
+
+  .career__summary > div {
+    padding: 0.7rem 0.8rem;
+  }
+
+  .career__summary > div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .career__summary > div:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+
+  .xp-filter {
+    margin-top: -0.5rem;
+  }
+}
+
+@media print {
+  .career {
+    padding: 0;
+    border: 0;
+    margin-bottom: 1rem;
+  }
+
+  .career__head span {
+    display: none;
+  }
+
+  .career__summary dt {
+    background: none;
+    color: #000;
+  }
+
+  .xp.is-dim {
+    opacity: 1 !important;
+  }
+}
+
 /* Móvil (y versión impresa): todo apilado dentro de la tarjeta */
 @media (max-width: 860px) {
   .career {
@@ -1759,6 +1998,7 @@ img {
   .xp__when {
     grid-column: 1 / -1;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
   }

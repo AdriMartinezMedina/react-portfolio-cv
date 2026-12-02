@@ -12,18 +12,27 @@ export function formatRange(start: string, end?: string): string {
   return `${formatDate(start)} — ${formatDate(end)}`;
 }
 
-/** Duración aproximada, p. ej. '1 año 4 meses' */
-export function duration(start: string, end?: string): string {
+/** Meses entre dos fechas 'AAAA-MM', ambos incluidos (sin fin = hasta hoy). */
+export function monthsBetween(start: string, end?: string): number {
   const [sy, sm] = start.split('-').map(Number);
   const now = new Date();
   const [ey, em] = end ? end.split('-').map(Number) : [now.getFullYear(), now.getMonth() + 1];
-  const total = (ey - sy) * 12 + ((em || 1) - (sm || 1)) + 1;
+  return (ey - sy) * 12 + ((em || 1) - (sm || 1)) + 1;
+}
+
+/** 52 -> '4 años 4 meses' */
+export function formatMonths(total: number): string {
   const years = Math.floor(total / 12);
   const months = total % 12;
   const parts: string[] = [];
   if (years) parts.push(`${years} ${years === 1 ? 'año' : 'años'}`);
   if (months) parts.push(`${months} ${months === 1 ? 'mes' : 'meses'}`);
   return parts.join(' ');
+}
+
+/** Duración aproximada, p. ej. '1 año 4 meses' */
+export function duration(start: string, end?: string): string {
+  return formatMonths(monthsBetween(start, end));
 }
 
 export function initials(name: string): string {
