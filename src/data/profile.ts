@@ -20,19 +20,24 @@ export const profile: Profile = {
   role: 'Desarrollador de software',
   location: 'Palma de Mallorca, España',
   email: 'amartinezmedina21@gmail.com',
-  phone: '', // p. ej. '+34 600 000 000' (se mostrará públicamente)
+  phone: '673 56 82 38',
   avatar: '/avatar.jpg',
   tagline:
-    'Programador todoterreno: desarrollo webs y aplicaciones con Java, PHP, .NET y JavaScript.',
+    'Programador todoterreno: desarrollo webs y aplicaciones con Java, Kotlin, PHP, .NET y JavaScript.',
   about: [
-    'Soy desarrollador de software con más de 5 años de experiencia profesional en empresas de Mallorca, trabajando tanto en proyectos web como en aplicaciones. Me considero un programador todoterreno: he desarrollado con Java, PHP, .NET/C# y JavaScript, y con frameworks y CMS como Laravel, WordPress, OctoberCMS o PrestaShop.',
-    'Me formé como Técnico Superior en Administración de Sistemas Informáticos en Red y en Programación de Sistemas Informáticos (FP Dual), además de cursar varios años de Ingeniería Informática en la UIB.',
+    'Soy desarrollador de software con más de 5 años de experiencia profesional en empresas de Mallorca, trabajando tanto en proyectos web como en aplicaciones. Me considero un programador todoterreno: he desarrollado con Java, Kotlin, PHP, .NET/C# y JavaScript, y con frameworks y CMS como Laravel, WordPress, OctoberCMS o PrestaShop.',
+    'Me formé como Técnico Superior en Administración de Sistemas Informáticos en Red y en Programación de Sistemas Informáticos (FP Dual), además de cursar dos años de Ingeniería Informática en la UIB.',
     'Me considero una persona formal, aplicada y comprometida con el trabajo, autodidacta y en constante formación. Disfruto resolviendo problemas y trabajando en equipo.',
   ],
   cvPdf: '', // vacío: el botón "Descargar CV" genera un PDF desde la propia web
   availability: 'Disponibilidad inmediata',
   socials: [
     { label: 'GitHub', url: 'https://github.com/AdriMartinezMedina', icon: 'github' },
+    {
+      label: 'LinkedIn',
+      url: 'https://www.linkedin.com/in/adri%C3%A1n-mart%C3%ADnez-medina-027312217',
+      icon: 'linkedin',
+    },
     { label: 'Email', url: 'mailto:amartinezmedina21@gmail.com', icon: 'mail' },
   ],
 };
@@ -50,10 +55,16 @@ export const experience: Experience[] = [
   },
   {
     company: 'Travel Compositor',
-    role: 'Desarrollador de software',
-    start: '2025-10',
+    role: 'Desarrollador full stack Java y Kotlin',
+    start: '2025-11',
     end: '2026-05',
     location: 'Palma de Mallorca',
+    description:
+      'Desarrollo full stack del software web que la empresa proporciona a otras compañías del sector turístico.',
+    achievements: [
+      'Trabajo en el producto principal: un motor de búsqueda y reserva de vuelos, viajes, coches y hoteles, con inteligencia artificial integrada.',
+    ],
+    tech: ['Java', 'Kotlin', 'Full stack', 'IA'],
   },
   {
     company: 'Soft Line Informática',
@@ -95,6 +106,13 @@ export const education: Education[] = [
     start: '2019-09',
     end: '2021-03',
   },
+  {
+    title: 'Grado en Ingeniería Informática (2 cursos)',
+    center: 'Universitat de les Illes Balears (UIB)',
+    start: '2016-09',
+    end: '2018-06',
+    description: 'Cursé los dos primeros años de la carrera.',
+  },
 ];
 
 export const certifications: Certification[] = [];
@@ -120,7 +138,7 @@ export const recommendations: Recommendation[] = [
 export const skills: SkillGroup[] = [
   {
     category: 'Lenguajes',
-    items: ['Java', 'PHP', 'C#', 'JavaScript', 'HTML', 'CSS', 'SCSS / SASS', 'Kotlin (nociones)'],
+    items: ['Java', 'PHP', 'C#', 'JavaScript', 'HTML', 'CSS', 'SCSS / SASS', 'Kotlin'],
   },
   {
     category: 'Frameworks y CMS',
