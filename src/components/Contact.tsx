@@ -577,6 +577,35 @@ export function Contact() {
             )}
           </p>
 
+          {profile.lookingFor && (
+            <dl className="looking">
+              <div>
+                <dt>
+                  <Icon name="briefcase" size={15} /> {t('Busco puestos de', 'Roles I’m looking for')}
+                </dt>
+                <dd>
+                  {profile.lookingFor.roles.map((r) => (
+                    <span key={r} className="looking__chip">
+                      {r}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  <Icon name="web" size={15} /> {t('Modalidad', 'Work setup')}
+                </dt>
+                <dd>
+                  {profile.lookingFor.modes.map((m) => (
+                    <span key={m} className="looking__chip looking__chip--mode">
+                      <Icon name="check" size={13} /> {m}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            </dl>
+          )}
+
           <ul className="methods">
             {methods.map((m) => (
               <ContactMethod key={m.label} method={m} />

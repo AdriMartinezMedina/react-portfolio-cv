@@ -74,6 +74,11 @@ export interface Profile {
   timeZone?: string;
   /** Repositorio con el código de esta web (enlace en el pie). */
   sourceUrl?: string;
+  /** Qué buscas: modalidades de trabajo y tipos de puesto (se muestra en Contacto). */
+  lookingFor?: {
+    modes: string[];
+    roles: string[];
+  };
 }
 
 export interface Experience {

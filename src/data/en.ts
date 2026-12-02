@@ -19,6 +19,7 @@ export const enProfile: Partial<Profile> = {
   facts: [
     { icon: 'location', label: 'Location', value: 'Palma de Mallorca' },
     { icon: 'briefcase', label: 'Availability', value: 'Immediate' },
+    { icon: 'web', label: 'Work setup', value: 'On-site, hybrid or remote' },
     { icon: 'globe', label: 'Languages', value: 'Spanish, Catalan, English B2' },
     { icon: 'cap', label: 'Education', value: 'HND Systems Admin · Dual VET Programming' },
     { icon: 'car', label: 'Mobility', value: 'Driving licence and own car' },
@@ -46,6 +47,10 @@ export const enProfile: Partial<Profile> = {
     },
   ],
   availability: 'Available immediately',
+  lookingFor: {
+    modes: ['On-site in Mallorca', 'Hybrid', 'Remote'],
+    roles: ['Full stack', 'Java / Kotlin back end', 'PHP / .NET web development', 'Front end'],
+  },
   roles: ['Software Developer', 'Java & Kotlin full stack', 'PHP & .NET web dev'],
 };
 

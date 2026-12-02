@@ -33,6 +33,7 @@ export const profile: Profile = {
   facts: [
     { icon: 'location', label: 'Ubicación', value: 'Palma de Mallorca' },
     { icon: 'briefcase', label: 'Disponibilidad', value: 'Inmediata' },
+    { icon: 'web', label: 'Modalidad', value: 'Presencial, híbrido o remoto' },
     { icon: 'globe', label: 'Idiomas', value: 'Español, catalán, inglés B2' },
     { icon: 'cap', label: 'Formación', value: 'CFGS ASIR · FP Dual Programación' },
     { icon: 'car', label: 'Movilidad', value: 'Carné B y vehículo propio' },
@@ -61,6 +62,10 @@ export const profile: Profile = {
   ],
   cvPdf: '', // vacío: el botón "Descargar CV" genera un PDF desde la propia web
   availability: 'Disponibilidad inmediata',
+  lookingFor: {
+    modes: ['Presencial en Mallorca', 'Híbrido', 'Remoto'],
+    roles: ['Full stack', 'Backend Java / Kotlin', 'Desarrollo web PHP / .NET', 'Frontend'],
+  },
   roles: ['Desarrollador de software', 'Full stack Java y Kotlin', 'Desarrollo web PHP y .NET'],
   heroTech: ['Java', 'Kotlin', '.NET', 'PHP'],
   sourceUrl: 'https://github.com/AdriMartinezMedina/react-portfolio-cv',
