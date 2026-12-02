@@ -1,10 +1,17 @@
 import type { CSSProperties } from 'react';
 import { awards, certifications, education, experience } from '../data/profile';
 import type { Education } from '../types';
-import { duration, formatDate, formatRange } from '../utils';
+import { duration, formatDate, formatMonths, formatRange, monthsBetween } from '../utils';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
+
+/** Mes siguiente a 'AAAA-MM' sumando `n` meses. */
+function addMonths(ym: string, n: number): string {
+  const [y, m] = ym.split('-').map(Number);
+  const t = y * 12 + (m - 1) + n;
+  return `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, '0')}`;
+}
 
 /**
  * Trabajos que se solapan con un periodo de estudios.
@@ -20,19 +27,68 @@ function parallelJobs(ed: Education): string[] {
   ];
 }
 
+/** Primer trabajo que empieza justo al acabar los estudios (en los 3 meses siguientes). */
+function nextJob(ed: Education) {
+  if (!ed.end) return undefined;
+  const limit = addMonths(ed.end, 3);
+  return [...experience]
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .find((j) => j.start >= ed.end! && j.start <= limit);
+}
+
+/** Premios conseguidos mientras se cursaban estos estudios. */
+const awardsDuring = (ed: Education) => awards.filter((a) => a.date >= ed.start && a.date <= (ed.end ?? '9999-12'));
+
+/** Separa un código oficial del final del título: '… (IFCT0609)' -> ['…', 'IFCT0609']. */
+function splitCode(title: string): [string, string | undefined] {
+  const m = title.match(/^(.*?)\s*\(([A-Z]{2,}\d{2,})\)$/);
+  return m ? [m[1], m[2]] : [title, undefined];
+}
+
 export function EducationSection() {
   // Orden cronológico: se lee como un recorrido de izquierda a derecha
   const steps = [...education].sort((a, b) => a.start.localeCompare(b.start));
+  const months = steps.reduce((n, ed) => n + monthsBetween(ed.start, ed.end), 0);
+  const first = steps[0]?.start.slice(0, 4);
+  const last = steps.at(-1)?.end?.slice(0, 4) ?? 'actualidad';
+  const studiedWhileWorking = steps.some((ed) => parallelJobs(ed).length > 0);
 
   return (
     <Section id="formacion" index={3} title="Formación" subtitle="Mi recorrido formativo, cursos y reconocimientos.">
+      {steps.length > 1 && (
+        <Reveal as="div" className="edu-summary">
+          <span>
+            <Icon name="cap" size={16} /> <strong>{steps.length}</strong> etapas formativas
+          </span>
+          <span>
+            <Icon name="book" size={16} /> <strong>{formatMonths(months)}</strong>{' '}
+            de estudios
+          </span>
+          <span>
+            <Icon name="layers" size={16} /> De <strong>{first}</strong> a <strong>{last}</strong>
+          </span>
+          {studiedWhileWorking && (
+            <span>
+              <Icon name="briefcase" size={16} /> Compaginando estudios y trabajo
+            </span>
+          )}
+        </Reveal>
+      )}
+
       <ol className="edu-path" style={{ '--steps': steps.length } as CSSProperties}>
         {steps.map((ed, i) => {
           const jobs = parallelJobs(ed);
+          const next = nextJob(ed);
+          const prizes = awardsDuring(ed);
+          const [title, code] = splitCode(ed.title);
+          const isLast = i === steps.length - 1;
           return (
             <Reveal as="li" key={`${ed.title}-${ed.start}`} className="edu-step" delay={i * 120}>
               <div className="edu-step__node" aria-hidden="true">
-                <span className="edu-step__year">{ed.start.slice(0, 4)}</span>
+                <span className="edu-step__year">
+                  {ed.start.slice(0, 4)}
+                  <span> → {ed.end ? ed.end.slice(0, 4) : 'hoy'}</span>
+                </span>
                 <span className="edu-step__dot" />
               </div>
 
@@ -41,10 +97,16 @@ export function EducationSection() {
                   <span className="icon-tile">
                     <Icon name={ed.icon ?? 'cap'} size={22} />
                   </span>
-                  {ed.level && <span className="badge edu__level">{ed.level}</span>}
+                  <div className="edu__badges">
+                    {ed.level && <span className="badge edu__level">{ed.level}</span>}
+                    {ed.note && <span className="badge edu__note">{ed.note}</span>}
+                  </div>
                 </div>
 
-                <h3>{ed.title}</h3>
+                <h3>
+                  {title}
+                  {code && <span className="edu__code">{code}</span>}
+                </h3>
                 <p className="edu__center">
                   {ed.url ? (
                     <a href={ed.url} target="_blank" rel="noreferrer">
@@ -55,21 +117,39 @@ export function EducationSection() {
                   )}
                 </p>
 
-                <div className="edu__meta">
-                  <span className="pill">{formatRange(ed.start, ed.end)}</span>
-                  <small>{duration(ed.start, ed.end)}</small>
-                </div>
-
                 {ed.description && <p className="edu__desc">{ed.description}</p>}
 
-                {jobs.length > 0 && (
-                  <p className="edu__parallel">
-                    <Icon name="briefcase" size={14} />
-                    <span>
-                      En paralelo a: <strong>{jobs.join(', ')}</strong>
-                    </span>
+                {prizes.map((a) => (
+                  <p key={a.title} className="edu__prize">
+                    <span aria-hidden="true">{a.rank ?? <Icon name="award" size={13} />}</span>
+                    {a.title}
                   </p>
-                )}
+                ))}
+
+                <footer className="edu__foot">
+                  <div className="edu__meta">
+                    <span className="pill">{formatRange(ed.start, ed.end)}</span>
+                    <small>{duration(ed.start, ed.end)}</small>
+                  </div>
+                  {jobs.length > 0 && (
+                    <p className="edu__link">
+                      <Icon name="briefcase" size={14} />
+                      <span>
+                        En paralelo a: <strong>{jobs.join(', ')}</strong>
+                      </span>
+                    </p>
+                  )}
+                  {next && !jobs.includes(next.company) && (
+                    <p className="edu__link edu__link--next">
+                      <Icon name="arrow" size={14} />
+                      <span>
+                        Después: <strong>{next.company}</strong>
+                        {next.type ? ` (${next.type.toLowerCase()})` : ''}, {formatDate(next.start)}
+                      </span>
+                    </p>
+                  )}
+                  {isLast && !next && jobs.length === 0 && <span className="edu__latest">Formación más reciente</span>}
+                </footer>
               </article>
             </Reveal>
           );
@@ -110,20 +190,29 @@ export function EducationSection() {
             Premios y distinciones
           </Reveal>
           <ul className="award-list">
-            {awards.map((a, i) => (
-              <Reveal as="li" key={`${a.title}-${a.date}`} className="card award award--prize" delay={i * 80}>
-                <span className="award__medal" aria-hidden="true">
-                  {a.rank ? <strong>{a.rank}</strong> : <Icon name="award" size={26} />}
-                </span>
-                <div className="award__text">
-                  <strong>{a.title}</strong>
-                  <small>
-                    <Icon name="award" size={13} /> {a.issuer} · {formatDate(a.date)}
-                  </small>
-                  {a.description && <p>{a.description}</p>}
-                </div>
-              </Reveal>
-            ))}
+            {awards.map((a, i) => {
+              const during = steps.find((ed) => awardsDuring(ed).includes(a));
+              return (
+                <Reveal as="li" key={`${a.title}-${a.date}`} className="card award award--prize" delay={i * 80}>
+                  <span className="award__medal" aria-hidden="true">
+                    {a.rank ? <strong>{a.rank}</strong> : <Icon name="award" size={26} />}
+                  </span>
+                  <div className="award__text">
+                    <strong>{a.title}</strong>
+                    <small>
+                      <Icon name="award" size={13} /> {a.issuer} · {formatDate(a.date)}
+                    </small>
+                    {a.description && <p>{a.description}</p>}
+                  </div>
+                  {during && (
+                    <span className="award__during">
+                      <small>Conseguido durante</small>
+                      {splitCode(during.title)[0]}
+                    </span>
+                  )}
+                </Reveal>
+              );
+            })}
           </ul>
         </>
       )}

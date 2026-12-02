@@ -101,6 +101,8 @@ export interface Education {
   icon?: IconName;
   start: string;
   end?: string;
+  /** Aclaración corta junto al nivel, p. ej. '2 cursos' si no se terminó. */
+  note?: string;
   description?: string;
 }
 

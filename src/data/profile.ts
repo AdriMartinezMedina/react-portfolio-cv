@@ -148,13 +148,14 @@ export const education: Education[] = [
     end: '2021-03',
   },
   {
-    title: 'Grado en Ingeniería Informática (2 cursos)',
+    title: 'Grado en Ingeniería Informática',
     center: 'Universitat de les Illes Balears (UIB)',
     url: 'https://www.uib.es',
     level: 'Universidad',
     icon: 'cap',
     start: '2016-09',
     end: '2018-06',
+    note: '2 cursos',
     description: 'Cursé los dos primeros años de la carrera.',
   },
 ];
