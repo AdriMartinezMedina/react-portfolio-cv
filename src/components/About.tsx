@@ -1,8 +1,9 @@
-import { Fragment, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import { experience, languages, profile } from '../data/profile';
 import { projects } from '../data/projects';
 import { useCountUp, useInView } from '../hooks';
 import { Icon } from './Icon';
+import { RichText } from './RichText';
 import { Section } from './Section';
 
 function yearsOfExperience(): number {
@@ -12,17 +13,6 @@ function yearsOfExperience(): number {
   const now = new Date();
   const months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - (m || 1));
   return Math.max(0, Math.floor(months / 12));
-}
-
-/** Convierte **texto** en <strong>texto</strong>. */
-function RichText({ text }: { text: string }) {
-  return (
-    <>
-      {text.split('**').map((part, i) =>
-        i % 2 === 1 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>,
-      )}
-    </>
-  );
 }
 
 interface StatProps {

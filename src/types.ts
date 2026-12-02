@@ -140,8 +140,14 @@ export interface Award {
 export interface Recommendation {
   author: string;
   role: string;
+  /** Empresa. Si coincide con una de tu experiencia, se muestra dónde trabajasteis juntos. */
   company?: string;
+  /** Cita destacada. Rodea texto con **dobles asteriscos** para resaltarlo. */
   text: string;
+  /** Lo que destaca de ti, en pocas palabras (se muestra como etiquetas). */
+  highlights?: string[];
+  /** Texto completo de la carta (desplegable "Leer carta completa"). Un párrafo por elemento. */
+  fullText?: string[];
 }
 
 export type ProjectStatus = 'completado' | 'en desarrollo';

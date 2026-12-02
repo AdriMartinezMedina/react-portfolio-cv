@@ -1688,40 +1688,59 @@ img {
 }
 
 /* Recomendaciones */
-.quotes {
+.recos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.reco {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr);
   gap: 1.25rem;
+  align-items: start;
 }
 
 .quote {
   position: relative;
   margin: 0;
-  padding: 2.25rem 2.25rem 1.75rem;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
   overflow: hidden;
   background:
-    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 45%),
+    radial-gradient(ellipse 60% 70% at 0% 0%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 70%),
+    radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--pink) 10%, transparent), transparent 45%),
     var(--bg-elev);
 }
 
+/* Comillas grandes en degradado */
 .quote__mark {
-  position: absolute;
-  top: -1.25rem;
-  right: 1.5rem;
-  font-family: Georgia, serif;
-  font-size: 9rem;
+  display: block;
+  height: 3.2rem;
+  margin: -0.5rem 0 0.25rem -0.2rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 7rem;
   line-height: 1;
-  color: var(--primary);
-  opacity: 0.18;
-  pointer-events: none;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
 }
 
 .quote blockquote {
   position: relative;
-  margin: 0 0 1.5rem;
-  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
   line-height: 1.6;
-  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+/* Frases clave subrayadas con un trazo de color */
+.quote blockquote strong {
+  font-weight: 700;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 35%, transparent), color-mix(in srgb, var(--accent) 30%, transparent))
+    0 88% / 100% 0.35em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .quote figcaption {
@@ -1742,12 +1761,134 @@ img {
 .quote__avatar {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   font-weight: 700;
   color: #fff;
   background: linear-gradient(135deg, var(--primary), var(--pink));
+  box-shadow: 0 0 0 3px var(--bg-elev), 0 0 0 5px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+/* Carta completa desplegable */
+.letter {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.letter summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.letter summary::-webkit-details-marker {
+  display: none;
+}
+
+.letter summary:hover {
+  text-decoration: underline;
+}
+
+.letter__chevron {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.15rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition: rotate 0.25s, translate 0.25s;
+}
+
+.letter[open] .letter__chevron {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+.letter__body {
+  margin-top: 1rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 12px;
+  border-left: 3px solid var(--primary);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  color: var(--muted);
+  font-size: 0.95rem;
+  animation: letter-in 0.3s ease;
+}
+
+.letter__body p {
+  margin: 0 0 0.85rem;
+}
+
+.letter__sign {
+  margin-bottom: 0 !important;
+  color: var(--text);
+  font-style: italic;
+  font-weight: 500;
+}
+
+@keyframes letter-in {
+  from { opacity: 0; translate: 0 -6px; }
+}
+
+/* Columna de contexto */
+.reco__aside {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.reco__box {
+  padding: 1.25rem 1.35rem;
+}
+
+.reco__label {
+  display: block;
+  margin-bottom: 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.reco__job {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.reco__job > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.reco__job span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.reco__job .reco__dates {
+  margin-top: 0.2rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+
+.reco__box .check-list {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 860px) {
+  .reco {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Iconos en baldosa (reutilizables) */
@@ -3212,11 +3353,6 @@ img {
     padding: 1.4rem 0.75rem;
   }
 
-  .quote {
-    padding: 1.75rem 1.5rem 1.5rem;
-  }
-
-  .quotes,
   .award-list {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3308,6 +3444,7 @@ img {
   }
 
   .section__eyebrow,
+  .letter,
   .quote__mark,
   .contact__glow {
     display: none !important;
