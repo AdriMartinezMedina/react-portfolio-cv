@@ -115,7 +115,7 @@ export const experience: Experience[] = [
     description:
       'Prácticas en el equipo de desarrollo, trabajando tanto en frontend como en backend con distintos frameworks y CMS.',
     achievements: [
-      'Desarrollo de webs como Dentizon, Redivins o Marabans, entre otras.',
+      'Desarrollo de webs corporativas y tiendas online para distintos clientes.',
       'Maquetación con un framework propio basado en Bootstrap.',
       'Integraciones con OctoberCMS y gestión de contenidos en webs WordPress.',
     ],
