@@ -1,16 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { navLinks as links } from '../data/navigation';
 import { profile } from '../data/profile';
 import { initials } from '../utils';
 import { Icon } from './Icon';
-
-const links = [
-  { id: 'sobre-mi', label: 'Sobre mí' },
-  { id: 'experiencia', label: 'Experiencia' },
-  { id: 'formacion', label: 'Formación' },
-  { id: 'habilidades', label: 'Habilidades' },
-  { id: 'proyectos', label: 'Proyectos' },
-  { id: 'contacto', label: 'Contacto' },
-];
 
 type Theme = 'light' | 'dark';
 

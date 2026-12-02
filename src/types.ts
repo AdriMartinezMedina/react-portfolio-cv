@@ -65,6 +65,8 @@ export interface Profile {
   /** Tecnologías que flotan junto a tu foto en el inicio (máx. 4). */
   heroTech?: string[];
   socials: Social[];
+  /** Repositorio con el código de esta web (enlace en el pie). */
+  sourceUrl?: string;
 }
 
 export interface Experience {

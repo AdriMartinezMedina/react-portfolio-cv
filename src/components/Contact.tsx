@@ -66,19 +66,3 @@ export function Contact() {
     </Section>
   );
 }
-
-export function Footer() {
-  return (
-    <footer className="footer">
-      <div className="container footer__inner">
-        <span>
-          © {new Date().getFullYear()} {profile.name}
-        </span>
-        <span className="footer__made">Hecho con React · TypeScript · Vite</span>
-        <a href="#inicio" className="footer__top">
-          Volver arriba <Icon name="arrowUp" size={14} />
-        </a>
-      </div>
-    </footer>
-  );
-}
