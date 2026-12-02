@@ -4,6 +4,7 @@ import { t } from '../i18n';
 import { useNow, zonedTime } from '../hooks';
 import { asset, formatDate, initials } from '../utils';
 import { LangSwitch } from './Header';
+import { vcardFile, vcardHref } from '../vcard';
 import { Icon } from './Icon';
 
 const shortName = profile.name.split(/\s+/).slice(0, 2).join(' ');
@@ -133,6 +134,11 @@ export function Footer() {
                   <Icon name={copied ? 'check' : 'copy'} size={16} />
                   {copied ? t('¡Email copiado!', 'Email copied!') : t('Copiar email', 'Copy email')}
                 </button>
+              </li>
+              <li>
+                <a href={vcardHref()} download={vcardFile()}>
+                  <Icon name="users" size={16} /> {t('Guardar mi contacto (.vcf)', 'Save my contact (.vcf)')}
+                </a>
               </li>
               <li>
                 <a href="#como-esta-hecha">

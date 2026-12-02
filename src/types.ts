@@ -31,6 +31,8 @@ export interface Fact {
   icon: IconName;
   label: string;
   value: string;
+  /** Sección a la que lleva al pulsarlo, p. ej. '#habilidades'. */
+  href?: string;
 }
 
 export interface Highlight {

@@ -3,6 +3,7 @@ import { languages, profile } from '../data';
 import { getLang, t } from '../i18n';
 import { useNow, zonedTime } from '../hooks';
 import type { IconName } from '../types';
+import { vcardFile, vcardHref } from '../vcard';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
@@ -79,36 +80,7 @@ function loadDraft(): Draft {
   }
 }
 
-/** Tarjeta de contacto (vCard) para guardarme en la agenda del móvil o del correo. */
-function vCard(): string {
-  const [first, ...rest] = profile.name.split(/\s+/);
-  const city = profile.location.split(',')[0];
-  const country = profile.location.split(',').slice(1).join(',').trim();
-  const site = typeof window !== 'undefined' ? window.location.href.split('#')[0] : '';
-  return [
-    'BEGIN:VCARD',
-    'VERSION:3.0',
-    `N:${rest.join(' ')};${first};;;`,
-    `FN:${profile.name}`,
-    `TITLE:${profile.role}`,
-    `EMAIL;TYPE=INTERNET:${profile.email}`,
-    profile.phone && `TEL;TYPE=CELL:${profile.phone.replace(/\s/g, '')}`,
-    `ADR;TYPE=WORK:;;;${city};;;${country}`,
-    site && `URL:${site}`,
-    ...profile.socials.filter((s) => s.icon !== 'mail').map((s) => `URL;TYPE=${s.label}:${s.url}`),
-    'END:VCARD',
-  ]
-    .filter(Boolean)
-    .join('\r\n');
-}
-
-const vcardFile = `${profile.name
-  .toLowerCase()
-  .normalize('NFD')
-  .replace(/[̀-ͯ]/g, '')
-  .replace(/\s+/g, '-')}.vcf`;
-
-const isMac =typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
 interface Method {
   icon: IconName;
@@ -137,7 +109,8 @@ function buildMethods(): Method[] {
       icon: 'mail',
       label: 'Email',
       value: profile.email,
-      href: `mailto:${profile.email}`,
+      // El email se abre con el asunto ya puesto
+      href: `mailto:${profile.email}?subject=${encodeURIComponent(t('[Portfolio] Contacto', '[Portfolio] Contact'))}`,
       action: t('Escribir', 'Write'),
       copy: profile.email,
     },
@@ -615,8 +588,8 @@ export function Contact() {
           <ContactInfo />
 
           <a
-            href={`data:text/vcard;charset=utf-8,${encodeURIComponent(vCard())}`}
-            download={vcardFile}
+            href={vcardHref()}
+            download={vcardFile()}
             className="vcard no-print"
           >
             <span className="icon-tile icon-tile--soft" aria-hidden="true">

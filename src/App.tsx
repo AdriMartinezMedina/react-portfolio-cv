@@ -92,8 +92,11 @@ export default function App() {
       {/* key: cambiar de idioma vuelve a montar todo con los textos nuevos */}
       {/* Cambiar de idioma o de vista vuelve a montar todo (cabecera incluida) */}
       <Fragment key={`${lang}-${howPage ? 'how' : 'main'}`}>
+        <a href="#contenido" className="skip-link">
+          {t('Saltar al contenido', 'Skip to content')}
+        </a>
         <Header />
-        <main>
+        <main id="contenido" tabIndex={-1}>
           {howPage ? (
             <HowItsMade />
           ) : (

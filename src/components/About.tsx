@@ -1,7 +1,7 @@
 import { coreStack, experience, languages, profile, projects } from '../data';
 import { t } from '../i18n';
 import { useCountUp, useInView } from '../hooks';
-import { asset, formatDate } from '../utils';
+import { asset, formatDate, jobId } from '../utils';
 import type { CSSProperties } from 'react';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
@@ -163,7 +163,9 @@ export function About() {
                   </span>
                   <span className="facts__text">
                     <small>{latestJob.end ? t('Último puesto', 'Latest role') : t('Puesto actual', 'Current role')}</small>
-                    {latestJob.role} · {latestJob.company}
+                    <a href={`#${jobId(latestJob)}`}>
+                      {latestJob.role} · {latestJob.company}
+                    </a>
                   </span>
                 </li>
               )}
@@ -174,7 +176,7 @@ export function About() {
                   </span>
                   <span className="facts__text">
                     <small>{f.label}</small>
-                    {f.value}
+                    {f.href ? <a href={f.href}>{f.value}</a> : f.value}
                   </span>
                 </li>
               ))}

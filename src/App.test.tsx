@@ -48,6 +48,14 @@ describe('la web completa', () => {
     expect(screen.getByText(/Resaltando dónde he usado/)).toHaveTextContent('Kotlin: 1 de 4 puestos');
   });
 
+  it('la vista compacta de Experiencia oculta los detalles de cada puesto', () => {
+    renderIn('es');
+    fireEvent.click(screen.getByRole('button', { name: 'Compacta' }));
+    expect(document.querySelector('.timeline')).toHaveClass('timeline--compact');
+    fireEvent.click(screen.getByRole('button', { name: 'Detallada' }));
+    expect(document.querySelector('.timeline')).not.toHaveClass('timeline--compact');
+  });
+
   it('el enlace "Cómo está hecha esta web" abre su página y el menú vuelve al portfolio', () => {
     renderIn('es');
     window.location.hash = '#como-esta-hecha';

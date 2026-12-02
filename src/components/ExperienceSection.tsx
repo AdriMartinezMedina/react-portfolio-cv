@@ -225,6 +225,8 @@ export function ExperienceSection() {
   const sorted = [...experience].sort((a, b) => b.start.localeCompare(a.start));
   const [active, setActive] = useState<string | null>(null);
   const [tech, setTech] = useState<string | null>(null);
+  // Vista compacta: solo puesto, empresa, fechas y tecnologías, para recorrer la trayectoria de un vistazo
+  const [compact, setCompact] = useState(false);
   const matching = sorted.filter((j) => usesTech(j, tech)).length;
 
   // Un enlace a #caso-… abre ese caso de estudio y lo lleva a pantalla
@@ -296,7 +298,19 @@ export function ExperienceSection() {
         )}
       </div>
 
-      <ol className="timeline">
+      <div className="xp-view no-print">
+        <span>{t('Vista', 'View')}</span>
+        <div className="skills-filter" role="group" aria-label={t('Vista de la experiencia', 'Experience view')}>
+          <button type="button" className={!compact ? 'is-active' : undefined} aria-pressed={!compact} onClick={() => setCompact(false)}>
+            {t('Detallada', 'Detailed')}
+          </button>
+          <button type="button" className={compact ? 'is-active' : undefined} aria-pressed={compact} onClick={() => setCompact(true)}>
+            {t('Compacta', 'Compact')}
+          </button>
+        </div>
+      </div>
+
+      <ol className={`timeline ${compact ? 'timeline--compact' : ''}`}>
         {sorted.map((job, i) => {
           const id = jobId(job);
           const range = formatRange(job.start, job.end);

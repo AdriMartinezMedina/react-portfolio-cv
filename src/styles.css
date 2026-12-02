@@ -1,3 +1,16 @@
+/*
+ * Fuente de respaldo con las medidas de Inter: mientras Inter se descarga, el texto ocupa lo mismo,
+ * así la página no "salta" cuando llega la fuente buena.
+ */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  ascent-override: 90.49%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+  size-adjust: 107.06%;
+}
+
 /* ---------- Tema ---------- */
 :root {
   --bg: #f8fafc;
@@ -55,7 +68,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
@@ -3507,7 +3520,7 @@ button.skills-legend.is-on {
 }
 
 .lang-list__level small {
-  font-family: Inter, system-ui, sans-serif;
+  font-family: Inter, 'Inter Fallback', system-ui, sans-serif;
   font-size: 0.78rem;
 }
 
@@ -6333,5 +6346,140 @@ button.skills-legend.is-on {
   .score__ring {
     width: 50px;
     height: 50px;
+  }
+}
+
+/* Saltar al contenido (visible solo al llegar con el teclado) */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--primary-contrast);
+  font-weight: 700;
+  translate: 0 -200%;
+  transition: translate 0.2s;
+}
+
+.skip-link:focus {
+  translate: 0 0;
+  text-decoration: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Sobre mí: datos que llevan a su sección */
+.facts__text a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--primary) 45%, transparent);
+  text-underline-offset: 3px;
+}
+
+.facts__text a:hover {
+  color: var(--primary);
+}
+
+/* Experiencia: selector de vista */
+.xp-view {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin: -0.75rem 0 1.25rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.xp-view .skills-filter {
+  margin-left: 0;
+}
+
+/* Vista compacta: solo cabecera y tecnologías */
+.timeline--compact {
+  gap: 0.75rem;
+}
+
+.timeline--compact .xp__desc,
+.timeline--compact .check-list,
+.timeline--compact .case,
+.timeline--compact .xp__loc {
+  display: none;
+}
+
+.timeline--compact .xp__card {
+  padding-block: 1rem;
+}
+
+.timeline--compact .xp__head {
+  margin-bottom: 0.6rem;
+}
+
+.timeline--compact .xp__aside {
+  padding-top: 1rem;
+}
+
+.timeline--compact .xp__dot {
+  top: 1.25rem;
+}
+
+/* Recomendaciones: foco visible en los puntos destacados */
+.reco__points li:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Habilidades: cifra de cada filtro */
+.skills-filter__count {
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.skills-filter button.is-active .skills-filter__count {
+  color: var(--text);
+}
+
+/* Proyectos: último cambio en GitHub */
+.last-push {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.project__date .last-push {
+  margin-left: 0.75rem;
+}
+
+.last-push__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 22%, transparent);
+}
+
+@media print {
+  .last-push {
+    display: none;
+  }
+}
+
+/* Móvil: una etiqueta por línea en el inicio, para que la altura no cambie al cargar la fuente */
+@media (max-width: 600px) {
+  .hero__badges {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { awards, certifications, education, experience, projects } from '../data';
 import { t } from '../i18n';
 import type { Education } from '../types';
-import { duration, formatDate, formatMonths, formatRange, monthsBetween } from '../utils';
+import { duration, formatDate, formatMonths, formatRange, monthsBetween, renderAllSections } from '../utils';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
@@ -188,9 +188,19 @@ export function EducationSection() {
                   </a>
                   <span className="tags">
                     {tech.map((x) => (
-                      <span key={x} className="tag tag--side">
+                      <button
+                        key={x}
+                        type="button"
+                        className="tag tag--side tag--btn"
+                        title={t(`Buscar ${x} en Habilidades`, `Find ${x} in Skills`)}
+                        onClick={() => {
+                          window.dispatchEvent(new CustomEvent('skills:search', { detail: x }));
+                          renderAllSections();
+                          document.getElementById('habilidades')?.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                      >
                         {x}
-                      </span>
+                      </button>
                     ))}
                   </span>
                 </li>

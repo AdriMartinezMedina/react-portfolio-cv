@@ -113,6 +113,16 @@ export function SkillsSection() {
   const maxMonths = Math.max(1, ...uses.map((u) => u?.months ?? 0));
   const matches = q ? skills.reduce((n, g) => n + g.items.filter((i) => norm(i).includes(q)).length, 0) : 0;
 
+  // Otras secciones (p. ej. Formación) pueden pedir que se busque una tecnología
+  useEffect(() => {
+    const onSearch = (e: Event) => {
+      setFilter('all');
+      setQuery((e as CustomEvent<string>).detail);
+    };
+    window.addEventListener('skills:search', onSearch);
+    return () => window.removeEventListener('skills:search', onSearch);
+  }, []);
+
   // Atajo: "/" lleva al buscador (si no se está escribiendo en otro campo)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -243,7 +253,13 @@ export function SkillsSection() {
               ['job', t('En un trabajo', 'In a job'), 'pro-dot'],
               ['project', t('En mis proyectos', 'In my projects'), 'side-dot'],
             ] as const
-          ).map(([value, label, dot]) => (
+          ).map(([value, label, dot]) => {
+            const items = skills.flatMap((g) => g.items);
+            const count =
+              value === 'all'
+                ? items.length
+                : items.filter((i) => ((value === 'job' ? pro : side).get(i) ?? []).length > 0).length;
+            return (
             <button
               key={value}
               type="button"
@@ -253,8 +269,10 @@ export function SkillsSection() {
             >
               {dot && <span className={dot} aria-hidden="true" />}
               {label}
+              <span className="skills-filter__count">{count}</span>
             </button>
-          ))}
+            );
+          })}
         </div>
       </Reveal>
 

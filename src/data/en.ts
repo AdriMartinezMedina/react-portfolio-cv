@@ -18,10 +18,10 @@ export const enProfile: Partial<Profile> = {
   ],
   facts: [
     { icon: 'location', label: 'Location', value: 'Palma de Mallorca' },
-    { icon: 'briefcase', label: 'Availability', value: 'Immediate' },
-    { icon: 'web', label: 'Work setup', value: 'On-site, hybrid or remote' },
-    { icon: 'globe', label: 'Languages', value: 'Spanish, Catalan, English B2' },
-    { icon: 'cap', label: 'Education', value: 'HND Systems Admin · Dual VET Programming' },
+    { icon: 'briefcase', label: 'Availability', value: 'Immediate', href: '#contacto' },
+    { icon: 'web', label: 'Work setup', value: 'On-site, hybrid or remote', href: '#contacto' },
+    { icon: 'globe', label: 'Languages', value: 'Spanish, Catalan, English B2', href: '#habilidades' },
+    { icon: 'cap', label: 'Education', value: 'HND Systems Admin · Dual VET Programming', href: '#formacion' },
     { icon: 'car', label: 'Mobility', value: 'Driving licence and own car' },
   ],
   highlights: [

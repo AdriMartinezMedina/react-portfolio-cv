@@ -142,6 +142,9 @@ function RecommendationItem({ reco, delay }: { reco: Recommendation; delay: numb
                     className={hl === i ? 'is-on' : ''}
                     onMouseEnter={() => linked && setHl(i)}
                     onMouseLeave={() => setHl(null)}
+                    tabIndex={linked ? 0 : undefined}
+                    onFocus={() => linked && setHl(i)}
+                    onBlur={() => setHl(null)}
                   >
                     <span className="reco__num" aria-hidden="true">
                       {String(i + 1).padStart(2, '0')}
@@ -154,7 +157,7 @@ function RecommendationItem({ reco, delay }: { reco: Recommendation; delay: numb
             {marks > 0 && (
               <p className="reco__hint no-print">
                 <Icon name="search" size={13} />{' '}
-                {t('Pasa el ratón para ver dónde lo dice en la cita.', 'Hover to see where the quote says it.')}
+                {t('Pasa el ratón (o el foco) para ver dónde lo dice en la cita.', 'Hover (or focus) to see where the quote says it.')}
               </p>
             )}
           </div>

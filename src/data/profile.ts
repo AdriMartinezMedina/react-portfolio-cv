@@ -32,10 +32,10 @@ export const profile: Profile = {
   ],
   facts: [
     { icon: 'location', label: 'Ubicación', value: 'Palma de Mallorca' },
-    { icon: 'briefcase', label: 'Disponibilidad', value: 'Inmediata' },
-    { icon: 'web', label: 'Modalidad', value: 'Presencial, híbrido o remoto' },
-    { icon: 'globe', label: 'Idiomas', value: 'Español, catalán, inglés B2' },
-    { icon: 'cap', label: 'Formación', value: 'CFGS ASIR · FP Dual Programación' },
+    { icon: 'briefcase', label: 'Disponibilidad', value: 'Inmediata', href: '#contacto' },
+    { icon: 'web', label: 'Modalidad', value: 'Presencial, híbrido o remoto', href: '#contacto' },
+    { icon: 'globe', label: 'Idiomas', value: 'Español, catalán, inglés B2', href: '#habilidades' },
+    { icon: 'cap', label: 'Formación', value: 'CFGS ASIR · FP Dual Programación', href: '#formacion' },
     { icon: 'car', label: 'Movilidad', value: 'Carné B y vehículo propio' },
   ],
   highlights: [

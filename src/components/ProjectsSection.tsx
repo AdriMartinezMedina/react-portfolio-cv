@@ -3,6 +3,8 @@ import { profile, projects } from '../data';
 import { t } from '../i18n';
 import type { Project } from '../types';
 import { asset, formatDate } from '../utils';
+import { timeAgo, useLastPush } from '../github';
+import { useInView } from '../hooks';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
@@ -158,6 +160,20 @@ function PreviewTrigger({ project, onPreview, scroll = false }: { project: Proje
   );
 }
 
+/** "Último cambio: hace 3 días", leído en directo del repositorio de GitHub. */
+function LastPush({ project }: { project: Project }) {
+  // Solo se pregunta a GitHub cuando el proyecto se acerca a la pantalla, no al cargar la página
+  const [ref, inView] = useInView<HTMLSpanElement>('300px 0px');
+  const pushedAt = useLastPush(project.repoUrl, inView);
+  if (!pushedAt) return <span ref={ref} />;
+  return (
+    <span ref={ref} className="last-push" title={new Date(pushedAt).toLocaleString()}>
+      <span className="last-push__dot" aria-hidden="true" />
+      {t('Último cambio en GitHub', 'Last change on GitHub')}: {timeAgo(pushedAt)}
+    </span>
+  );
+}
+
 function FeaturedProject({ project, onPreview }: { project: Project; onPreview: OnPreview }) {
   return (
     <Reveal as="article" className="feature">
@@ -176,6 +192,7 @@ function FeaturedProject({ project, onPreview }: { project: Project; onPreview: 
       <div className="feature__body">
         <div className="feature__meta">
           <span className="badge">★ {t('Destacado', 'Featured')}</span>
+          <LastPush project={project} />
         </div>
         <h3 className="feature__title">{project.title}</h3>
         <dl className="feature__facts">
@@ -242,7 +259,10 @@ function ProjectCard({ project, delay, onPreview }: { project: Project; delay: n
         </div>
       </div>
       <div className="project__body">
-        <span className="project__date">{formatDate(project.date)}</span>
+        <span className="project__date">
+          {formatDate(project.date)}
+          <LastPush project={project} />
+        </span>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <Tags tags={project.tags} />

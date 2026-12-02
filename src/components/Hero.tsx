@@ -2,12 +2,15 @@ import { useEffect, useMemo, useRef, type PointerEvent } from 'react';
 import { experience, profile } from '../data';
 import { t } from '../i18n';
 import { useTypewriter } from '../hooks';
-import { asset, initials } from '../utils';
+import { asset, initials, monthsBetween } from '../utils';
 import { Icon } from './Icon';
 
 export function Hero() {
   const roles = useMemo(() => (profile.roles?.length ? profile.roles : [profile.role]), []);
   /** Empresas en las que has trabajado, de la más reciente a la más antigua. */
+  // Años completos desde el primer trabajo (igual que en "Sobre mí")
+  const firstStart = [...experience].sort((a, b) => a.start.localeCompare(b.start))[0]?.start;
+  const years = firstStart ? Math.floor((monthsBetween(firstStart) - 1) / 12) : 0;
   const companies = [
     ...new Set([...experience].sort((a, b) => b.start.localeCompare(a.start)).map((e) => e.company)),
   ];
@@ -73,6 +76,11 @@ export function Hero() {
                 <span className="badge badge--success hero__badge">
                   <span className="dot" /> {profile.availability}
                 </span>
+              )}
+              {years > 0 && (
+                <a href="#experiencia" className="badge hero__badge hero__badge--mode">
+                  <Icon name="briefcase" size={13} /> {years}+ {t('años de experiencia', 'years of experience')}
+                </a>
               )}
               {profile.lookingFor && (
                 <a href="#contacto" className="badge hero__badge hero__badge--mode">
