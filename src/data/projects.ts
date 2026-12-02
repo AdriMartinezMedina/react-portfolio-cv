@@ -18,14 +18,4 @@ export const projects: Project[] = [
     featured: true,
     status: 'completado',
   },
-  {
-    id: 'redivins',
-    title: 'Redivins — tienda online de vinos',
-    description:
-      'Tienda online de vinos, espumosos, destilados y aceites con catálogo por categorías, carrito y sección de eventos y catas. Desarrollada con OctoberCMS durante mis prácticas en Refineria Web, como parte del equipo de desarrollo.',
-    tags: ['OctoberCMS', 'PHP', 'JavaScript', 'Bootstrap'],
-    demoUrl: 'https://redivins.com',
-    date: '2021-05',
-    status: 'completado',
-  },
 ];
