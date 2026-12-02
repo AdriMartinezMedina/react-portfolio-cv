@@ -31,6 +31,7 @@ export const profile: Profile = {
   ],
   cvPdf: '', // vacío: el botón "Descargar CV" genera un PDF desde la propia web
   availability: 'Disponibilidad inmediata',
+  heroTech: ['Java', 'Kotlin', '.NET', 'PHP'],
   socials: [
     { label: 'GitHub', url: 'https://github.com/AdriMartinezMedina', icon: 'github' },
     {
