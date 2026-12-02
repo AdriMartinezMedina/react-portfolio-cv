@@ -1,8 +1,8 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import { coreStack, experience } from '../data';
+import { coreStack, education, experience } from '../data';
 import { t } from '../i18n';
 import type { CaseStudy, Experience } from '../types';
-import { duration, formatMonths, formatRange, initials, jobId, monthsBetween } from '../utils';
+import { duration, formatMonths, formatRange, initials, jobId, monthsBetween, slug } from '../utils';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
@@ -21,6 +21,9 @@ const currentMonth = () => {
   const d = new Date();
   return d.getFullYear() * 12 + d.getMonth();
 };
+
+/** Ancla del caso de estudio de un puesto, p. ej. #caso-grupo-dynasoft. */
+export const caseId = (job: Experience) => `caso-${slug(job.company)}`;
 
 const usesTech = (job: Experience, tech: string | null) => !tech || !!job.tech?.includes(tech);
 
@@ -63,6 +66,10 @@ function CareerChart({ jobs, active, setActive, tech }: { jobs: Experience[] } &
   const pct = (m: number) => ((m - r0) / span) * 100;
   const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i);
   const summary = careerSummary(jobs);
+  // Estudios hechos a la vez que algún trabajo: se dibujan en una fila aparte
+  const studies = education.filter((ed) =>
+    jobs.some((j) => j.start < (ed.end ?? '9999-12') && (j.end ?? '9999-12') > ed.start),
+  );
 
   return (
     <Reveal className="career card">
@@ -106,7 +113,10 @@ function CareerChart({ jobs, active, setActive, tech }: { jobs: Experience[] } &
                   onMouseEnter={() => setActive(id)}
                   onMouseLeave={() => setActive(null)}
                 >
-                  <span className="career__label">{job.company}</span>
+                  <span className="career__label">
+                    {job.company}
+                    <small>{job.role}</small>
+                  </span>
                   <div className="career__track">
                     <a
                       href={`#${id}`}
@@ -122,6 +132,29 @@ function CareerChart({ jobs, active, setActive, tech }: { jobs: Experience[] } &
                       aria-hidden="true"
                     >
                       {duration(job.start, job.end)}
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+            {studies.map((ed) => {
+              const left = Math.max(0, pct(toMonth(ed.start)));
+              const right = pct((ed.end ? toMonth(ed.end) : currentMonth()) + 1);
+              return (
+                <li key={ed.start} className={`career__row career__row--study ${active || tech ? 'is-dim' : ''}`}>
+                  <span className="career__label">
+                    {ed.level ?? t('Formación', 'Education')}
+                    <small>{t('Formación en paralelo', 'Studies alongside work')}</small>
+                  </span>
+                  <div className="career__track">
+                    <a
+                      href="#formacion"
+                      className="career__bar career__bar--study"
+                      style={{ left: `${left}%`, width: `${right - left}%` }}
+                      aria-label={`${ed.title}, ${formatRange(ed.start, ed.end)}`}
+                    />
+                    <span className="career__len career__len--after" style={{ left: `${right}%` }} aria-hidden="true">
+                      {duration(ed.start, ed.end)}
                     </span>
                   </div>
                 </li>
@@ -143,9 +176,9 @@ function CareerChart({ jobs, active, setActive, tech }: { jobs: Experience[] } &
 }
 
 /** Caso de estudio desplegable: contexto, reto, qué hice y resultado. */
-function CaseStudyPanel({ study }: { study: CaseStudy }) {
+function CaseStudyPanel({ study, id }: { study: CaseStudy; id: string }) {
   return (
-    <details className="case">
+    <details className="case" id={id}>
       <summary>
         <span className="case__label">{t('Caso de estudio', 'Case study')}</span>
         <span className="case__title">{study.title}</span>
@@ -193,6 +226,38 @@ export function ExperienceSection() {
   const [active, setActive] = useState<string | null>(null);
   const [tech, setTech] = useState<string | null>(null);
   const matching = sorted.filter((j) => usesTech(j, tech)).length;
+
+  // Un enlace a #caso-… abre ese caso de estudio y lo lleva a pantalla
+  useEffect(() => {
+    const openFromHash = () => {
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      if (!hash.startsWith('caso-')) return;
+      const el = document.getElementById(hash);
+      if (el instanceof HTMLDetailsElement) {
+        el.open = true;
+        el.scrollIntoView({ block: 'start' });
+      }
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, []);
+
+  // Al imprimir (Descargar CV) los casos de estudio salen desplegados
+  useEffect(() => {
+    let opened: HTMLDetailsElement[] = [];
+    const before = () => {
+      opened = [...document.querySelectorAll<HTMLDetailsElement>('details.case:not([open])')];
+      opened.forEach((d) => (d.open = true));
+    };
+    const after = () => opened.forEach((d) => (d.open = false));
+    window.addEventListener('beforeprint', before);
+    window.addEventListener('afterprint', after);
+    return () => {
+      window.removeEventListener('beforeprint', before);
+      window.removeEventListener('afterprint', after);
+    };
+  }, []);
 
   // Otras secciones (p. ej. Habilidades) pueden pedir que se resalte una tecnología
   useEffect(() => {
@@ -268,6 +333,11 @@ export function ExperienceSection() {
                       {job.role}
                       {i === 0 && <span className="badge xp__badge">{t('Más reciente', 'Most recent')}</span>}
                       {job.type && <span className="badge xp__badge xp__badge--type">{job.type}</span>}
+                      {job.caseStudy && (
+                        <a href={`#${caseId(job)}`} className="badge xp__badge xp__badge--case no-print">
+                          <Icon name="file" size={12} /> {t('Caso de estudio', 'Case study')}
+                        </a>
+                      )}
                     </h3>
                     <p>
                       <strong>{job.company}</strong>
@@ -317,7 +387,7 @@ export function ExperienceSection() {
                   </div>
                 )}
 
-                {job.caseStudy && <CaseStudyPanel study={job.caseStudy} />}
+                {job.caseStudy && <CaseStudyPanel study={job.caseStudy} id={caseId(job)} />}
               </article>
             </Reveal>
           );

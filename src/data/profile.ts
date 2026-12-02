@@ -61,7 +61,7 @@ export const profile: Profile = {
       icon: 'zap',
       title: 'Resolutivo',
       text: 'Afronto los problemas con método y minuciosidad hasta dar con la solución.',
-      proof: { label: 'Ver caso de estudio', href: '#experiencia' },
+      proof: { label: 'Ver caso de estudio', href: '#caso-grupo-dynasoft' },
     },
   ],
   cvPdf: '', // vacío: el botón "Descargar CV" genera un PDF desde la propia web

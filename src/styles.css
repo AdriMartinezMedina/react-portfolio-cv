@@ -5802,3 +5802,73 @@ button.skills-legend.is-on {
   display: inline-block;
   width: 100%;
 }
+
+/* Gráfico de trayectoria: puesto bajo la empresa */
+.career__label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.career__label small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.career__row.is-active .career__label small {
+  color: var(--text);
+}
+
+/* Fila de formación en paralelo: barra rayada */
+.career__row--study {
+  margin-top: 0.35rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--border);
+}
+
+.career__bar--study {
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 5px, rgb(255 255 255 / 0.18) 5px 9px),
+    linear-gradient(90deg, var(--pink), var(--accent));
+  box-shadow: none;
+  opacity: 0.85;
+}
+
+/* Insignia "Caso de estudio" en la cabecera del puesto */
+.xp__badge--case {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  color: var(--accent);
+}
+
+.xp__badge--case:hover {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  text-decoration: none;
+}
+
+/* El caso de estudio se abre debajo de la cabecera fija */
+.case {
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+
+@media print {
+  .case {
+    break-inside: avoid;
+    background: none;
+  }
+
+  .case summary .letter__chevron,
+  .case__label {
+    display: none;
+  }
+
+  .case__metric strong {
+    background: none;
+    color: #000;
+  }
+}
