@@ -155,6 +155,18 @@ export const enLanguages: Record<string, Partial<Language>> = {
 
 /** Clave: id del proyecto. */
 export const enProjects: Record<string, Partial<Project>> = {
+  'travel-search-api': {
+    description:
+      'REST API to search and book flights and hotels, inspired by the travel industry I have worked in. My own code and data: airlines and hotels are fictional.',
+    role: 'Back-end design & development',
+    kind: 'REST API',
+    highlights: [
+      'Flight and hotel search with filters and sorting, plus bookings with a reference code and cancellation.',
+      'Hotel availability worked out night by night, with no overbooking thanks to optimistic and pessimistic locking.',
+      'Consistent errors (RFC 9457), Bean Validation and interactive Swagger documentation.',
+      '19 integration and unit tests, Docker and GitHub Actions on every push.',
+    ],
+  },
   'portfolio-cv': {
     title: 'Personal portfolio & CV',
     description:

@@ -7,6 +7,26 @@ import type { Project } from '../types';
 
 export const projects: Project[] = [
   {
+    id: 'travel-search-api',
+    title: 'Travel Search API',
+    description:
+      'API REST para buscar y reservar vuelos y hoteles, inspirada en el sector turístico en el que he trabajado. Código y datos propios: aerolíneas y hoteles ficticios.',
+    image: '/projects/travel-search-api.png',
+    role: 'Diseño y desarrollo backend',
+    kind: 'API REST',
+    highlights: [
+      'Búsqueda de vuelos y hoteles con filtros y ordenación, y reservas con localizador y cancelación.',
+      'Disponibilidad hotelera calculada noche a noche y sin overbooking gracias a bloqueos optimistas y pesimistas.',
+      'Errores uniformes (RFC 9457), validación con Bean Validation y documentación interactiva con Swagger.',
+      '19 tests de integración y unitarios, Docker y GitHub Actions en cada push.',
+    ],
+    tags: ['Java', 'Spring Boot', 'JPA', 'Docker'],
+    repoUrl: 'https://github.com/AdriMartinezMedina/travel-search-api',
+    date: '2026-12',
+    featured: true,
+    status: 'completado',
+  },
+  {
     id: 'portfolio-cv',
     title: 'Portfolio y CV personal',
     description:
@@ -24,7 +44,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/AdriMartinezMedina/react-portfolio-cv',
     demoUrl: 'https://adrimartinezmedina.github.io/react-portfolio-cv/',
     date: '2026-12',
-    featured: true,
+    featured: false,
     status: 'completado',
   },
 ];

@@ -53,7 +53,7 @@ function Tags({ tags }: { tags: string[] }) {
 
 /** Marco de navegador con la captura (o un fondo con el nombre si no hay captura). */
 function BrowserPreview({ project, scroll = false }: { project: Project; scroll?: boolean }) {
-  const host = hostOf(project.demoUrl);
+  const host = hostOf(project.demoUrl ?? project.repoUrl);
   return (
     <div className={`browser ${scroll ? 'browser--scroll' : ''}`}>
       <div className="browser__bar" aria-hidden="true">
@@ -88,7 +88,7 @@ type OnPreview = (project: Project) => void;
 /** Ventana a pantalla completa para recorrer la captura entera (útil sobre todo en móvil). */
 function PreviewDialog({ project, onClose }: { project: Project; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const host = hostOf(project.demoUrl);
+  const host = hostOf(project.demoUrl ?? project.repoUrl);
 
   useEffect(() => {
     const dialog = ref.current;
