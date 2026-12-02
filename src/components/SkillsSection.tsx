@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { coreStack, experience, languages, skills, softSkills } from '../data';
+import { coreStack, experience, languages, projects, skills, softSkills } from '../data';
 import { t } from '../i18n';
 import type { CoreTech } from '../types';
 import { formatMonths } from '../utils';
@@ -25,6 +25,14 @@ function usedAt(item: string): string[] {
     ...new Set(experience.filter((e) => e.tech?.some((t) => parts.includes(norm(t)))).map((e) => e.company)),
   ];
 }
+
+/** Proyectos propios en los que aparece una tecnología (según sus etiquetas). */
+function usedInProjects(item: string): string[] {
+  const parts = item.split('/').map((p) => norm(p.replace(/\(.*\)/, '')));
+  return projects.filter((p) => p.tags.some((tag) => parts.includes(norm(tag)))).map((p) => p.title);
+}
+
+type Filter = 'all' | 'job' | 'project';
 
 const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const CEFR_NAME = (): Record<string, string> => ({
@@ -90,12 +98,16 @@ function usage(tech: CoreTech) {
 
 export function SkillsSection() {
   const [query, setQuery] = useState('');
-  const [onlyPro, setOnlyPro] = useState(false);
+  const [filter, setFilter] = useState<Filter>('all');
   const inputRef = useRef<HTMLInputElement>(null);
   const q = norm(query);
 
   const total = skills.reduce((n, g) => n + g.items.length, 0);
   const pro = useMemo(() => new Map(skills.flatMap((g) => g.items).map((i) => [i, usedAt(i)])), []);
+  const side = useMemo(() => new Map(skills.flatMap((g) => g.items).map((i) => [i, usedInProjects(i)])), []);
+  const shown = (item: string) =>
+    filter === 'all' ||
+    (filter === 'job' ? (pro.get(item) ?? []).length > 0 : (side.get(item) ?? []).length > 0);
   const uses = useMemo(() => coreStack.map(usage), []);
   const maxMonths = Math.max(1, ...uses.map((u) => u?.months ?? 0));
   const matches = q ? skills.reduce((n, g) => n + g.items.filter((i) => norm(i).includes(q)).length, 0) : 0;
@@ -161,6 +173,21 @@ export function SkillsSection() {
                           ))}
                         </ul>
                       </div>
+                      {(() => {
+                        const own = projects.filter((p) => p.tags.some((tag) => tech.match.includes(tag)));
+                        return own.length > 0 ? (
+                          <div className="stack-card__used stack-card__used--projects">
+                            <small>{t('Y en mis proyectos', 'And in my projects')}</small>
+                            <ul>
+                              {own.map((p) => (
+                                <li key={p.id}>
+                                  <a href="#proyectos">{p.title}</a>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ) : null;
+                      })()}
                       <button
                         type="button"
                         className="stack-card__go no-print"
@@ -208,23 +235,33 @@ export function SkillsSection() {
               : t(`Sin coincidencias para «${query.trim()}»`, `No matches for “${query.trim()}”`)
             : t('Escribe para resaltar dónde aparece', 'Type to highlight where it appears')}
         </p>
-        <button
-          type="button"
-          className={`skills-legend ${onlyPro ? 'is-on' : ''}`}
-          aria-pressed={onlyPro}
-          onClick={() => setOnlyPro((v) => !v)}
-          title={t('Resaltar solo las tecnologías que he usado en un trabajo', 'Highlight only the technologies I’ve used in a job')}
-        >
-          <span className="pro-dot" aria-hidden="true" /> {t('Solo las usadas en un trabajo', 'Only those used in a job')}
-          <span className="skills-legend__switch" aria-hidden="true" />
-        </button>
+        <div className="skills-filter" role="group" aria-label={t('Resaltar tecnologías', 'Highlight technologies')}>
+          {(
+            [
+              ['all', t('Todas', 'All'), null],
+              ['job', t('En un trabajo', 'In a job'), 'pro-dot'],
+              ['project', t('En mis proyectos', 'In my projects'), 'side-dot'],
+            ] as const
+          ).map(([value, label, dot]) => (
+            <button
+              key={value}
+              type="button"
+              className={filter === value ? 'is-active' : undefined}
+              aria-pressed={filter === value}
+              onClick={() => setFilter(value)}
+            >
+              {dot && <span className={dot} aria-hidden="true" />}
+              {label}
+            </button>
+          ))}
+        </div>
       </Reveal>
 
       <div className="skills-masonry">
         {skills.map((group, i) => {
           const groupHits = q ? group.items.filter((item) => norm(item).includes(q)).length : 0;
-          const groupPro = group.items.filter((item) => (pro.get(item) ?? []).length > 0).length;
-          const groupDim = (q && groupHits === 0) || (onlyPro && groupPro === 0);
+          const groupShown = group.items.filter(shown).length;
+          const groupDim = (q && groupHits === 0) || groupShown === 0;
           return (
             <Reveal
               as="article"
@@ -242,23 +279,30 @@ export function SkillsSection() {
               <div className="tags">
                 {group.items.map((item) => {
                   const companies = pro.get(item) ?? [];
+                  const own = side.get(item) ?? [];
+                  const where = [
+                    companies.length ? t(`Usada en: ${companies.join(', ')}`, `Used at: ${companies.join(', ')}`) : '',
+                    own.length ? t(`Proyectos: ${own.join(', ')}`, `Projects: ${own.join(', ')}`) : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ');
                   const [main, sub] = splitParen(item);
                   const state = q
                     ? norm(item).includes(q)
                       ? 'is-match'
                       : 'is-dim'
-                    : onlyPro && companies.length === 0
-                      ? 'is-dim'
-                      : '';
+                    : shown(item)
+                      ? ''
+                      : 'is-dim';
                   return (
                     <span
                       key={item}
-                      className={`tag tag--lg ${companies.length ? 'tag--pro' : ''} ${state}`}
-                      title={companies.length ? t(`Usada en: ${companies.join(', ')}`, `Used at: ${companies.join(', ')}`) : undefined}
+                      className={`tag tag--lg ${companies.length ? 'tag--pro' : own.length ? 'tag--side' : ''} ${state}`}
+                      title={where || undefined}
                     >
                       {main}
                       {sub && <small className="tag__sub">{sub}</small>}
-                      {companies.length > 0 && <span className="sr-only"> ({t('usada en', 'used at')} {companies.join(', ')})</span>}
+                      {where && <span className="sr-only"> ({where})</span>}
                     </span>
                   );
                 })}

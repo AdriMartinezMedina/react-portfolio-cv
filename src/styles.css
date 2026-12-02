@@ -5706,3 +5706,99 @@ button.skills-legend.is-on {
 .highlight__proof:hover svg {
   translate: 3px 0;
 }
+
+/* Habilidades: filtro "Todas / En un trabajo / En mis proyectos" */
+.skills-filter {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin-left: auto;
+  padding: 0.2rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elev);
+}
+
+.skills-filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.skills-filter button:hover {
+  color: var(--text);
+}
+
+.skills-filter button.is-active {
+  background: color-mix(in srgb, var(--primary) 18%, var(--bg));
+  color: var(--text);
+}
+
+/* Punto de "usada en un proyecto propio": anillo azul */
+.side-dot,
+.tag--side::before {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.tag--side {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tag--side::before {
+  content: '';
+}
+
+/* Tarjetas del stack: proyectos propios */
+.stack-card__used--projects a {
+  color: var(--text);
+}
+
+.stack-card__used--projects li {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+.stack-card__used--projects a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  .skills-filter {
+    margin-left: 0;
+  }
+}
+
+@media print {
+  .tag--side::before {
+    display: none;
+  }
+}
+
+/* Separación entre la rejilla de tecnologías y el bloque de competencias / idiomas */
+.skills-masonry {
+  margin-bottom: 1.25rem;
+}
+
+.skills-masonry > * {
+  /* El margen inferior no siempre se respeta al final de una columna: se usa display: inline-block */
+  display: inline-block;
+  width: 100%;
+}

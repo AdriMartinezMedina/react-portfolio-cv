@@ -218,18 +218,18 @@ export const skills: SkillGroup[] = [
   {
     category: 'Lenguajes',
     icon: 'code',
-    items: ['Java', 'PHP', 'C#', 'JavaScript', 'HTML', 'CSS', 'SCSS / SASS', 'Kotlin'],
+    items: ['Java', 'PHP', 'C#', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'SCSS / SASS', 'Kotlin'],
   },
   {
     category: 'Frameworks y CMS',
     icon: 'layers',
-    items: ['.NET', 'Laravel', 'WordPress', 'OctoberCMS', 'PrestaShop', 'jQuery', 'Bootstrap', 'WinDev'],
+    items: ['.NET', 'Spring Boot', 'JPA / Hibernate', 'React', 'Laravel', 'WordPress', 'OctoberCMS', 'PrestaShop', 'jQuery', 'Bootstrap', 'WinDev'],
   },
   { category: 'Bases de datos', icon: 'database', items: ['MySQL', 'SQL', 'Oracle', 'PostgreSQL'] },
   {
     category: 'Herramientas',
     icon: 'tool',
-    items: ['Git', 'GitFlow', 'GitHub', 'Sourcetree', 'Subversion', 'Maven', 'Gradle', 'TomEE', 'XAMPP / WAMP / MAMP', 'Linux', 'Codex'],
+    items: ['Git', 'GitFlow', 'GitHub', 'GitHub Actions', 'Docker', 'Sourcetree', 'Subversion', 'Maven', 'Gradle', 'Vite', 'TomEE', 'XAMPP / WAMP / MAMP', 'Linux', 'Codex'],
   },
   {
     category: 'Entornos de desarrollo',
