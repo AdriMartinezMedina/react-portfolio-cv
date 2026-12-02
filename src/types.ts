@@ -87,6 +87,11 @@ export interface Experience {
 export interface Education {
   title: string;
   center: string;
+  /** Web del centro (el nombre del centro enlaza a ella). */
+  url?: string;
+  /** Tipo de estudio, p. ej. 'Universidad' o 'FP Grado Superior'. */
+  level?: string;
+  icon?: IconName;
   start: string;
   end?: string;
   description?: string;
@@ -124,6 +129,8 @@ export interface Certification {
 
 export interface Award {
   title: string;
+  /** Posición o distintivo corto que se muestra en grande, p. ej. '3º'. */
+  rank?: string;
   issuer: string;
   /** Formato 'AAAA-MM' */
   date: string;

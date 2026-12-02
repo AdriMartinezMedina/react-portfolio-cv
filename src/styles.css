@@ -1777,23 +1777,81 @@ img {
   box-shadow: 0 8px 20px -8px rgb(245 158 11 / 0.7);
 }
 
-/* Formación */
-.edu-grid {
+/* Formación: recorrido cronológico de izquierda a derecha */
+.edu-path {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(var(--steps, 3), minmax(0, 1fr));
   gap: 1.25rem;
 }
 
-.edu {
-  display: flex;
-  flex-direction: column;
-  transition: border-color 0.25s ease, translate 0.25s ease, opacity 0.7s ease var(--d, 0ms),
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+/* Línea que une los nodos */
+.edu-path::before {
+  content: '';
+  position: absolute;
+  top: calc(1.6rem + 7px);
+  left: 0.5rem;
+  right: 0.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--pink));
+  opacity: 0.55;
 }
 
-.edu:hover {
+.edu-step {
+  display: flex;
+  flex-direction: column;
+}
+
+.edu-step__node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  height: 2.5rem;
+  margin-bottom: 1.25rem;
+  padding-left: 0.5rem;
+}
+
+.edu-step__year {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2rem;
+  color: var(--primary);
+}
+
+.edu-step__dot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--primary);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 18%, transparent);
+  transition: background 0.25s;
+}
+
+.edu-step:hover .edu-step__dot,
+.edu-step:last-child .edu-step__dot {
+  background: var(--primary);
+}
+
+.edu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, translate 0.25s ease, box-shadow 0.25s ease;
+}
+
+.edu-step:hover .edu {
   translate: 0 -4px;
   border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--primary) 60%, transparent);
 }
 
 .edu__top {
@@ -1804,24 +1862,71 @@ img {
   margin-bottom: 1.1rem;
 }
 
+.edu__level {
+  font-size: 0.72rem;
+}
+
 .edu h3 {
   font-size: 1.08rem;
   line-height: 1.35;
 }
 
 .edu__center {
-  color: var(--primary);
+  margin: 0 0 0.9rem;
   font-weight: 600;
   font-size: 0.95rem;
-  margin: 0;
+}
+
+.edu__center a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.edu__center svg {
+  opacity: 0.7;
+}
+
+.edu__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.edu__meta small {
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
 .edu__desc {
   color: var(--muted);
   font-size: 0.95rem;
-  margin: 0.6rem 0 0;
+  margin: 0.9rem 0 0;
 }
 
+.edu__parallel {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: auto 0 0;
+  padding-top: 1rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.edu__parallel svg {
+  flex: none;
+  margin-top: 0.15em;
+  color: var(--accent);
+}
+
+.edu__parallel strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Cursos y premios */
 .award-list {
   list-style: none;
   margin: 0;
@@ -1845,6 +1950,9 @@ img {
 }
 
 .award__text small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   color: var(--muted);
 }
 
@@ -1852,6 +1960,93 @@ img {
   margin: 0.4rem 0 0;
   font-size: 0.93rem;
   color: var(--muted);
+}
+
+/* Premio destacado */
+.award--prize {
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.4rem 1.6rem;
+  background:
+    radial-gradient(ellipse 50% 90% at 0% 50%, rgb(245 158 11 / 0.14), transparent 70%),
+    var(--bg-elev);
+  border-color: color-mix(in srgb, #f59e0b 30%, var(--border));
+}
+
+.award__medal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: #fff;
+  background: conic-gradient(from 210deg, #fbbf24, #f59e0b, #d97706, #fbbf24);
+  box-shadow:
+    inset 0 0 0 4px rgb(255 255 255 / 0.25),
+    0 10px 24px -8px rgb(245 158 11 / 0.7);
+}
+
+.award__medal strong {
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+
+.award--prize .award__text > strong {
+  font-size: 1.08rem;
+}
+
+/* Móvil: el recorrido pasa a vertical */
+@media (max-width: 860px) {
+  .edu-path {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-left: 1.75rem;
+  }
+
+  .edu-path::before {
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 7px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(to bottom, var(--primary), var(--accent), var(--pink));
+  }
+
+  .edu-step {
+    position: relative;
+  }
+
+  .edu-step__node {
+    height: auto;
+    margin-bottom: 0.5rem;
+    padding-left: 0;
+  }
+
+  .edu-step__dot {
+    position: absolute;
+    left: calc(-1.75rem);
+    top: 0.1rem;
+  }
+
+  .award--prize {
+    align-items: flex-start;
+    padding: 1.25rem;
+  }
+
+  .award__medal {
+    width: 52px;
+    height: 52px;
+  }
+
+  .award__medal strong {
+    font-size: 1.15rem;
+  }
 }
 
 /* Habilidades */
@@ -2813,8 +3008,7 @@ img {
   }
 
   .quotes,
-  .award-list,
-  .edu-grid {
+  .award-list {
     grid-template-columns: minmax(0, 1fr);
   }
 }

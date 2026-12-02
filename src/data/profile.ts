@@ -130,18 +130,27 @@ export const education: Education[] = [
   {
     title: 'FP Superior Dual — Programación de Sistemas Informáticos (IFCT0609)',
     center: 'Escola Mallorquina (SOIB)',
+    url: 'https://soib.es/es/soib-formaciodual/',
+    level: 'FP Dual',
+    icon: 'code',
     start: '2021-08',
     end: '2022-03',
   },
   {
     title: 'Técnico Superior en Administración de Sistemas Informáticos en Red',
     center: 'Sant Josep Obrer',
+    url: 'https://www.santjosepobrer.es/es',
+    level: 'FP Grado Superior',
+    icon: 'monitor',
     start: '2019-09',
     end: '2021-03',
   },
   {
     title: 'Grado en Ingeniería Informática (2 cursos)',
     center: 'Universitat de les Illes Balears (UIB)',
+    url: 'https://www.uib.es',
+    level: 'Universidad',
+    icon: 'cap',
     start: '2016-09',
     end: '2018-06',
     description: 'Cursé los dos primeros años de la carrera.',
@@ -153,6 +162,7 @@ export const certifications: Certification[] = [];
 export const awards: Award[] = [
   {
     title: '3er puesto en el concurso EUREKA',
+    rank: '3º',
     issuer: 'PalmaActiva',
     date: '2021-11',
     description: 'Tercer premio en el concurso EUREKA, que consistía en la creación de un proyecto empresarial.',
