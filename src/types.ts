@@ -131,14 +131,21 @@ export interface Project {
   id: string;
   title: string;
   description: string;
-  /** Captura dentro de /public/projects, p. ej. '/projects/mi-web.png'. Opcional. */
+  /**
+   * Captura dentro de /public/projects, p. ej. '/projects/mi-web.jpg'. Opcional.
+   * En el proyecto destacado, si la captura es una página larga, se recorre al pasar el ratón.
+   */
   image?: string;
+  /** Tu papel en el proyecto, p. ej. 'Diseño y desarrollo'. */
+  role?: string;
+  /** Puntos clave de lo que hiciste (se muestran en el proyecto destacado). */
+  highlights?: string[];
   tags: string[];
   demoUrl?: string;
   repoUrl?: string;
   /** Formato 'AAAA-MM'. Se usa para ordenar (más reciente primero). */
   date: string;
-  /** Los destacados aparecen primero y con una etiqueta. */
+  /** El primer proyecto destacado se muestra en grande; el resto, primero en la rejilla. */
   featured?: boolean;
   status?: ProjectStatus;
 }

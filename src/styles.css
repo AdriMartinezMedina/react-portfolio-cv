@@ -1702,6 +1702,187 @@ img {
   color: inherit;
 }
 
+/* Marco de navegador (reutilizado en tarjetas y destacado) */
+.browser {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0b1020;
+}
+
+.browser__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.55rem 0.8rem;
+  background: #161d33;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.browser__bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.25);
+}
+
+.browser__bar i:nth-child(1) { background: #ff5f57; }
+.browser__bar i:nth-child(2) { background: #febc2e; }
+.browser__bar i:nth-child(3) { background: #28c840; }
+
+.browser__bar em {
+  flex: 1;
+  min-width: 0;
+  margin-left: 0.6rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.3);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-style: normal;
+  color: rgb(255 255 255 / 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.browser__screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.browser__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Recorrido de la captura al pasar el ratón (proyecto destacado) */
+.browser--scroll .browser__screen img {
+  transition: object-position 1.2s ease;
+}
+
+.feature:hover .browser--scroll .browser__screen img {
+  object-position: center bottom;
+  transition: object-position 7s linear;
+}
+
+.browser__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--primary) 70%, transparent), transparent 55%),
+    radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--accent) 60%, transparent), transparent 55%),
+    radial-gradient(circle at 70% 10%, color-mix(in srgb, var(--pink) 45%, transparent), transparent 45%),
+    #0b1020;
+}
+
+.browser__placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.browser__placeholder strong {
+  position: relative;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-shadow: 0 4px 24px rgb(0 0 0 / 0.35);
+}
+
+/* Proyecto destacado */
+.feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.5);
+  background:
+    radial-gradient(ellipse 60% 70% at 0% 0%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 100% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+    var(--bg-elev);
+  box-shadow: var(--shadow);
+}
+
+.feature__media .browser {
+  aspect-ratio: 16 / 11;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--primary) 60%, transparent);
+  transition: translate 0.4s ease, box-shadow 0.4s ease;
+}
+
+.feature:hover .feature__media .browser {
+  translate: 0 -4px;
+  box-shadow: 0 40px 70px -30px color-mix(in srgb, var(--primary) 75%, transparent);
+}
+
+.feature__hint {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.feature__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.feature__meta .project__date {
+  margin: 0;
+}
+
+.feature__title {
+  margin: 1rem 0 0.25rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.feature__role {
+  margin: 0 0 1rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+
+.feature__desc {
+  color: var(--muted);
+}
+
+.feature__list {
+  margin: 1rem 0 0.25rem;
+  font-size: 0.95rem;
+}
+
+.feature .project__links {
+  padding-top: 1.5rem;
+}
+
+/* Tarjetas */
 .project {
   padding: 0;
   overflow: hidden;
@@ -1722,87 +1903,23 @@ img {
 
 .project__media {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #0b1020;
 }
 
-.project__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.project__media .browser {
+  position: absolute;
+  inset: 0;
+}
+
+.project__media img,
+.project__media .browser__placeholder strong {
   transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .project:hover .project__media img,
-.project:hover .project__placeholder strong {
+.project:hover .project__media .browser__placeholder strong {
   scale: 1.05;
-}
-
-.project__placeholder {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 2.5rem 1.5rem 1.5rem;
-  text-align: center;
-  color: #fff;
-  background:
-    radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--primary) 70%, transparent), transparent 55%),
-    radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--accent) 60%, transparent), transparent 55%),
-    radial-gradient(circle at 70% 10%, color-mix(in srgb, var(--pink) 45%, transparent), transparent 45%),
-    #0b1020;
-}
-
-.project__placeholder::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-.project__placeholder strong {
-  position: relative;
-  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  text-shadow: 0 4px 24px rgb(0 0 0 / 0.35);
-  transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.project__browser {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0.6rem 0.85rem;
-  background: rgb(255 255 255 / 0.08);
-  border-bottom: 1px solid rgb(255 255 255 / 0.1);
-}
-
-.project__browser i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.35);
-}
-
-.project__browser em {
-  margin-left: 0.6rem;
-  padding: 0.1rem 0.6rem;
-  border-radius: 6px;
-  background: rgb(0 0 0 / 0.25);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.72rem;
-  font-style: normal;
-  color: rgb(255 255 255 / 0.8);
 }
 
 .project__badges {
@@ -1838,9 +1955,68 @@ img {
 
 .project__links {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: auto;
   padding-top: 1.25rem;
+}
+
+/* "Más proyectos en camino" */
+.soon {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1.5px dashed color-mix(in srgb, var(--primary) 35%, var(--border));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg-elev) 45%, transparent);
+}
+
+.soon--wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.soon__text {
+  flex: 1;
+}
+
+.soon h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+}
+
+.soon p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 860px) {
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .soon--wide {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* En pantallas táctiles no hay hover: sin pista ni recorrido */
+@media (hover: none) {
+  .feature__hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature:hover .browser--scroll .browser__screen img {
+    object-position: center top;
+  }
 }
 
 /* Contacto */
@@ -2239,6 +2415,7 @@ img {
   .mobile-menu,
   .no-print,
   #proyectos .project__media,
+  .feature__media,
   #contacto,
   .footer {
     display: none !important;
@@ -2324,6 +2501,11 @@ img {
     height: auto;
     overflow: visible;
     clip-path: none;
+  }
+
+  .feature {
+    grid-template-columns: 1fr;
+    background: none;
   }
 
   .project__links {
