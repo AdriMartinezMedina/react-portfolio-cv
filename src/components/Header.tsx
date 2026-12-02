@@ -17,7 +17,7 @@ function getInitialTheme(): Theme {
 const shortName = () => profile.name.split(/\s+/).slice(0, 2).join(' ');
 
 /** Selector de idioma ES / EN. */
-function LangSwitch({ onPick }: { onPick?: () => void }) {
+export function LangSwitch({ onPick }: { onPick?: () => void }) {
   const { lang, setLang } = useLang();
   return (
     <div className="lang-switch" role="group" aria-label={t('Idioma', 'Language')}>

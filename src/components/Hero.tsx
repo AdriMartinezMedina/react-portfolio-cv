@@ -68,11 +68,18 @@ export function Hero() {
       <div className="container">
         <div className="hero__inner">
           <div className="hero__text">
-            {profile.availability && (
-              <span className="badge badge--success hero__badge">
-                <span className="dot" /> {profile.availability}
-              </span>
-            )}
+            <div className="hero__badges">
+              {profile.availability && (
+                <span className="badge badge--success hero__badge">
+                  <span className="dot" /> {profile.availability}
+                </span>
+              )}
+              {profile.lookingFor && (
+                <a href="#contacto" className="badge hero__badge hero__badge--mode">
+                  <Icon name="web" size={13} /> {profile.lookingFor.modes.join(' · ')}
+                </a>
+              )}
+            </div>
 
             <p className="hero__hello">
               {t('Hola, soy', 'Hi, I’m')} <span className="wave" aria-hidden="true">👋</span>

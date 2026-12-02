@@ -180,6 +180,16 @@ export const enLanguages: Record<string, Partial<Language>> = {
 /** Clave: id del proyecto. */
 export const enProjects: Record<string, Partial<Project>> = {
   'travel-search-api': {
+    snippet: {
+      title: 'Example search',
+      code: `GET /api/flights/search?origin=PMI&destination=MAD
+                       &date=2026-12-12&passengers=2
+
+200 OK
+[{ "flightNumber": "XI3850", "airline": "Isla Air",
+   "durationMinutes": 80, "totalPrice": 119.98,
+   "seatsLeft": 47 }, …]`,
+    },
     description:
       'REST API to search and book flights and hotels, inspired by the travel industry I have worked in. My own code and data: airlines and hotels are fictional.',
     role: 'Back-end design & development',

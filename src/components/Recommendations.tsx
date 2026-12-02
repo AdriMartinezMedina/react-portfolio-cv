@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { experience, recommendations } from '../data';
+import { recommendations as originalRecommendations } from '../data/profile';
 import { getLang, t } from '../i18n';
 import type { Recommendation } from '../types';
 import { formatRange, initials, jobId } from '../utils';
@@ -12,8 +13,13 @@ const plain = (s: string) => s.replace(/\*\*/g, '').trim();
 
 /** Carta completa con aspecto de documento; el párrafo citado arriba queda marcado. */
 function Letter({ reco }: { reco: Recommendation }) {
+  // En inglés se puede alternar entre la traducción y la carta original en español
+  const original = originalRecommendations.find((r) => r.author === reco.author);
+  const canShowOriginal = getLang() === 'en' && !!original?.fullText?.length;
+  const [showOriginal, setShowOriginal] = useState(false);
   if (!reco.fullText || reco.fullText.length === 0) return null;
-  const quoted = plain(reco.text);
+  const shown = showOriginal && original ? original : reco;
+  const quoted = plain(shown.text);
 
   return (
     <details className="letter">
@@ -26,13 +32,21 @@ function Letter({ reco }: { reco: Recommendation }) {
       <div className="letter__paper">
         <header className="letter__head">
           <span className="letter__kind">{t('Carta de recomendación', 'Recommendation letter')}</span>
-          {getLang() === 'en' && <span>Translated from Spanish</span>}
-          {reco.company && <span>{reco.company}</span>}
+          {canShowOriginal ? (
+            <button type="button" className="letter__lang" onClick={() => setShowOriginal((v) => !v)}>
+              <Icon name="globe" size={13} />
+              {showOriginal ? 'Show English translation' : 'Translated from Spanish · Show original'}
+            </button>
+          ) : (
+            reco.company && <span>{reco.company}</span>
+          )}
         </header>
-        {reco.fullText.map((p, j) =>
+        {(shown.fullText ?? []).map((p, j) =>
           plain(p) === quoted ? (
             <p key={j} className="letter__quoted">
-              <span className="letter__tag">{t('Fragmento citado', 'Quoted excerpt')}</span>
+              <span className="letter__tag">
+                {showOriginal ? 'Fragmento citado (quoted excerpt)' : t('Fragmento citado', 'Quoted excerpt')}
+              </span>
               {p}
             </p>
           ) : (

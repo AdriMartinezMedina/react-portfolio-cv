@@ -3,6 +3,7 @@ import { navLinks, profile } from '../data';
 import { t } from '../i18n';
 import { useNow, zonedTime } from '../hooks';
 import { asset, formatDate, initials } from '../utils';
+import { LangSwitch } from './Header';
 import { Icon } from './Icon';
 
 const shortName = profile.name.split(/\s+/).slice(0, 2).join(' ');
@@ -188,7 +189,10 @@ export function Footer() {
           <span className="footer__made">
             {t('Hecho con', 'Built with')} React · TypeScript · Vite · {t('Actualizado:', 'Updated:')} {formatDate(__BUILD_DATE__)}
           </span>
-          <ToTop />
+          <div className="footer__end">
+            <LangSwitch />
+            <ToTop />
+          </div>
         </div>
       </div>
     </footer>

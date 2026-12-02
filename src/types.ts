@@ -202,6 +202,8 @@ export interface Project {
   repoUrl?: string;
   /** Formato 'AAAA-MM'. Se usa para ordenar (más reciente primero). */
   date: string;
+  /** Ejemplo de uso que se muestra como terminal en el proyecto destacado (p. ej. una petición a una API). */
+  snippet?: { title: string; code: string };
   /** El primer proyecto destacado se muestra en grande; el resto, primero en la rejilla. */
   featured?: boolean;
   status?: ProjectStatus;

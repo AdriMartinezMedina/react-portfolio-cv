@@ -22,6 +22,16 @@ export const projects: Project[] = [
     ],
     tags: ['Java', 'Spring Boot', 'JPA', 'Docker'],
     repoUrl: 'https://github.com/AdriMartinezMedina/travel-search-api',
+    snippet: {
+      title: 'Ejemplo de búsqueda',
+      code: `GET /api/flights/search?origin=PMI&destination=MAD
+                       &date=2026-12-12&passengers=2
+
+200 OK
+[{ "flightNumber": "XI3850", "airline": "Isla Air",
+   "durationMinutes": 80, "totalPrice": 119.98,
+   "seatsLeft": 47 }, …]`,
+    },
     date: '2026-12',
     featured: true,
     status: 'completado',

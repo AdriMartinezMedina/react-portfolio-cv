@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { awards, certifications, education, experience } from '../data';
+import { awards, certifications, education, experience, projects } from '../data';
 import { t } from '../i18n';
 import type { Education } from '../types';
 import { duration, formatDate, formatMonths, formatRange, monthsBetween } from '../utils';
@@ -46,7 +46,16 @@ function splitCode(title: string): [string, string | undefined] {
   return m ? [m[1], m[2]] : [title, undefined];
 }
 
+/** Tecnologías de mis proyectos que no he usado en ningún trabajo: aprendidas por mi cuenta. */
+function selfTaught() {
+  const atWork = new Set(experience.flatMap((e) => e.tech ?? []).map((x) => x.toLowerCase()));
+  return projects
+    .map((p) => ({ project: p, tech: p.tags.filter((tag) => !atWork.has(tag.toLowerCase())) }))
+    .filter((x) => x.tech.length > 0);
+}
+
 export function EducationSection() {
+  const learned = selfTaught();
   // Orden cronológico: se lee como un recorrido de izquierda a derecha
   const steps = [...education].sort((a, b) => a.start.localeCompare(b.start));
   const months = steps.reduce((n, ed) => n + monthsBetween(ed.start, ed.end), 0);
@@ -157,6 +166,39 @@ export function EducationSection() {
           );
         })}
       </ol>
+
+      {learned.length > 0 && (
+        <>
+          <Reveal as="h3" className="subheading">
+            {t('Aprendizaje por mi cuenta', 'Self-taught')}
+          </Reveal>
+          <Reveal className="card self-taught">
+            <p className="self-taught__intro">
+              <Icon name="book" size={18} />
+              {t(
+                'Tecnologías que no he usado en ningún trabajo y que he aprendido para mis propios proyectos:',
+                'Technologies I haven’t used in any job and learned for my own projects:',
+              )}
+            </p>
+            <ul className="self-taught__list">
+              {learned.map(({ project, tech }) => (
+                <li key={project.id}>
+                  <a href="#proyectos" className="self-taught__project">
+                    {project.title} <Icon name="arrow" size={13} />
+                  </a>
+                  <span className="tags">
+                    {tech.map((x) => (
+                      <span key={x} className="tag tag--side">
+                        {x}
+                      </span>
+                    ))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </>
+      )}
 
       {certifications.length > 0 && (
         <>

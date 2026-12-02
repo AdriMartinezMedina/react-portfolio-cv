@@ -65,7 +65,18 @@ function BrowserPreview({ project, scroll = false }: { project: Project; scroll?
       <div className="browser__screen">
         {project.image ? (
           <>
-            <img src={asset(project.image)} alt={t(`Captura de ${project.title}`, `Screenshot of ${project.title}`)} loading="lazy" />
+            <img
+              src={asset(project.image)}
+              alt={t(`Captura de ${project.title}`, `Screenshot of ${project.title}`)}
+              loading="lazy"
+              // Recorrido a velocidad constante: ~2 s por cada 1000 px de captura, sea cual sea su altura
+              onLoad={(e) => {
+                const img = e.currentTarget;
+                const px = (img.naturalHeight / img.naturalWidth) * 1280;
+                // En el contenedor, para que la barra de recorrido use el mismo ritmo
+                img.parentElement?.style.setProperty('--scroll-time', `${Math.max(4, Math.round(px / 500))}s`);
+              }}
+            />
             {/* Barra de desplazamiento que avanza a la vez que el recorrido de la captura */}
             {scroll && (
               <span className="browser__scrollbar no-print" aria-hidden="true">
@@ -188,6 +199,19 @@ function FeaturedProject({ project, onPreview }: { project: Project; onPreview: 
           )}
         </dl>
         <p className="feature__desc">{project.description}</p>
+        {project.snippet && (
+          <figure className="terminal">
+            <figcaption>
+              <i />
+              <i />
+              <i />
+              <span>{project.snippet.title}</span>
+            </figcaption>
+            <pre>
+              <code>{project.snippet.code}</code>
+            </pre>
+          </figure>
+        )}
         {project.highlights && project.highlights.length > 0 && (
           <ul className="check-list feature__list">
             {project.highlights.map((h) => (
