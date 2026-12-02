@@ -64,6 +64,7 @@ export const profile: Profile = {
   roles: ['Desarrollador de software', 'Full stack Java y Kotlin', 'Desarrollo web PHP y .NET'],
   heroTech: ['Java', 'Kotlin', '.NET', 'PHP'],
   sourceUrl: 'https://github.com/AdriMartinezMedina/react-portfolio-cv',
+  timeZone: 'Europe/Madrid',
   socials: [
     { label: 'GitHub', url: 'https://github.com/AdriMartinezMedina', icon: 'github' },
     {
