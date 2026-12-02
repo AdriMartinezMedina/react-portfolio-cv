@@ -1,0 +1,83 @@
+export type IconName = 'github' | 'linkedin' | 'mail' | 'web' | 'x' | 'phone' | 'location';
+
+export interface Social {
+  label: string;
+  url: string;
+  icon: IconName;
+}
+
+export interface Profile {
+  name: string;
+  role: string;
+  location: string;
+  email: string;
+  phone?: string;
+  /** Ruta a tu foto dentro de /public, p. ej. '/avatar.jpg'. Si no hay, se muestran tus iniciales. */
+  avatar?: string;
+  /** Frase corta que aparece bajo tu nombre. */
+  tagline: string;
+  /** Párrafos de la sección "Sobre mí". */
+  about: string[];
+  /** Ruta a tu CV en PDF dentro de /public, p. ej. '/cv.pdf'. Si no hay, el botón imprime la web. */
+  cvPdf?: string;
+  /** Texto de disponibilidad (p. ej. "Disponible para nuevas oportunidades"). Déjalo vacío para ocultarlo. */
+  availability?: string;
+  socials: Social[];
+}
+
+export interface Experience {
+  company: string;
+  role: string;
+  /** Formato 'AAAA-MM' */
+  start: string;
+  /** Formato 'AAAA-MM'. Omítelo si es tu trabajo actual. */
+  end?: string;
+  location?: string;
+  description: string;
+  achievements?: string[];
+  tech?: string[];
+}
+
+export interface Education {
+  title: string;
+  center: string;
+  start: string;
+  end?: string;
+  description?: string;
+}
+
+export interface SkillGroup {
+  category: string;
+  items: string[];
+}
+
+export interface Language {
+  name: string;
+  level: string;
+}
+
+export interface Certification {
+  name: string;
+  issuer: string;
+  date: string;
+  url?: string;
+}
+
+export type ProjectStatus = 'completado' | 'en desarrollo';
+
+export interface Project {
+  /** Identificador único, sin espacios. */
+  id: string;
+  title: string;
+  description: string;
+  /** Captura dentro de /public/projects, p. ej. '/projects/mi-web.png'. Opcional. */
+  image?: string;
+  tags: string[];
+  demoUrl?: string;
+  repoUrl?: string;
+  /** Formato 'AAAA-MM'. Se usa para ordenar (más reciente primero). */
+  date: string;
+  /** Los destacados aparecen primero y con una etiqueta. */
+  featured?: boolean;
+  status?: ProjectStatus;
+}

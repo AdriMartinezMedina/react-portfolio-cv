@@ -1,0 +1,36 @@
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+/** '2024-03' -> 'mar 2024' */
+export function formatDate(value?: string): string {
+  if (!value) return 'Actualidad';
+  const [year, month] = value.split('-');
+  if (!month) return year;
+  return `${MONTHS[Number(month) - 1] ?? ''} ${year}`.trim();
+}
+
+export function formatRange(start: string, end?: string): string {
+  return `${formatDate(start)} — ${formatDate(end)}`;
+}
+
+/** Duración aproximada, p. ej. '1 año 4 meses' */
+export function duration(start: string, end?: string): string {
+  const [sy, sm] = start.split('-').map(Number);
+  const now = new Date();
+  const [ey, em] = end ? end.split('-').map(Number) : [now.getFullYear(), now.getMonth() + 1];
+  const total = (ey - sy) * 12 + ((em || 1) - (sm || 1)) + 1;
+  const years = Math.floor(total / 12);
+  const months = total % 12;
+  const parts: string[] = [];
+  if (years) parts.push(`${years} ${years === 1 ? 'año' : 'años'}`);
+  if (months) parts.push(`${months} ${months === 1 ? 'mes' : 'meses'}`);
+  return parts.join(' ');
+}
+
+export function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join('');
+}
