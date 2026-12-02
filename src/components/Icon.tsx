@@ -14,7 +14,9 @@ type Name =
   | 'copy'
   | 'check'
   | 'search'
-  | 'expand';
+  | 'expand'
+  | 'clock'
+  | 'send';
 
 const paths: Record<Name, ReactElement> = {
   github: (
@@ -65,6 +67,13 @@ const paths: Record<Name, ReactElement> = {
     </>
   ),
   check: <path d="m5 12 5 5 9-10" />,
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  send: <path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" />,
   expand: <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />,
   search: (
     <>

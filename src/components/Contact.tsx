@@ -1,11 +1,57 @@
-import { useState, type FormEvent } from 'react';
-import { profile } from '../data/profile';
+import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { languages, profile } from '../data/profile';
+import { useNow, zonedTime } from '../hooks';
 import type { IconName } from '../types';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
 
-const reasons = ['Oferta de empleo', 'Proyecto o colaboración', 'Otro motivo'];
+interface Reason {
+  id: string;
+  /** Texto corto del botón */
+  label: string;
+  icon: IconName;
+  /** Texto del asunto del email */
+  subject: string;
+  placeholder: string;
+  /** Borrador para empezar a escribir */
+  template: string;
+}
+
+const firstName = profile.name.split(/\s+/)[0];
+
+const reasons: Reason[] = [
+  {
+    id: 'empleo',
+    label: 'Empleo',
+    icon: 'briefcase',
+    subject: 'Oferta de empleo',
+    placeholder: 'Cuéntame el puesto, el equipo y la modalidad (presencial, híbrido o remoto)…',
+    template:
+      `Hola, ${firstName}:\n\nTe escribo por un puesto de [puesto] en [empresa].\n\n- Modalidad: [presencial / híbrido / remoto]\n- Tecnologías: [stack]\n\n¿Te encaja que hablemos esta semana?`,
+  },
+  {
+    id: 'proyecto',
+    label: 'Proyecto',
+    icon: 'layers',
+    subject: 'Proyecto o colaboración',
+    placeholder: 'Cuéntame qué necesitas, para cuándo y cualquier detalle útil…',
+    template:
+      `Hola, ${firstName}:\n\nTengo un proyecto de [tipo de web o aplicación] y me gustaría contar contigo.\n\n- Qué necesito: [descripción]\n- Plazo aproximado: [fecha]\n\n¿Lo hablamos?`,
+  },
+  {
+    id: 'otro',
+    label: 'Otro',
+    icon: 'mail',
+    subject: 'Contacto',
+    placeholder: 'Cuéntame en qué puedo ayudarte…',
+    template: `Hola, ${firstName}:\n\n`,
+  },
+];
+
+const MAX_MESSAGE = 1500;
+const MIN_MESSAGE = 10;
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
 interface Method {
   icon: IconName;
@@ -64,18 +110,27 @@ function buildMethods(): Method[] {
   return methods;
 }
 
-function ContactMethod({ method }: { method: Method }) {
+/** Copia al portapapeles y marca "copiado" durante 2 s. */
+function useCopy() {
   const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    if (!method.copy) return;
+  const copy = async (text: string) => {
     try {
-      await navigator.clipboard.writeText(method.copy);
+      await navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+      return true;
     } catch {
-      window.location.href = method.href;
+      return false;
     }
+  };
+  return [copied, copy] as const;
+}
+
+function ContactMethod({ method }: { method: Method }) {
+  const [copied, copy] = useCopy();
+
+  const onCopy = async () => {
+    if (method.copy && !(await copy(method.copy))) window.location.href = method.href;
   };
 
   return (
@@ -106,11 +161,14 @@ function ContactMethod({ method }: { method: Method }) {
           <button
             type="button"
             className={`icon-btn method__copy ${copied ? 'is-copied' : ''}`}
-            onClick={copy}
+            onClick={onCopy}
             aria-label={copied ? `${method.label} copiado` : `Copiar ${method.label.toLowerCase()}`}
             title={copied ? '¡Copiado!' : 'Copiar'}
           >
             <Icon name={copied ? 'check' : 'copy'} size={16} />
+            <span className="method__toast" aria-hidden="true">
+              ¡Copiado!
+            </span>
           </button>
         )}
         <a
@@ -130,71 +188,247 @@ function ContactMethod({ method }: { method: Method }) {
   );
 }
 
+/** Ciudad, hora local en directo e idiomas en los que se puede contactar. */
+function ContactInfo() {
+  const now = useNow();
+  const city = profile.location.split(',')[0];
+  const t = profile.timeZone ? zonedTime(now, profile.timeZone) : null;
+  const working = t ? t.weekday >= 1 && t.weekday <= 5 && t.hour >= 9 && t.hour < 19 : false;
+  const langs = languages.map((l) => l.name.toLowerCase());
+  const langText = langs.length > 1 ? `${langs.slice(0, -1).join(', ')} o ${langs.at(-1)}` : langs[0];
+
+  return (
+    <dl className="contact-info">
+      <div>
+        <dt>
+          <Icon name="location" size={15} /> Ubicación
+        </dt>
+        <dd>{profile.location}</dd>
+      </div>
+      {t && (
+        <div>
+          <dt>
+            <Icon name="clock" size={15} /> Hora en {city}
+          </dt>
+          <dd>
+            <time className="contact-info__time">{t.label}</time>
+            <span className={`contact-info__state ${working ? 'is-on' : ''}`}>
+              <span className="status-dot" /> {working ? 'Horario laboral' : 'Fuera de horario'}
+            </span>
+          </dd>
+        </div>
+      )}
+      {langText && (
+        <div>
+          <dt>
+            <Icon name="globe" size={15} /> Idiomas
+          </dt>
+          <dd>Escríbeme en {langText}</dd>
+        </div>
+      )}
+    </dl>
+  );
+}
+
+type Errors = Partial<Record<'name' | 'message', string>>;
+
 function MessageForm() {
   const [name, setName] = useState('');
-  const [reason, setReason] = useState(reasons[0]);
+  const [company, setCompany] = useState('');
+  const [reasonId, setReasonId] = useState(reasons[0].id);
   const [message, setMessage] = useState('');
+  const [errors, setErrors] = useState<Errors>({});
+  const [tried, setTried] = useState(false);
   const [sent, setSent] = useState(false);
+  const [copied, copy] = useCopy();
+  const nameRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    const subject = `[Portfolio] ${reason}${name ? ` — ${name}` : ''}`;
-    const body = `${message.trim()}\n\n${name ? `— ${name}` : ''}`.trim();
+  const reason = reasons.find((r) => r.id === reasonId) ?? reasons[0];
+  const sender = [name.trim(), company.trim()].filter(Boolean).join(' · ');
+  const subject = `[Portfolio] ${reason.subject}${sender ? ` — ${sender}` : ''}`;
+  const body = `${message.trim()}\n\n${sender ? `— ${sender}` : ''}`.trim();
+
+  const validate = (n = name, m = message): Errors => {
+    const e: Errors = {};
+    if (!n.trim()) e.name = 'Dime cómo te llamas para poder responderte.';
+    if (m.trim().length < MIN_MESSAGE) e.message = `Escribe un mensaje de al menos ${MIN_MESSAGE} caracteres.`;
+    return e;
+  };
+
+  const submit = (e?: FormEvent) => {
+    e?.preventDefault();
+    setTried(true);
+    const found = validate();
+    setErrors(found);
+    if (found.name) return nameRef.current?.focus();
+    if (found.message) return messageRef.current?.focus();
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
 
-  return (
-    <form className="card contact-form" onSubmit={submit}>
-      <h3>Envíame un mensaje</h3>
+  // Ctrl/⌘ + Enter envía desde el mensaje
+  const onMessageKey = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) submit();
+  };
 
-      <label className="field">
-        <span>Nombre</span>
-        <input
-          type="text"
-          name="name"
-          autoComplete="name"
-          placeholder="Tu nombre o el de tu empresa"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-        />
-      </label>
+  const applyTemplate = () => {
+    setMessage(reason.template);
+    requestAnimationFrame(() => {
+      const el = messageRef.current;
+      if (!el) return;
+      el.focus();
+      // Selecciona el primer [hueco] para escribir encima directamente
+      const start = reason.template.indexOf('[');
+      const end = reason.template.indexOf(']') + 1;
+      if (start >= 0 && end > start) el.setSelectionRange(start, end);
+      else el.setSelectionRange(el.value.length, el.value.length);
+    });
+  };
+
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const length = message.length;
+
+  return (
+    <form className="card contact-form" onSubmit={submit} noValidate>
+      <div className="contact-form__head">
+        <h3>Envíame un mensaje</h3>
+        <span className="contact-form__step">Tarda menos de un minuto</span>
+      </div>
+
+      <div className="field-row">
+        <label className="field">
+          <span>
+            Nombre <em aria-hidden="true">*</em>
+          </span>
+          <input
+            ref={nameRef}
+            type="text"
+            name="name"
+            autoComplete="name"
+            placeholder="Tu nombre"
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value);
+              if (tried) setErrors(validate(e.target.value, message));
+            }}
+            required
+            aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? 'err-name' : undefined}
+          />
+          {errors.name && (
+            <small id="err-name" className="field__error">
+              {errors.name}
+            </small>
+          )}
+        </label>
+
+        <label className="field">
+          <span>
+            Empresa <small className="field__opt">(opcional)</small>
+          </span>
+          <input
+            type="text"
+            name="company"
+            autoComplete="organization"
+            placeholder="Dónde trabajas"
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+          />
+        </label>
+      </div>
 
       <fieldset className="field">
         <legend>Motivo</legend>
         <div className="reasons">
           {reasons.map((r) => (
-            <label key={r} className={`reason ${reason === r ? 'is-active' : ''}`}>
-              <input type="radio" name="reason" value={r} checked={reason === r} onChange={() => setReason(r)} />
-              {r}
+            <label key={r.id} className={`reason ${reasonId === r.id ? 'is-active' : ''}`}>
+              <input
+                type="radio"
+                name="reason"
+                value={r.id}
+                checked={reasonId === r.id}
+                onChange={() => setReasonId(r.id)}
+              />
+              <Icon name={r.icon} size={16} />
+              {r.label}
             </label>
           ))}
         </div>
       </fieldset>
 
       <label className="field">
-        <span>Mensaje</span>
+        <span className="field__label-row">
+          <span>
+            Mensaje <em aria-hidden="true">*</em>
+          </span>
+          {!message.trim() && (
+            <button type="button" className="field__link" onClick={applyTemplate}>
+              <Icon name="file" size={14} /> Usar plantilla
+            </button>
+          )}
+        </span>
         <textarea
+          ref={messageRef}
           name="message"
-          rows={5}
-          placeholder="Cuéntame en qué puedo ayudarte…"
+          rows={7}
+          maxLength={MAX_MESSAGE}
+          placeholder={reason.placeholder}
           value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          onChange={(e) => {
+            setMessage(e.target.value);
+            if (tried) setErrors(validate(name, e.target.value));
+          }}
+          onKeyDown={onMessageKey}
           required
+          aria-invalid={!!errors.message}
+          aria-describedby={`count-msg${errors.message ? ' err-msg' : ''}`}
         />
+        <span className="field__foot">
+          {errors.message ? (
+            <small id="err-msg" className="field__error">
+              {errors.message}
+            </small>
+          ) : (
+            <small className="field__hint">
+              <kbd>{isMac ? '⌘' : 'Ctrl'}</kbd> + <kbd>Enter</kbd> para enviar
+            </small>
+          )}
+          <small id="count-msg" className={`field__count ${length > MAX_MESSAGE * 0.9 ? 'is-near' : ''}`}>
+            {length} / {MAX_MESSAGE}
+          </small>
+        </span>
       </label>
 
       <button type="submit" className="btn btn--primary btn--glow contact-form__submit">
-        <Icon name="mail" size={18} /> Preparar email
+        <Icon name="send" size={18} /> {sent ? 'Abrir de nuevo el email' : 'Preparar email'}
       </button>
-      <p className="contact-form__note" aria-live="polite">
-        {sent
-          ? 'Se ha abierto tu aplicación de correo con el mensaje listo. Si no se abrió, escríbeme directamente a ' +
-            profile.email +
-            '.'
-          : 'Se abrirá tu aplicación de correo con el mensaje ya redactado para que solo tengas que enviarlo.'}
-      </p>
+
+      <div className="contact-form__note" aria-live="polite">
+        {sent ? (
+          <div className="contact-form__sent">
+            <p>
+              <Icon name="check" size={16} /> Se ha abierto tu aplicación de correo con el mensaje listo.
+              <br />
+              ¿No se ha abierto? Usa una de estas opciones:
+            </p>
+            <div className="contact-form__alt">
+              <a href={gmail} target="_blank" rel="noreferrer" className="btn btn--ghost btn--sm">
+                <Icon name="external" size={14} /> Abrir en Gmail
+              </a>
+              <button
+                type="button"
+                className="btn btn--ghost btn--sm"
+                onClick={() => copy(`Para: ${profile.email}\nAsunto: ${subject}\n\n${body}`)}
+              >
+                <Icon name={copied ? 'check' : 'copy'} size={14} /> {copied ? '¡Copiado!' : 'Copiar mensaje'}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <p>Se abrirá tu aplicación de correo con el mensaje ya redactado para que solo tengas que enviarlo.</p>
+        )}
+      </div>
     </form>
   );
 }
@@ -203,7 +437,12 @@ export function Contact() {
   const methods = buildMethods();
 
   return (
-    <Section id="contacto" index={6} title="Contacto">
+    <Section
+      id="contacto"
+      index={6}
+      title="Contacto"
+      subtitle="¿Tienes una oferta o un proyecto en mente? Me encantará escucharte."
+    >
       <Reveal className="contact">
         <div className="contact__glow" aria-hidden="true" />
 
@@ -227,9 +466,7 @@ export function Contact() {
             ))}
           </ul>
 
-          <p className="contact__location">
-            <Icon name="location" size={15} /> {profile.location}
-          </p>
+          <ContactInfo />
         </div>
 
         <MessageForm />

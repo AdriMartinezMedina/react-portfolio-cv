@@ -1,23 +1,12 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { navLinks } from '../data/navigation';
 import { profile } from '../data/profile';
+import { useNow, zonedTime } from '../hooks';
 import { asset, formatDate, initials } from '../utils';
 import { Icon } from './Icon';
 
 const shortName = profile.name.split(/\s+/).slice(0, 2).join(' ');
 const city = profile.location.split(',')[0];
-
-/** Hora local (se actualiza cada 20 s). */
-function useClock(timeZone?: string) {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    if (!timeZone) return;
-    const id = setInterval(() => setNow(new Date()), 20000);
-    return () => clearInterval(id);
-  }, [timeZone]);
-  if (!timeZone) return null;
-  return new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', timeZone }).format(now);
-}
 
 /** Botón "volver arriba" con un anillo que muestra cuánto se ha leído de la página. */
 function ToTop() {
@@ -60,7 +49,8 @@ function ToTop() {
 export function Footer() {
   const year = new Date().getFullYear();
   const socials = profile.socials.filter((s) => s.icon !== 'mail');
-  const time = useClock(profile.timeZone);
+  const now = useNow();
+  const time = profile.timeZone ? zonedTime(now, profile.timeZone).label : null;
   const [copied, setCopied] = useState(false);
   const wordmark = useRef<HTMLParagraphElement>(null);
 

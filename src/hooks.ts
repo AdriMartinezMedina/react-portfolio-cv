@@ -101,3 +101,31 @@ export function useTypewriter(words: string[], { type = 70, erase = 35, hold = 1
 
   return text;
 }
+
+/** Fecha y hora actuales, refrescadas cada `every` ms (para relojes en pantalla). */
+export function useNow(every = 20000) {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), every);
+    return () => clearInterval(id);
+  }, [every]);
+  return now;
+}
+
+/** Hora (HH:MM), día de la semana (0 = domingo) y hora entera en una zona horaria concreta. */
+export function zonedTime(now: Date, timeZone: string) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone,
+    hour: '2-digit',
+    minute: '2-digit',
+    weekday: 'short',
+    hourCycle: 'h23',
+  }).formatToParts(now);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  return {
+    label: `${get('hour')}:${get('minute')}`,
+    hour: Number(get('hour')),
+    weekday: days.indexOf(get('weekday')),
+  };
+}
