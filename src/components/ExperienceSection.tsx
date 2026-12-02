@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { coreStack, education, experience } from '../data';
 import { t } from '../i18n';
 import type { CaseStudy, Experience } from '../types';
-import { duration, formatMonths, formatRange, initials, jobId, monthsBetween, slug } from '../utils';
+import { duration, formatMonths, formatRange, initials, jobId, monthsBetween, renderAllSections, slug } from '../utils';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
@@ -234,6 +234,7 @@ export function ExperienceSection() {
       if (!hash.startsWith('caso-')) return;
       const el = document.getElementById(hash);
       if (el instanceof HTMLDetailsElement) {
+        renderAllSections();
         el.open = true;
         el.scrollIntoView({ block: 'start' });
       }

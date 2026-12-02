@@ -22,7 +22,7 @@ export const profile: Profile = {
   location: 'Palma de Mallorca, España',
   email: 'amartinezmedina21@gmail.com',
   phone: '673 56 82 38',
-  avatar: '/avatar.jpg',
+  avatar: '/avatar.webp',
   tagline:
     'Programador todoterreno: desarrollo webs y aplicaciones con Java, Kotlin, PHP, .NET y JavaScript.',
   about: [

@@ -1,7 +1,7 @@
 import { createElement, type CSSProperties, type HTMLAttributes } from 'react';
 import { useInView } from '../hooks';
 
-type Tag = 'div' | 'li' | 'article' | 'figure' | 'header' | 'aside' | 'section' | 'h3';
+type Tag = 'div' | 'li' | 'article' | 'figure' | 'header' | 'aside' | 'section' | 'h2' | 'h3';
 
 interface Props extends HTMLAttributes<HTMLElement> {
   /** Etiqueta HTML que se renderiza (div por defecto). */

@@ -1,0 +1,23 @@
+{
+  "measuredAt": "2026-12-02",
+  "tests": 27,
+  "testsPassed": 27,
+  "lighthouse": {
+    "mobile": {
+      "performance": 87,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    },
+    "desktop": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    }
+  },
+  "bundleKb": {
+    "js": 101,
+    "css": 17
+  }
+}

@@ -200,6 +200,8 @@ export interface Project {
   tags: string[];
   demoUrl?: string;
   repoUrl?: string;
+  /** Enlace a una explicación de cómo está hecho (p. ej. '#como-esta-hecha'). */
+  detailsUrl?: string;
   /** Formato 'AAAA-MM'. Se usa para ordenar (más reciente primero). */
   date: string;
   /** Ejemplo de uso que se muestra como terminal en el proyecto destacado (p. ej. una petición a una API). */

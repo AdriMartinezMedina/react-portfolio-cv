@@ -53,6 +53,7 @@ export const projects: Project[] = [
     tags: ['React', 'TypeScript', 'Vite', 'CSS'],
     repoUrl: 'https://github.com/AdriMartinezMedina/react-portfolio-cv',
     demoUrl: 'https://adrimartinezmedina.github.io/react-portfolio-cv/',
+    detailsUrl: '#como-esta-hecha',
     date: '2026-12',
     featured: false,
     status: 'completado',

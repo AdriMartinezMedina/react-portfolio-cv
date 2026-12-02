@@ -156,7 +156,13 @@ export function Hero() {
           <div className="hero__visual">
             <div className="hero__avatar">
               {profile.avatar ? (
-                <img src={asset(profile.avatar)} alt={t(`Foto de ${profile.name}`, `Photo of ${profile.name}`)} />
+                <img
+                  src={asset(profile.avatar)}
+                  alt={t(`Foto de ${profile.name}`, `Photo of ${profile.name}`)}
+                  width={600}
+                  height={600}
+                  fetchPriority="high"
+                />
               ) : (
                 <span>{initials(profile.name)}</span>
               )}

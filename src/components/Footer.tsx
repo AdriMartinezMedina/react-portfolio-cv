@@ -79,7 +79,7 @@ export function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <a href="#inicio" className="logo" aria-label={t(`${profile.name}, ir al inicio`, `${profile.name}, go to top`)}>
+            <a href="#inicio" className="logo" aria-label={t(`${shortName} ${profile.role}, ir al inicio`, `${shortName} ${profile.role}, go to top`)}>
               <span className="logo__mark" aria-hidden="true">
                 {initials(profile.name)}
               </span>
@@ -133,6 +133,11 @@ export function Footer() {
                   <Icon name={copied ? 'check' : 'copy'} size={16} />
                   {copied ? t('¡Email copiado!', 'Email copied!') : t('Copiar email', 'Copy email')}
                 </button>
+              </li>
+              <li>
+                <a href="#como-esta-hecha">
+                  <Icon name="layers" size={16} /> {t('Cómo está hecha esta web', 'How this site is made')}
+                </a>
               </li>
               {profile.sourceUrl && (
                 <li>

@@ -6,10 +6,19 @@
     <meta name="description" content="Portfolio y CV de Adrián Martínez Medina, desarrollador de software en Palma de Mallorca." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fuentes sin bloquear el primer pintado: se cargan en segundo plano y se aplican al llegar -->
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap"
+      />
+    </noscript>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Adrián Martínez Medina | Desarrollador de software</title>
   </head>

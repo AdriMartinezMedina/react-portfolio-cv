@@ -22,7 +22,7 @@ function hostOf(url?: string): string {
 }
 
 function ProjectLinks({ project }: { project: Project }) {
-  if (!project.demoUrl && !project.repoUrl) return null;
+  if (!project.demoUrl && !project.repoUrl && !project.detailsUrl) return null;
   return (
     <div className="project__links">
       {project.demoUrl && (
@@ -33,6 +33,11 @@ function ProjectLinks({ project }: { project: Project }) {
       {project.repoUrl && (
         <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn btn--ghost btn--sm">
           <Icon name="github" size={15} /> {t('Código', 'Code')}
+        </a>
+      )}
+      {project.detailsUrl && (
+        <a href={project.detailsUrl} className="btn btn--ghost btn--sm">
+          <Icon name="layers" size={15} /> {t('Cómo está hecha', 'How it’s made')}
         </a>
       )}
     </div>

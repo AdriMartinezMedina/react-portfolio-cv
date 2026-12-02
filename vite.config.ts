@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
@@ -9,5 +9,10 @@ export default defineConfig({
   define: {
     // Mes de la última publicación ('AAAA-MM'), se muestra en el pie de página
     __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 7)),
+  },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 });

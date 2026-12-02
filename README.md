@@ -1,5 +1,10 @@
 # Portfolio y CV personal
 
+[![Deploy](https://github.com/AdriMartinezMedina/react-portfolio-cv/actions/workflows/deploy.yml/badge.svg)](https://github.com/AdriMartinezMedina/react-portfolio-cv/actions/workflows/deploy.yml)
+[![Quality](https://github.com/AdriMartinezMedina/react-portfolio-cv/actions/workflows/quality.yml/badge.svg)](https://github.com/AdriMartinezMedina/react-portfolio-cv/actions/workflows/quality.yml)
+
+🌐 **[adrimartinezmedina.github.io/react-portfolio-cv](https://adrimartinezmedina.github.io/react-portfolio-cv/)** · [English version](https://adrimartinezmedina.github.io/react-portfolio-cv/?lang=en) · [Cómo está hecha](https://adrimartinezmedina.github.io/react-portfolio-cv/#como-esta-hecha)
+
 Web personal hecha con **React + TypeScript + Vite** que funciona como CV online y portfolio de proyectos.
 
 ## Comandos
@@ -9,7 +14,18 @@ npm install      # instalar dependencias (solo la primera vez)
 npm run dev      # servidor de desarrollo en http://localhost:5173
 npm run build    # genera la versión de producción en /dist
 npm run preview  # previsualiza la build de producción
+npm test         # tests (datos, traducciones e interfaz)
+npm run quality  # tests + Lighthouse; guarda las cifras en src/data/quality.json
 ```
+
+## Calidad
+
+- **Tests** con Vitest y Testing Library: fechas y capturas válidas, versión en inglés completa y la interfaz
+  funcionando en los dos idiomas. Si un test falla, GitHub Actions no publica la web.
+- **Lighthouse** en cada cambio (workflow *Quality*): falla si accesibilidad, buenas prácticas o SEO bajan de 95,
+  o el rendimiento en móvil baja de 80.
+- `npm run quality` mide de nuevo (mediana de 3 ejecuciones) y actualiza las cifras que se ven en la página
+  *Cómo está hecha*.
 
 ## Cómo editar el contenido
 

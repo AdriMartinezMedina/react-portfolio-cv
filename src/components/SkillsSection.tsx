@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { coreStack, experience, languages, projects, skills, softSkills } from '../data';
 import { t } from '../i18n';
 import type { CoreTech } from '../types';
-import { formatMonths } from '../utils';
+import { formatMonths, renderAllSections } from '../utils';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
@@ -61,6 +61,7 @@ function splitParen(item: string): [string, string | undefined] {
 /** Lleva a la sección de experiencia resaltando los puestos con esta tecnología. */
 function showInExperience(tech: string) {
   window.dispatchEvent(new CustomEvent('xp:filter', { detail: tech }));
+  renderAllSections();
   document.getElementById('experiencia')?.scrollIntoView({ behavior: 'smooth' });
 }
 

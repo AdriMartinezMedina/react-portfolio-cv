@@ -136,7 +136,7 @@ export function Header() {
     <>
       <header className={`header ${scrolled ? 'header--scrolled' : ''} ${open ? 'header--open' : ''}`}>
         <div className="header__bar">
-          <a href="#inicio" className="logo" onClick={close} aria-label={t(`${profile.name}, ir al inicio`, `${profile.name}, go to top`)}>
+          <a href="#inicio" className="logo" onClick={close} aria-label={t(`${shortName()} ${profile.role}, ir al inicio`, `${shortName()} ${profile.role}, go to top`)}>
             <span className="logo__mark" aria-hidden="true">
               {initials(profile.name)}
             </span>

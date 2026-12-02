@@ -70,3 +70,11 @@ export const slug = (s: string) =>
 
 /** Ancla de cada puesto en la sección de experiencia. */
 export const jobId = (job: Experience) => `xp-${slug(job.company)}-${job.start}`;
+
+/**
+ * Dibuja todas las secciones (desactiva content-visibility) antes de saltar a una de ellas,
+ * para que la posición de destino se calcule con las alturas reales.
+ */
+export function renderAllSections() {
+  document.documentElement.classList.add('cv-off');
+}
