@@ -7,6 +7,7 @@
 import type {
   Award,
   Certification,
+  CoreTech,
   Education,
   Experience,
   Language,
@@ -193,20 +194,29 @@ export const skills: SkillGroup[] = [
     icon: 'file',
     items: ['Microsoft Office (Word, Excel, PowerPoint)', 'Google Workspace (Gmail, Drive, Forms)'],
   },
-  {
-    category: 'Competencias personales',
-    icon: 'users',
-    items: [
-      'Resolución de problemas',
-      'Trabajo en equipo',
-      'Autoaprendizaje',
-      'Gestión del tiempo',
-      'Responsabilidad',
-      'Organización y puntualidad',
-      'Minuciosidad',
-      'Carné B y vehículo propio',
-    ],
-  },
+];
+
+/**
+ * Stack principal (arriba en Habilidades). El periodo y las empresas se calculan
+ * a partir de las etiquetas `tech` de tu experiencia que coincidan con `match`.
+ */
+export const coreStack: CoreTech[] = [
+  { name: 'Java', label: 'Jv', color: '#f89820', match: ['Java'] },
+  { name: 'Kotlin', label: 'Kt', color: '#7f52ff', match: ['Kotlin'] },
+  { name: 'PHP', label: 'php', color: '#777bb4', match: ['PHP'] },
+  { name: '.NET / C#', label: 'C#', color: '#512bd4', match: ['.NET', 'C#'] },
+  { name: 'JavaScript', label: 'JS', color: '#f7df1e', match: ['JavaScript'] },
+];
+
+export const softSkills: string[] = [
+  'Resolución de problemas',
+  'Trabajo en equipo',
+  'Autoaprendizaje',
+  'Gestión del tiempo',
+  'Responsabilidad',
+  'Organización y puntualidad',
+  'Minuciosidad',
+  'Carné B y vehículo propio',
 ];
 
 export const languages: Language[] = [

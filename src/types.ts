@@ -97,6 +97,17 @@ export interface SkillGroup {
   items: string[];
 }
 
+/** Tecnología principal: se destaca arriba en Habilidades. */
+export interface CoreTech {
+  name: string;
+  /** Texto corto del logo, p. ej. 'JS'. */
+  label: string;
+  /** Color de marca (hex). */
+  color: string;
+  /** Etiquetas de `experience[].tech` que cuentan como esta tecnología. */
+  match: string[];
+}
+
 export interface Language {
   name: string;
   level: string;
