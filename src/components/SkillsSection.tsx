@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { coreStack, experience, languages, skills, softSkills } from '../data/profile';
+import { coreStack, experience, languages, skills, softSkills } from '../data';
+import { t } from '../i18n';
 import type { CoreTech } from '../types';
 import { formatMonths } from '../utils';
 import { Icon } from './Icon';
@@ -26,21 +27,21 @@ function usedAt(item: string): string[] {
 }
 
 const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-const CEFR_NAME: Record<string, string> = {
-  A1: 'Básico',
-  A2: 'Elemental',
-  B1: 'Intermedio',
-  B2: 'Intermedio alto',
-  C1: 'Avanzado',
-  C2: 'Maestría',
-};
+const CEFR_NAME = (): Record<string, string> => ({
+  A1: t('Básico', 'Beginner'),
+  A2: t('Elemental', 'Elementary'),
+  B1: t('Intermedio', 'Intermediate'),
+  B2: t('Intermedio alto', 'Upper intermediate'),
+  C1: t('Avanzado', 'Advanced'),
+  C2: t('Maestría', 'Proficient'),
+});
 
 /** Nivel de idioma en la escala del MCER: cuántos tramos se rellenan y cómo se describe. */
 function cefr(level: string): { filled: number; label: string } {
   const l = level.toLowerCase();
-  if (l.includes('nativ') || l.includes('bilingüe')) return { filled: CEFR.length, label: 'Lengua materna' };
+  if (l.includes('nativ') || l.includes('bilingüe')) return { filled: CEFR.length, label: t('Lengua materna', 'Mother tongue') };
   const i = CEFR.findIndex((c) => l.includes(c.toLowerCase()));
-  return i >= 0 ? { filled: i + 1, label: CEFR_NAME[CEFR[i]] } : { filled: 3, label: level };
+  return i >= 0 ? { filled: i + 1, label: CEFR_NAME()[CEFR[i]] } : { filled: 3, label: level };
 }
 
 /** Separa el texto entre paréntesis: 'Office (Word, Excel)' -> ['Office', 'Word, Excel']. */
@@ -70,7 +71,7 @@ function usage(tech: CoreTech) {
   if (jobs.length === 0) return null;
   const from = jobs[0].start.slice(0, 4);
   const to = jobs.some((j) => !j.end)
-    ? 'actualidad'
+    ? t('actualidad', 'present')
     : jobs.map((j) => j.end as string).sort().at(-1)!.slice(0, 4);
   // Meses con esta tecnología, sin contar dos veces los solapes entre empleos
   const months = new Set<number>();
@@ -115,13 +116,13 @@ export function SkillsSection() {
     <Section
       id="habilidades"
       index={4}
-      title="Habilidades"
-      subtitle="Tecnologías, herramientas y competencias con las que trabajo."
+      title={t('Habilidades', 'Skills')}
+      subtitle={t('Tecnologías, herramientas y competencias con las que trabajo.', 'Technologies, tools and skills I work with.')}
     >
       {coreStack.length > 0 && (
         <>
           <Reveal as="h3" className="subheading subheading--first">
-            Stack principal
+            {t('Stack principal', 'Core stack')}
           </Reveal>
           <div className="stack-grid">
             {coreStack.map((tech, i) => {
@@ -147,13 +148,13 @@ export function SkillsSection() {
                     <>
                       <div className="stack-card__time">
                         <strong>{formatMonths(use.months)}</strong>
-                        <small>de experiencia profesional</small>
+                        <small>{t('de experiencia profesional', 'of professional experience')}</small>
                         <span className="stack-card__meter" aria-hidden="true">
                           <span style={{ width: `${(use.months / maxMonths) * 100}%` }} />
                         </span>
                       </div>
                       <div className="stack-card__used">
-                        <small>Usado en</small>
+                        <small>{t('Usado en', 'Used at')}</small>
                         <ul>
                           {use.companies.map((c) => (
                             <li key={c}>{c}</li>
@@ -165,7 +166,7 @@ export function SkillsSection() {
                         className="stack-card__go no-print"
                         onClick={() => showInExperience(tech.match[0])}
                       >
-                        Ver puestos <Icon name="arrow" size={14} />
+                        {t('Ver puestos', 'See roles')} <Icon name="arrow" size={14} />
                       </button>
                     </>
                   )}
@@ -177,7 +178,7 @@ export function SkillsSection() {
       )}
 
       <Reveal as="h3" className="subheading">
-        Tecnologías y herramientas <span className="subheading__count">{total}</span>
+        {t('Tecnologías y herramientas', 'Technologies and tools')} <span className="subheading__count">{total}</span>
       </Reveal>
 
       <Reveal className="skills-toolbar no-print">
@@ -189,11 +190,11 @@ export function SkillsSection() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => e.key === 'Escape' && setQuery('')}
-            placeholder="Busca una tecnología… (p. ej. SQL)"
-            aria-label="Buscar una tecnología o herramienta"
+            placeholder={t('Busca una tecnología… (p. ej. SQL)', 'Search a technology… (e.g. SQL)')}
+            aria-label={t('Buscar una tecnología o herramienta', 'Search a technology or tool')}
           />
           {query ? (
-            <button type="button" className="search__clear" onClick={() => setQuery('')} aria-label="Borrar búsqueda">
+            <button type="button" className="search__clear" onClick={() => setQuery('')} aria-label={t('Borrar búsqueda', 'Clear search')}>
               <Icon name="close" size={14} />
             </button>
           ) : (
@@ -203,18 +204,18 @@ export function SkillsSection() {
         <p className="skills-toolbar__info" aria-live="polite">
           {q
             ? matches > 0
-              ? `${matches} ${matches === 1 ? 'coincidencia' : 'coincidencias'}`
-              : `Sin coincidencias para «${query.trim()}»`
-            : 'Escribe para resaltar dónde aparece'}
+              ? `${matches} ${matches === 1 ? t('coincidencia', 'match') : t('coincidencias', 'matches')}`
+              : t(`Sin coincidencias para «${query.trim()}»`, `No matches for “${query.trim()}”`)
+            : t('Escribe para resaltar dónde aparece', 'Type to highlight where it appears')}
         </p>
         <button
           type="button"
           className={`skills-legend ${onlyPro ? 'is-on' : ''}`}
           aria-pressed={onlyPro}
           onClick={() => setOnlyPro((v) => !v)}
-          title="Resaltar solo las tecnologías que he usado en un trabajo"
+          title={t('Resaltar solo las tecnologías que he usado en un trabajo', 'Highlight only the technologies I’ve used in a job')}
         >
-          <span className="pro-dot" aria-hidden="true" /> Solo las usadas en un trabajo
+          <span className="pro-dot" aria-hidden="true" /> {t('Solo las usadas en un trabajo', 'Only those used in a job')}
           <span className="skills-legend__switch" aria-hidden="true" />
         </button>
       </Reveal>
@@ -253,11 +254,11 @@ export function SkillsSection() {
                     <span
                       key={item}
                       className={`tag tag--lg ${companies.length ? 'tag--pro' : ''} ${state}`}
-                      title={companies.length ? `Usada en: ${companies.join(', ')}` : undefined}
+                      title={companies.length ? t(`Usada en: ${companies.join(', ')}`, `Used at: ${companies.join(', ')}`) : undefined}
                     >
                       {main}
                       {sub && <small className="tag__sub">{sub}</small>}
-                      {companies.length > 0 && <span className="sr-only"> (usada en {companies.join(', ')})</span>}
+                      {companies.length > 0 && <span className="sr-only"> ({t('usada en', 'used at')} {companies.join(', ')})</span>}
                     </span>
                   );
                 })}
@@ -274,7 +275,7 @@ export function SkillsSection() {
               <span className="icon-tile icon-tile--soft">
                 <Icon name="users" size={20} />
               </span>
-              <h3>Competencias personales</h3>
+              <h3>{t('Competencias personales', 'Soft skills')}</h3>
             </header>
             <ul className="check-list soft-list">
               {softSkills.map((s) => (
@@ -290,8 +291,8 @@ export function SkillsSection() {
               <span className="icon-tile icon-tile--soft">
                 <Icon name="globe" size={20} />
               </span>
-              <h3>Idiomas</h3>
-              <span className="lang-scale">Escala MCER</span>
+              <h3>{t('Idiomas', 'Languages')}</h3>
+              <span className="lang-scale">{t('Escala MCER', 'CEFR scale')}</span>
             </header>
             <ul className="lang-list">
               {languages.map((l) => {

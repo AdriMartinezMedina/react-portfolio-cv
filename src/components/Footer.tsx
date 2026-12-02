@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { navLinks } from '../data/navigation';
-import { profile } from '../data/profile';
+import { navLinks, profile } from '../data';
+import { t } from '../i18n';
 import { useNow, zonedTime } from '../hooks';
 import { asset, formatDate, initials } from '../utils';
 import { Icon } from './Icon';
@@ -36,7 +36,7 @@ function ToTop() {
   }, [C]);
 
   return (
-    <a href="#inicio" className="to-top" aria-label="Volver arriba" title="Volver arriba">
+    <a href="#inicio" className="to-top" aria-label={t('Volver arriba', 'Back to top')} title={t('Volver arriba', 'Back to top')}>
       <svg className="to-top__progress" viewBox="0 0 44 44" aria-hidden="true">
         <circle className="to-top__track" cx="22" cy="22" r={R} />
         <circle ref={ring} className="to-top__ring" cx="22" cy="22" r={R} strokeDasharray={C} strokeDashoffset={C} />
@@ -78,7 +78,7 @@ export function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <a href="#inicio" className="logo" aria-label={`${profile.name}, ir al inicio`}>
+            <a href="#inicio" className="logo" aria-label={t(`${profile.name}, ir al inicio`, `${profile.name}, go to top`)}>
               <span className="logo__mark" aria-hidden="true">
                 {initials(profile.name)}
               </span>
@@ -96,14 +96,14 @@ export function Footer() {
               )}
               {time && (
                 <span className="footer__clock">
-                  <Icon name="location" size={14} /> {city} · <time>{time}</time> hora local
+                  <Icon name="location" size={14} /> {city} · <time>{time}</time> {t('hora local', 'local time')}
                 </span>
               )}
             </div>
           </div>
 
-          <nav className="footer__col" aria-label="Pie de página">
-            <h3>Navegación</h3>
+          <nav className="footer__col" aria-label={t('Pie de página', 'Footer')}>
+            <h3>{t('Navegación', 'Navigation')}</h3>
             <ul className="footer__links">
               {navLinks.map((l) => (
                 <li key={l.id}>
@@ -114,29 +114,29 @@ export function Footer() {
           </nav>
 
           <div className="footer__col">
-            <h3>Recursos</h3>
+            <h3>{t('Recursos', 'Resources')}</h3>
             <ul className="footer__list">
               <li>
                 {profile.cvPdf ? (
                   <a href={asset(profile.cvPdf)} download>
-                    <Icon name="download" size={16} /> Descargar CV
+                    <Icon name="download" size={16} /> {t('Descargar CV', 'Download CV')}
                   </a>
                 ) : (
                   <button type="button" onClick={() => window.print()}>
-                    <Icon name="download" size={16} /> Descargar CV
+                    <Icon name="download" size={16} /> {t('Descargar CV', 'Download CV')}
                   </button>
                 )}
               </li>
               <li>
                 <button type="button" onClick={copyEmail} aria-live="polite">
                   <Icon name={copied ? 'check' : 'copy'} size={16} />
-                  {copied ? '¡Email copiado!' : 'Copiar email'}
+                  {copied ? t('¡Email copiado!', 'Email copied!') : t('Copiar email', 'Copy email')}
                 </button>
               </li>
               {profile.sourceUrl && (
                 <li>
                   <a href={profile.sourceUrl} target="_blank" rel="noreferrer">
-                    <Icon name="github" size={16} /> Código de esta web
+                    <Icon name="github" size={16} /> {t('Código de esta web', 'Source code of this site')}
                   </a>
                 </li>
               )}
@@ -144,7 +144,7 @@ export function Footer() {
           </div>
 
           <div className="footer__col">
-            <h3>Contacto</h3>
+            <h3>{t('Contacto', 'Contact')}</h3>
             <ul className="footer__list">
               <li>
                 <a href={`mailto:${profile.email}`}>
@@ -186,7 +186,7 @@ export function Footer() {
             © {year} {profile.name}
           </span>
           <span className="footer__made">
-            Hecho con React · TypeScript · Vite · Actualizado: {formatDate(__BUILD_DATE__)}
+            {t('Hecho con', 'Built with')} React · TypeScript · Vite · {t('Actualizado:', 'Updated:')} {formatDate(__BUILD_DATE__)}
           </span>
           <ToTop />
         </div>

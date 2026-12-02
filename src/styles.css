@@ -449,6 +449,51 @@ img {
   flex: none;
 }
 
+/* Selector de idioma ES / EN */
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elev);
+}
+
+.lang-switch button {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 0.45rem;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang-switch button:hover {
+  color: var(--text);
+}
+
+.lang-switch button.is-active {
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+
+.mobile-menu__footer .lang-switch {
+  align-self: center;
+}
+
+/* En móviles pequeños el selector va dentro del menú */
+@media (max-width: 480px) {
+  .header__actions > .lang-switch {
+    display: none;
+  }
+}
+
 .theme-toggle svg {
   animation: pop 0.45s cubic-bezier(0.3, 0.7, 0.2, 1.4);
 }

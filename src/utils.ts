@@ -1,13 +1,16 @@
+import { t } from './i18n';
 import type { Experience } from './types';
 
-const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const MONTHS_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** '2024-03' -> 'mar 2024' */
 export function formatDate(value?: string): string {
-  if (!value) return 'Actualidad';
+  if (!value) return t('Actualidad', 'Present');
   const [year, month] = value.split('-');
   if (!month) return year;
-  return `${MONTHS[Number(month) - 1] ?? ''} ${year}`.trim();
+  const months = t('es', 'en') === 'en' ? MONTHS_EN : MONTHS_ES;
+  return `${months[Number(month) - 1] ?? ''} ${year}`.trim();
 }
 
 export function formatRange(start: string, end?: string): string {
@@ -27,8 +30,8 @@ export function formatMonths(total: number): string {
   const years = Math.floor(total / 12);
   const months = total % 12;
   const parts: string[] = [];
-  if (years) parts.push(`${years} ${years === 1 ? 'año' : 'años'}`);
-  if (months) parts.push(`${months} ${months === 1 ? 'mes' : 'meses'}`);
+  if (years) parts.push(`${years} ${years === 1 ? t('año', 'year') : t('años', 'years')}`);
+  if (months) parts.push(`${months} ${months === 1 ? t('mes', 'month') : t('meses', 'months')}`);
   return parts.join(' ');
 }
 

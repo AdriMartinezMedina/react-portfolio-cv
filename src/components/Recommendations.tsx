@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { experience, recommendations } from '../data/profile';
+import { experience, recommendations } from '../data';
+import { getLang, t } from '../i18n';
 import type { Recommendation } from '../types';
 import { formatRange, initials, jobId } from '../utils';
 import { Icon } from './Icon';
@@ -18,19 +19,20 @@ function Letter({ reco }: { reco: Recommendation }) {
     <details className="letter">
       <summary>
         <Icon name="file" size={16} />
-        <span className="letter__open">Leer carta completa</span>
-        <span className="letter__close">Ocultar carta</span>
+        <span className="letter__open">{t('Leer carta completa', 'Read full letter')}</span>
+        <span className="letter__close">{t('Ocultar carta', 'Hide letter')}</span>
         <span className="letter__chevron" aria-hidden="true" />
       </summary>
       <div className="letter__paper">
         <header className="letter__head">
-          <span className="letter__kind">Carta de recomendación</span>
+          <span className="letter__kind">{t('Carta de recomendación', 'Recommendation letter')}</span>
+          {getLang() === 'en' && <span>Translated from Spanish</span>}
           {reco.company && <span>{reco.company}</span>}
         </header>
         {reco.fullText.map((p, j) =>
           plain(p) === quoted ? (
             <p key={j} className="letter__quoted">
-              <span className="letter__tag">Fragmento citado</span>
+              <span className="letter__tag">{t('Fragmento citado', 'Quoted excerpt')}</span>
               {p}
             </p>
           ) : (
@@ -45,7 +47,7 @@ function Letter({ reco }: { reco: Recommendation }) {
             <strong>{reco.author}</strong>
             <small>
               {reco.role}
-              {reco.company && ` en ${reco.company}`}
+              {reco.company && t(` en ${reco.company}`, ` at ${reco.company}`)}
             </small>
           </span>
         </footer>
@@ -69,7 +71,7 @@ function RecommendationItem({ reco, delay }: { reco: Recommendation; delay: numb
             “
           </span>
           <span className="quote__kind">
-            <Icon name="file" size={14} /> Carta de recomendación
+            <Icon name="file" size={14} /> {t('Carta de recomendación', 'Recommendation letter')}
           </span>
         </div>
         <blockquote data-hl={hl ?? undefined}>
@@ -94,7 +96,7 @@ function RecommendationItem({ reco, delay }: { reco: Recommendation; delay: numb
       <aside className="reco__aside">
         {job && (
           <div className="card reco__box">
-            <small className="reco__label">Trabajamos juntos en</small>
+            <small className="reco__label">{t('Trabajamos juntos en', 'We worked together at')}</small>
             <div className="reco__job">
               <span className="xp__logo" aria-hidden="true">
                 {initials(job.company)}
@@ -109,14 +111,14 @@ function RecommendationItem({ reco, delay }: { reco: Recommendation; delay: numb
               </div>
             </div>
             <a href={`#${jobId(job)}`} className="reco__more no-print">
-              Ver en mi experiencia <Icon name="arrow" size={14} />
+              {t('Ver en mi experiencia', 'See in my experience')} <Icon name="arrow" size={14} />
             </a>
           </div>
         )}
 
         {reco.highlights && reco.highlights.length > 0 && (
           <div className="card reco__box reco__box--grow">
-            <small className="reco__label">Destaca de mí</small>
+            <small className="reco__label">{t('Destaca de mí', 'What stands out about me')}</small>
             <ul className="reco__points">
               {reco.highlights.map((h, i) => {
                 const linked = i < marks;
@@ -137,7 +139,8 @@ function RecommendationItem({ reco, delay }: { reco: Recommendation; delay: numb
             </ul>
             {marks > 0 && (
               <p className="reco__hint no-print">
-                <Icon name="search" size={13} /> Pasa el ratón para ver dónde lo dice en la cita.
+                <Icon name="search" size={13} />{' '}
+                {t('Pasa el ratón para ver dónde lo dice en la cita.', 'Hover to see where the quote says it.')}
               </p>
             )}
           </div>
@@ -151,7 +154,8 @@ export function Recommendations() {
   if (recommendations.length === 0) return null;
 
   return (
-    <Section id="recomendaciones" title="Recomendaciones" subtitle="Lo que dicen quienes han trabajado conmigo.">
+    <Section id="recomendaciones" title={t('Recomendaciones', 'Recommendations')}
+      subtitle={t('Lo que dicen quienes han trabajado conmigo.', 'What people who have worked with me say.')}>
       <div className="recos">
         {recommendations.map((r, i) => (
           <RecommendationItem key={r.author} reco={r} delay={i * 100} />

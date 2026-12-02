@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { profile } from '../data/profile';
-import { projects } from '../data/projects';
+import { profile, projects } from '../data';
+import { t } from '../i18n';
 import type { Project } from '../types';
 import { asset, formatDate } from '../utils';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
 
-const ALL = 'Todos';
+const ALL = '__all__';
 /** Los filtros por tecnología solo aparecen cuando hay suficientes proyectos. */
 const MIN_PROJECTS_FOR_FILTERS = 3;
 
@@ -27,12 +27,12 @@ function ProjectLinks({ project }: { project: Project }) {
     <div className="project__links">
       {project.demoUrl && (
         <a href={project.demoUrl} target="_blank" rel="noreferrer" className="btn btn--primary btn--sm">
-          <Icon name="external" size={15} /> Ver web
+          <Icon name="external" size={15} /> {t('Ver web', 'Live site')}
         </a>
       )}
       {project.repoUrl && (
         <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn btn--ghost btn--sm">
-          <Icon name="github" size={15} /> Código
+          <Icon name="github" size={15} /> {t('Código', 'Code')}
         </a>
       )}
     </div>
@@ -42,9 +42,9 @@ function ProjectLinks({ project }: { project: Project }) {
 function Tags({ tags }: { tags: string[] }) {
   return (
     <div className="tags">
-      {tags.map((t) => (
-        <span key={t} className="tag">
-          {t}
+      {tags.map((tag) => (
+        <span key={tag} className="tag">
+          {tag}
         </span>
       ))}
     </div>
@@ -65,7 +65,7 @@ function BrowserPreview({ project, scroll = false }: { project: Project; scroll?
       <div className="browser__screen">
         {project.image ? (
           <>
-            <img src={asset(project.image)} alt={`Captura de ${project.title}`} loading="lazy" />
+            <img src={asset(project.image)} alt={t(`Captura de ${project.title}`, `Screenshot of ${project.title}`)} loading="lazy" />
             {/* Barra de desplazamiento que avanza a la vez que el recorrido de la captura */}
             {scroll && (
               <span className="browser__scrollbar no-print" aria-hidden="true">
@@ -103,7 +103,7 @@ function PreviewDialog({ project, onClose }: { project: Project; onClose: () => 
     <dialog
       ref={ref}
       className="preview"
-      aria-label={`Captura completa de ${project.title}`}
+      aria-label={t(`Captura completa de ${project.title}`, `Full screenshot of ${project.title}`)}
       onClose={onClose}
       // Pulsar fuera del contenido (en el fondo) cierra la ventana
       onClick={(e) => e.target === ref.current && ref.current.close()}
@@ -113,12 +113,12 @@ function PreviewDialog({ project, onClose }: { project: Project; onClose: () => 
         <i />
         <i />
         {host && <em>{host}</em>}
-        <button type="button" className="preview__close" onClick={() => ref.current?.close()} aria-label="Cerrar" autoFocus>
+        <button type="button" className="preview__close" onClick={() => ref.current?.close()} aria-label={t('Cerrar', 'Close')} autoFocus>
           <Icon name="close" size={16} />
         </button>
       </div>
       <div className="preview__body">
-        {project.image && <img src={asset(project.image)} alt={`Captura completa de ${project.title}`} />}
+        {project.image && <img src={asset(project.image)} alt={t(`Captura completa de ${project.title}`, `Full screenshot of ${project.title}`)} />}
       </div>
     </dialog>
   );
@@ -132,11 +132,11 @@ function PreviewTrigger({ project, onPreview, scroll = false }: { project: Proje
       type="button"
       className="preview-trigger"
       onClick={() => onPreview(project)}
-      aria-label={`Ver la captura completa de ${project.title}`}
+      aria-label={t(`Ver la captura completa de ${project.title}`, `View the full screenshot of ${project.title}`)}
     >
       <BrowserPreview project={project} scroll={scroll} />
       <span className="preview-trigger__badge no-print" aria-hidden="true">
-        <Icon name="expand" size={14} /> Ver completa
+        <Icon name="expand" size={14} /> {t('Ver completa', 'View full')}
       </span>
     </button>
   );
@@ -149,38 +149,40 @@ function FeaturedProject({ project, onPreview }: { project: Project; onPreview: 
         <PreviewTrigger project={project} onPreview={onPreview} scroll />
         {project.image && (
           <p className="feature__hint no-print" aria-hidden="true">
-            <span className="hint--hover">Pasa el ratón para recorrerla o pulsa para verla completa</span>
-            <span className="hint--touch">Toca para ver la web completa</span>
+            <span className="hint--hover">
+              {t('Pasa el ratón para recorrerla o pulsa para verla completa', 'Hover to scroll through it or click to see it in full')}
+            </span>
+            <span className="hint--touch">{t('Toca para ver la web completa', 'Tap to see the whole site')}</span>
           </p>
         )}
       </div>
 
       <div className="feature__body">
         <div className="feature__meta">
-          <span className="badge">★ Destacado</span>
+          <span className="badge">★ {t('Destacado', 'Featured')}</span>
         </div>
         <h3 className="feature__title">{project.title}</h3>
         <dl className="feature__facts">
           {project.role && (
             <div>
-              <dt>Rol</dt>
+              <dt>{t('Rol', 'Role')}</dt>
               <dd>{project.role}</dd>
             </div>
           )}
           <div>
-            <dt>Fecha</dt>
+            <dt>{t('Fecha', 'Date')}</dt>
             <dd>{formatDate(project.date)}</dd>
           </div>
           <div>
-            <dt>Estado</dt>
+            <dt>{t('Estado', 'Status')}</dt>
             <dd>
               <span className={`status-dot ${project.status === 'en desarrollo' ? 'status-dot--wip' : ''}`} />
-              {project.status === 'en desarrollo' ? 'En desarrollo' : 'Completado'}
+              {project.status === 'en desarrollo' ? t('En desarrollo', 'In progress') : t('Completado', 'Completed')}
             </dd>
           </div>
           {project.kind && (
             <div>
-              <dt>Tipo</dt>
+              <dt>{t('Tipo', 'Type')}</dt>
               <dd>{project.kind}</dd>
             </div>
           )}
@@ -206,8 +208,8 @@ function ProjectCard({ project, delay, onPreview }: { project: Project; delay: n
       <div className="project__media">
         <PreviewTrigger project={project} onPreview={onPreview} />
         <div className="project__badges">
-          {project.featured && <span className="badge">★ Destacado</span>}
-          {project.status === 'en desarrollo' && <span className="badge badge--warn">En desarrollo</span>}
+          {project.featured && <span className="badge">★ {t('Destacado', 'Featured')}</span>}
+          {project.status === 'en desarrollo' && <span className="badge badge--warn">{t('En desarrollo', 'In progress')}</span>}
         </div>
       </div>
       <div className="project__body">
@@ -229,16 +231,18 @@ function ComingSoon({ wide, delay }: { wide: boolean; delay: number }) {
         <Icon name="code" size={22} />
       </span>
       <div className="soon__text">
-        <h3>Más proyectos en camino</h3>
+        <h3>{t('Más proyectos en camino', 'More projects on the way')}</h3>
         <p>
-          Estoy preparando nuevos proyectos para mostrar aquí. Mientras tanto, puedes ver mi código en GitHub o
-          contarme tu idea.
+          {t(
+            'Estoy preparando nuevos proyectos para mostrar aquí. Mientras tanto, puedes ver mi código en GitHub o contarme tu idea.',
+            'I’m preparing new projects to show here. Meanwhile, you can browse my code on GitHub or tell me about your idea.',
+          )}
         </p>
       </div>
       <div className="soon__actions">
         {github && (
           <a href={github.url} target="_blank" rel="noreferrer" className="btn btn--ghost btn--sm">
-            <Icon name="github" size={15} /> Ver mi GitHub
+            <Icon name="github" size={15} /> {t('Ver mi GitHub', 'My GitHub')}
           </a>
         )}
         <a
@@ -247,7 +251,7 @@ function ComingSoon({ wide, delay }: { wide: boolean; delay: number }) {
           // Deja elegido "Proyecto" como motivo en el formulario de contacto
           onClick={() => window.dispatchEvent(new CustomEvent('contact:reason', { detail: 'proyecto' }))}
         >
-          <Icon name="mail" size={15} /> Hablemos de tu proyecto
+          <Icon name="mail" size={15} /> {t('Hablemos de tu proyecto', 'Let’s talk about your project')}
         </a>
       </div>
     </Reveal>
@@ -279,9 +283,10 @@ export function ProjectsSection() {
   const grid = sorted.filter((p) => p !== featured && (filter === ALL || p.tags.includes(filter)));
 
   return (
-    <Section id="proyectos" index={5} title="Proyectos" subtitle="Webs y aplicaciones reales en las que he trabajado.">
+    <Section id="proyectos" index={5} title={t('Proyectos', 'Projects')}
+      subtitle={t('Webs y aplicaciones reales en las que he trabajado.', 'Real websites and applications I’ve worked on.')}>
       {showFilters && (
-        <Reveal className="filters no-print" role="group" aria-label="Filtrar por tecnología">
+        <Reveal className="filters no-print" role="group" aria-label={t('Filtrar por tecnología', 'Filter by technology')}>
           {tags.map(({ tag, count }) => (
             <button
               key={tag}
@@ -289,7 +294,7 @@ export function ProjectsSection() {
               onClick={() => setFilter(tag)}
               aria-pressed={filter === tag}
             >
-              {tag}
+              {tag === ALL ? t('Todos', 'All') : tag}
               <span className="chip__count">{count}</span>
             </button>
           ))}
@@ -304,7 +309,7 @@ export function ProjectsSection() {
         ))}
         {filter === ALL && <ComingSoon wide={grid.length === 0} delay={(grid.length % 3) * 100} />}
       </div>
-      {filter !== ALL && grid.length === 0 && <p className="muted">No hay proyectos con esta tecnología.</p>}
+      {filter !== ALL && grid.length === 0 && <p className="muted">{t('No hay proyectos con esta tecnología.', 'No projects with this technology.')}</p>}
       {preview && <PreviewDialog project={preview} onClose={() => setPreview(null)} />}
     </Section>
   );

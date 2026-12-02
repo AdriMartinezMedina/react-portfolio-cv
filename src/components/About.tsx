@@ -1,5 +1,5 @@
-import { experience, languages, profile } from '../data/profile';
-import { projects } from '../data/projects';
+import { experience, languages, profile, projects } from '../data';
+import { t } from '../i18n';
 import { useCountUp, useInView } from '../hooks';
 import { asset, formatDate } from '../utils';
 import { Icon } from './Icon';
@@ -7,11 +7,10 @@ import { Reveal } from './Reveal';
 import { RichText } from './RichText';
 import { Section } from './Section';
 
-const byStart = [...experience].sort((a, b) => a.start.localeCompare(b.start));
-const firstJob = byStart[0];
-const latestJob = byStart.at(-1);
+const sortedJobs = () => [...experience].sort((a, b) => a.start.localeCompare(b.start));
 
 function yearsOfExperience(): number {
+  const firstJob = sortedJobs()[0];
   if (!firstJob) return 0;
   const [y, m] = firstJob.start.split('-').map(Number);
   const now = new Date();
@@ -22,6 +21,11 @@ function yearsOfExperience(): number {
 /** Código corto de idioma para las cifras (ES · CA · EN). */
 const LANG_CODES: Record<string, string> = {
   español: 'ES',
+  spanish: 'ES',
+  catalan: 'CA',
+  english: 'EN',
+  french: 'FR',
+  german: 'DE',
   catalán: 'CA',
   inglés: 'EN',
   francés: 'FR',
@@ -66,6 +70,9 @@ function Stat({ value, suffix = '', label, sub, href, start, delay }: StatProps)
 }
 
 export function About() {
+  const byStart = sortedJobs();
+  const firstJob = byStart[0];
+  const latestJob = byStart.at(-1);
   const [statsRef, statsInView] = useInView<HTMLDivElement>();
 
   const years = yearsOfExperience();
@@ -74,20 +81,20 @@ export function About() {
     {
       value: years,
       suffix: '+',
-      label: plural(years, 'año de experiencia', 'años de experiencia'),
-      sub: firstJob ? `desde ${formatDate(firstJob.start)}` : 'Ver experiencia',
+      label: plural(years, t('año de experiencia', 'year of experience'), t('años de experiencia', 'years of experience')),
+      sub: firstJob ? t(`desde ${formatDate(firstJob.start)}`, `since ${formatDate(firstJob.start)}`) : t('Ver experiencia', 'See experience'),
       href: '#experiencia',
     },
-    { value: companies, label: plural(companies, 'empresa', 'empresas'), sub: 'Ver trayectoria', href: '#experiencia' },
+    { value: companies, label: plural(companies, t('empresa', 'company'), t('empresas', 'companies')), sub: t('Ver trayectoria', 'See career'), href: '#experiencia' },
     {
       value: projects.length,
-      label: plural(projects.length, 'proyecto', 'proyectos'),
-      sub: 'Ver proyectos',
+      label: plural(projects.length, t('proyecto', 'project'), t('proyectos', 'projects')),
+      sub: t('Ver proyectos', 'See projects'),
       href: '#proyectos',
     },
     {
       value: languages.length,
-      label: plural(languages.length, 'idioma', 'idiomas'),
+      label: plural(languages.length, t('idioma', 'language'), t('idiomas', 'languages')),
       sub: languages.map((l) => langCode(l.name)).join(' · '),
       href: '#habilidades',
     },
@@ -96,7 +103,7 @@ export function About() {
   const [lead, ...rest] = profile.about;
 
   return (
-    <Section id="sobre-mi" index={1} title="Sobre mí" subtitle="Un poco de mí, más allá del código.">
+    <Section id="sobre-mi" index={1} title={t('Sobre mí', 'About me')} subtitle={t('Un poco de mí, más allá del código.', 'A bit about me, beyond the code.')}>
       <div className="about">
         <div className="about__main">
           <Reveal className="about__text">
@@ -113,7 +120,7 @@ export function About() {
           </Reveal>
 
           <Reveal as="aside" className="card facts" delay={120}>
-            <h3 className="facts__title">En resumen</h3>
+            <h3 className="facts__title">{t('En resumen', 'At a glance')}</h3>
             <ul>
               {latestJob && (
                 <li>
@@ -121,7 +128,7 @@ export function About() {
                     <Icon name="code" size={18} />
                   </span>
                   <span className="facts__text">
-                    <small>{latestJob.end ? 'Último puesto' : 'Puesto actual'}</small>
+                    <small>{latestJob.end ? t('Último puesto', 'Latest role') : t('Puesto actual', 'Current role')}</small>
                     {latestJob.role} · {latestJob.company}
                   </span>
                 </li>
@@ -141,15 +148,15 @@ export function About() {
             <div className="facts__cta no-print">
               {profile.cvPdf ? (
                 <a href={asset(profile.cvPdf)} className="btn btn--ghost btn--sm" download>
-                  <Icon name="download" size={15} /> Descargar CV
+                  <Icon name="download" size={15} /> {t('Descargar CV', 'Download CV')}
                 </a>
               ) : (
                 <button type="button" className="btn btn--ghost btn--sm" onClick={() => window.print()}>
-                  <Icon name="download" size={15} /> Descargar CV
+                  <Icon name="download" size={15} /> {t('Descargar CV', 'Download CV')}
                 </button>
               )}
               <a href="#contacto" className="btn btn--primary btn--sm">
-                <Icon name="mail" size={15} /> Contactar
+                <Icon name="mail" size={15} /> {t('Contactar', 'Contact me')}
               </a>
             </div>
           </Reveal>
@@ -164,7 +171,7 @@ export function About() {
         {profile.highlights && profile.highlights.length > 0 && (
           <>
             <Reveal as="h3" className="about__subheading">
-              Lo que me define
+              {t('Lo que me define', 'What defines me')}
             </Reveal>
             <div className="highlights">
               {profile.highlights.map((h, i) => (

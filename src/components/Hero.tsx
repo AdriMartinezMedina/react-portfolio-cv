@@ -1,17 +1,16 @@
-import { useEffect, useRef, type PointerEvent } from 'react';
-import { experience, profile } from '../data/profile';
+import { useEffect, useMemo, useRef, type PointerEvent } from 'react';
+import { experience, profile } from '../data';
+import { t } from '../i18n';
 import { useTypewriter } from '../hooks';
 import { asset, initials } from '../utils';
 import { Icon } from './Icon';
 
-const roles = profile.roles?.length ? profile.roles : [profile.role];
-
-/** Empresas en las que has trabajado, de la más reciente a la más antigua. */
-const companies = [
-  ...new Set([...experience].sort((a, b) => b.start.localeCompare(a.start)).map((e) => e.company)),
-];
-
 export function Hero() {
+  const roles = useMemo(() => (profile.roles?.length ? profile.roles : [profile.role]), []);
+  /** Empresas en las que has trabajado, de la más reciente a la más antigua. */
+  const companies = [
+    ...new Set([...experience].sort((a, b) => b.start.localeCompare(a.start)).map((e) => e.company)),
+  ];
   const heroRef = useRef<HTMLElement>(null);
   const frame = useRef(0);
   const typed = useTypewriter(roles);
@@ -76,7 +75,7 @@ export function Hero() {
             )}
 
             <p className="hero__hello">
-              Hola, soy <span className="wave" aria-hidden="true">👋</span>
+              {t('Hola, soy', 'Hi, I’m')} <span className="wave" aria-hidden="true">👋</span>
             </p>
             <h1 className="hero__name">
               <span className="gradient-text">{profile.name}</span>
@@ -114,15 +113,15 @@ export function Hero() {
             <div className="hero__actions no-print">
               <div className="hero__cta">
                 <a href="#proyectos" className="btn btn--primary btn--glow">
-                  Ver proyectos <Icon name="arrow" size={16} />
+                  {t('Ver proyectos', 'See projects')} <Icon name="arrow" size={16} />
                 </a>
                 {profile.cvPdf ? (
                   <a href={asset(profile.cvPdf)} className="btn btn--ghost btn--glass" download>
-                    <Icon name="download" size={16} /> Descargar CV
+                    <Icon name="download" size={16} /> {t('Descargar CV', 'Download CV')}
                   </a>
                 ) : (
                   <button className="btn btn--ghost btn--glass" onClick={downloadCv}>
-                    <Icon name="download" size={16} /> Descargar CV
+                    <Icon name="download" size={16} /> {t('Descargar CV', 'Download CV')}
                   </button>
                 )}
               </div>
@@ -150,7 +149,7 @@ export function Hero() {
           <div className="hero__visual">
             <div className="hero__avatar">
               {profile.avatar ? (
-                <img src={asset(profile.avatar)} alt={`Foto de ${profile.name}`} />
+                <img src={asset(profile.avatar)} alt={t(`Foto de ${profile.name}`, `Photo of ${profile.name}`)} />
               ) : (
                 <span>{initials(profile.name)}</span>
               )}
@@ -166,7 +165,7 @@ export function Hero() {
 
         {companies.length > 0 && (
           <div className="hero__trust no-print">
-            <span className="hero__trust-label">Experiencia en</span>
+            <span className="hero__trust-label">{t('Experiencia en', 'Experience at')}</span>
             <ul>
               {companies.map((c) => (
                 <li key={c}>
@@ -178,7 +177,7 @@ export function Hero() {
         )}
       </div>
 
-      <a href="#sobre-mi" className="scroll-hint no-print" aria-label="Ir a Sobre mí">
+      <a href="#sobre-mi" className="scroll-hint no-print" aria-label={t('Ir a Sobre mí', 'Go to About')}>
         <span />
       </a>
     </section>

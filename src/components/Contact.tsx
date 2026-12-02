@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
-import { languages, profile } from '../data/profile';
+import { languages, profile } from '../data';
+import { getLang, t } from '../i18n';
 import { useNow, zonedTime } from '../hooks';
 import type { IconName } from '../types';
 import { Icon } from './Icon';
@@ -20,32 +21,42 @@ interface Reason {
 
 const firstName = profile.name.split(/\s+/)[0];
 
-const reasons: Reason[] = [
+const getReasons = (): Reason[] => [
   {
     id: 'empleo',
-    label: 'Empleo',
+    label: t('Empleo', 'Job'),
     icon: 'briefcase',
-    subject: 'Oferta de empleo',
-    placeholder: 'Cuéntame el puesto, el equipo y la modalidad (presencial, híbrido o remoto)…',
-    template:
+    subject: t('Oferta de empleo', 'Job opportunity'),
+    placeholder: t(
+      'Cuéntame el puesto, el equipo y la modalidad (presencial, híbrido o remoto)…',
+      'Tell me about the role, the team and the setup (on-site, hybrid or remote)…',
+    ),
+    template: t(
       `Hola, ${firstName}:\n\nTe escribo por un puesto de [puesto] en [empresa].\n\n- Modalidad: [presencial / híbrido / remoto]\n- Tecnologías: [stack]\n\n¿Te encaja que hablemos esta semana?`,
+      `Hi ${firstName},\n\nI'm reaching out about a [role] position at [company].\n\n- Setup: [on-site / hybrid / remote]\n- Tech stack: [stack]\n\nWould you be up for a chat this week?`,
+    ),
   },
   {
     id: 'proyecto',
-    label: 'Proyecto',
+    label: t('Proyecto', 'Project'),
     icon: 'layers',
-    subject: 'Proyecto o colaboración',
-    placeholder: 'Cuéntame qué necesitas, para cuándo y cualquier detalle útil…',
-    template:
+    subject: t('Proyecto o colaboración', 'Project or collaboration'),
+    placeholder: t(
+      'Cuéntame qué necesitas, para cuándo y cualquier detalle útil…',
+      'Tell me what you need, by when, and any useful details…',
+    ),
+    template: t(
       `Hola, ${firstName}:\n\nTengo un proyecto de [tipo de web o aplicación] y me gustaría contar contigo.\n\n- Qué necesito: [descripción]\n- Plazo aproximado: [fecha]\n\n¿Lo hablamos?`,
+      `Hi ${firstName},\n\nI have a [type of website or app] project and I'd like to work with you.\n\n- What I need: [description]\n- Rough deadline: [date]\n\nShall we talk?`,
+    ),
   },
   {
     id: 'otro',
-    label: 'Otro',
+    label: t('Otro', 'Other'),
     icon: 'mail',
-    subject: 'Contacto',
-    placeholder: 'Cuéntame en qué puedo ayudarte…',
-    template: `Hola, ${firstName}:\n\n`,
+    subject: t('Contacto', 'Contact'),
+    placeholder: t('Cuéntame en qué puedo ayudarte…', 'Tell me how I can help…'),
+    template: t(`Hola, ${firstName}:\n\n`, `Hi ${firstName},\n\n`),
   },
 ];
 
@@ -127,17 +138,17 @@ function buildMethods(): Method[] {
       label: 'Email',
       value: profile.email,
       href: `mailto:${profile.email}`,
-      action: 'Escribir',
+      action: t('Escribir', 'Write'),
       copy: profile.email,
     },
   ];
   if (profile.phone) {
     methods.push({
       icon: 'phone',
-      label: 'Teléfono',
+      label: t('Teléfono', 'Phone'),
       value: profile.phone,
       href: `tel:${profile.phone.replace(/\s/g, '')}`,
-      action: 'Llamar',
+      action: t('Llamar', 'Call'),
       copy: profile.phone,
     });
   }
@@ -149,7 +160,7 @@ function buildMethods(): Method[] {
         label: s.label,
         value: socialValue(s.icon, s.url),
         href: s.url,
-        action: s.icon === 'linkedin' ? 'Conectar' : 'Ver perfil',
+        action: s.icon === 'linkedin' ? t('Conectar', 'Connect') : t('Ver perfil', 'View profile'),
         external: true,
       });
     });
@@ -208,12 +219,12 @@ function ContactMethod({ method }: { method: Method }) {
             type="button"
             className={`icon-btn method__copy ${copied ? 'is-copied' : ''}`}
             onClick={onCopy}
-            aria-label={copied ? `${method.label} copiado` : `Copiar ${method.label.toLowerCase()}`}
-            title={copied ? '¡Copiado!' : 'Copiar'}
+            aria-label={copied ? t(`${method.label} copiado`, `${method.label} copied`) : t(`Copiar ${method.label.toLowerCase()}`, `Copy ${method.label.toLowerCase()}`)}
+            title={copied ? t('¡Copiado!', 'Copied!') : t('Copiar', 'Copy')}
           >
             <Icon name={copied ? 'check' : 'copy'} size={16} />
             <span className="method__toast" aria-hidden="true">
-              ¡Copiado!
+              {t('¡Copiado!', 'Copied!')}
             </span>
           </button>
         )}
@@ -228,7 +239,7 @@ function ContactMethod({ method }: { method: Method }) {
         </a>
       </div>
       <span className="sr-only" aria-live="polite">
-        {copied ? `${method.label} copiado al portapapeles` : ''}
+        {copied ? t(`${method.label} copiado al portapapeles`, `${method.label} copied to clipboard`) : ''}
       </span>
     </li>
   );
@@ -238,28 +249,30 @@ function ContactMethod({ method }: { method: Method }) {
 function ContactInfo() {
   const now = useNow();
   const city = profile.location.split(',')[0];
-  const t = profile.timeZone ? zonedTime(now, profile.timeZone) : null;
-  const working = t ? t.weekday >= 1 && t.weekday <= 5 && t.hour >= 9 && t.hour < 19 : false;
-  const langs = languages.map((l) => l.name.toLowerCase());
-  const langText = langs.length > 1 ? `${langs.slice(0, -1).join(', ')} o ${langs.at(-1)}` : langs[0];
+  const tz = profile.timeZone ? zonedTime(now, profile.timeZone) : null;
+  const working = tz ? tz.weekday >= 1 && tz.weekday <= 5 && tz.hour >= 9 && tz.hour < 19 : false;
+  // En español los idiomas van en minúscula; en inglés, con mayúscula
+  const langs = languages.map((l) => (getLang() === 'en' ? l.name : l.name.toLowerCase()));
+  const langText =
+    langs.length > 1 ? `${langs.slice(0, -1).join(', ')} ${t('o', 'or')} ${langs.at(-1)}` : langs[0];
 
   return (
     <dl className="contact-info">
       <div>
         <dt>
-          <Icon name="location" size={15} /> Ubicación
+          <Icon name="location" size={15} /> {t('Ubicación', 'Location')}
         </dt>
         <dd>{profile.location}</dd>
       </div>
-      {t && (
+      {tz && (
         <div>
           <dt>
-            <Icon name="clock" size={15} /> Hora en {city}
+            <Icon name="clock" size={15} /> {t('Hora en', 'Time in')} {city}
           </dt>
           <dd>
-            <time className="contact-info__time">{t.label}</time>
+            <time className="contact-info__time">{tz.label}</time>
             <span className={`contact-info__state ${working ? 'is-on' : ''}`}>
-              <span className="status-dot" /> {working ? 'Horario laboral' : 'Fuera de horario'}
+              <span className="status-dot" /> {working ? t('Horario laboral', 'Working hours') : t('Fuera de horario', 'Outside working hours')}
             </span>
           </dd>
         </div>
@@ -267,9 +280,9 @@ function ContactInfo() {
       {langText && (
         <div>
           <dt>
-            <Icon name="globe" size={15} /> Idiomas
+            <Icon name="globe" size={15} /> {t('Idiomas', 'Languages')}
           </dt>
-          <dd>Escríbeme en {langText}</dd>
+          <dd>{t('Escríbeme en', 'Write to me in')} {langText}</dd>
         </div>
       )}
     </dl>
@@ -280,6 +293,7 @@ type Errors = Partial<Record<'name' | 'message', string>>;
 
 function MessageForm() {
   const [draft] = useState(loadDraft);
+  const reasons = getReasons();
   const [name, setName] = useState(draft.name ?? '');
   const [company, setCompany] = useState(draft.company ?? '');
   const [reasonId, setReasonId] = useState(
@@ -331,8 +345,11 @@ function MessageForm() {
 
   const validate = (n = name, m = message): Errors => {
     const e: Errors = {};
-    if (!n.trim()) e.name = 'Dime cómo te llamas para poder responderte.';
-    if (m.trim().length < MIN_MESSAGE) e.message = `Escribe un mensaje de al menos ${MIN_MESSAGE} caracteres.`;
+    if (!n.trim()) e.name = t('Dime cómo te llamas para poder responderte.', 'Tell me your name so I can reply.');
+    if (m.trim().length < MIN_MESSAGE) e.message = t(
+        `Escribe un mensaje de al menos ${MIN_MESSAGE} caracteres.`,
+        `Write a message of at least ${MIN_MESSAGE} characters.`,
+      );
     return e;
   };
 
@@ -372,30 +389,30 @@ function MessageForm() {
   return (
     <form className="card contact-form" onSubmit={submit} noValidate>
       <div className="contact-form__head">
-        <h3>Envíame un mensaje</h3>
+        <h3>{t('Envíame un mensaje', 'Send me a message')}</h3>
         {hasDraft ? (
           <span className="contact-form__draft" aria-live="polite">
-            <Icon name="check" size={13} /> Borrador guardado
+            <Icon name="check" size={13} /> {t('Borrador guardado', 'Draft saved')}
             <button type="button" onClick={discardDraft}>
-              Descartar
+              {t('Descartar', 'Discard')}
             </button>
           </span>
         ) : (
-          <span className="contact-form__step">Tarda menos de un minuto</span>
+          <span className="contact-form__step">{t('Tarda menos de un minuto', 'Takes less than a minute')}</span>
         )}
       </div>
 
       <div className="field-row">
         <label className="field">
           <span>
-            Nombre <em aria-hidden="true">*</em>
+            {t('Nombre', 'Name')} <em aria-hidden="true">*</em>
           </span>
           <input
             ref={nameRef}
             type="text"
             name="name"
             autoComplete="name"
-            placeholder="Tu nombre"
+            placeholder={t('Tu nombre', 'Your name')}
             value={name}
             onChange={(e) => {
               setName(e.target.value);
@@ -414,13 +431,13 @@ function MessageForm() {
 
         <label className="field">
           <span>
-            Empresa <small className="field__opt">(opcional)</small>
+            {t('Empresa', 'Company')} <small className="field__opt">({t('opcional', 'optional')})</small>
           </span>
           <input
             type="text"
             name="company"
             autoComplete="organization"
-            placeholder="Dónde trabajas"
+            placeholder={t('Dónde trabajas', 'Where you work')}
             value={company}
             onChange={(e) => setCompany(e.target.value)}
           />
@@ -428,7 +445,7 @@ function MessageForm() {
       </div>
 
       <fieldset className="field">
-        <legend>Motivo</legend>
+        <legend>{t('Motivo', 'Reason')}</legend>
         <div className="reasons">
           {reasons.map((r) => (
             <label key={r.id} className={`reason ${reasonId === r.id ? 'is-active' : ''}`}>
@@ -449,11 +466,11 @@ function MessageForm() {
       <label className="field">
         <span className="field__label-row">
           <span>
-            Mensaje <em aria-hidden="true">*</em>
+            {t('Mensaje', 'Message')} <em aria-hidden="true">*</em>
           </span>
           {!message.trim() && (
             <button type="button" className="field__link" onClick={applyTemplate}>
-              <Icon name="file" size={14} /> Usar plantilla
+              <Icon name="file" size={14} /> {t('Usar plantilla', 'Use template')}
             </button>
           )}
         </span>
@@ -480,7 +497,7 @@ function MessageForm() {
             </small>
           ) : (
             <small className="field__hint">
-              <kbd>{isMac ? '⌘' : 'Ctrl'}</kbd> + <kbd>Enter</kbd> para enviar
+              <kbd>{isMac ? '⌘' : 'Ctrl'}</kbd> + <kbd>Enter</kbd> {t('para enviar', 'to send')}
             </small>
           )}
           <small id="count-msg" className={`field__count ${length > MAX_MESSAGE * 0.9 ? 'is-near' : ''}`}>
@@ -490,32 +507,38 @@ function MessageForm() {
       </label>
 
       <button type="submit" className="btn btn--primary btn--glow contact-form__submit">
-        <Icon name="send" size={18} /> {sent ? 'Abrir de nuevo el email' : 'Preparar email'}
+        <Icon name="send" size={18} /> {sent ? t('Abrir de nuevo el email', 'Open the email again') : t('Preparar email', 'Prepare email')}
       </button>
 
       <div className="contact-form__note" aria-live="polite">
         {sent ? (
           <div className="contact-form__sent">
             <p>
-              <Icon name="check" size={16} /> Se ha abierto tu aplicación de correo con el mensaje listo.
+              <Icon name="check" size={16} />{' '}
+              {t('Se ha abierto tu aplicación de correo con el mensaje listo.', 'Your email app has opened with the message ready.')}
               <br />
-              ¿No se ha abierto? Usa una de estas opciones:
+              {t('¿No se ha abierto? Usa una de estas opciones:', 'Didn’t it open? Use one of these options:')}
             </p>
             <div className="contact-form__alt">
               <a href={gmail} target="_blank" rel="noreferrer" className="btn btn--ghost btn--sm">
-                <Icon name="external" size={14} /> Abrir en Gmail
+                <Icon name="external" size={14} /> {t('Abrir en Gmail', 'Open in Gmail')}
               </a>
               <button
                 type="button"
                 className="btn btn--ghost btn--sm"
-                onClick={() => copy(`Para: ${profile.email}\nAsunto: ${subject}\n\n${body}`)}
+                onClick={() => copy(t(`Para: ${profile.email}\nAsunto: ${subject}\n\n${body}`, `To: ${profile.email}\nSubject: ${subject}\n\n${body}`))}
               >
-                <Icon name={copied ? 'check' : 'copy'} size={14} /> {copied ? '¡Copiado!' : 'Copiar mensaje'}
+                <Icon name={copied ? 'check' : 'copy'} size={14} /> {copied ? t('¡Copiado!', 'Copied!') : t('Copiar mensaje', 'Copy message')}
               </button>
             </div>
           </div>
         ) : (
-          <p>Se abrirá tu aplicación de correo con el mensaje ya redactado para que solo tengas que enviarlo.</p>
+          <p>
+            {t(
+              'Se abrirá tu aplicación de correo con el mensaje ya redactado para que solo tengas que enviarlo.',
+              'Your email app will open with the message already written, so you only have to send it.',
+            )}
+          </p>
         )}
       </div>
     </form>
@@ -529,8 +552,11 @@ export function Contact() {
     <Section
       id="contacto"
       index={6}
-      title="Contacto"
-      subtitle="¿Tienes una oferta o un proyecto en mente? Me encantará escucharte."
+      title={t('Contacto', 'Contact')}
+      subtitle={t(
+        '¿Tienes una oferta o un proyecto en mente? Me encantará escucharte.',
+        'Got a job offer or a project in mind? I’d love to hear from you.',
+      )}
     >
       <Reveal className="contact">
         <div className="contact__glow" aria-hidden="true" />
@@ -542,11 +568,13 @@ export function Contact() {
             </span>
           )}
           <h3 className="contact__title">
-            ¿Trabajamos <span className="gradient-text">juntos</span>?
+            {t('¿Trabajamos', 'Shall we work')} <span className="gradient-text">{t('juntos', 'together')}</span>?
           </h3>
           <p className="contact__text">
-            Si buscas un desarrollador para tu equipo o tu proyecto, escríbeme y hablamos. Puedes usar el formulario o
-            cualquiera de estas vías:
+            {t(
+              'Si buscas un desarrollador para tu equipo o tu proyecto, escríbeme y hablamos. Puedes usar el formulario o cualquiera de estas vías:',
+              'If you’re looking for a developer for your team or project, get in touch and let’s talk. Use the form or any of these channels:',
+            )}
           </p>
 
           <ul className="methods">
@@ -566,8 +594,13 @@ export function Contact() {
               <Icon name="users" size={18} />
             </span>
             <span className="vcard__text">
-              <strong>Guardar mi contacto</strong>
-              <small>Descarga una tarjeta .vcf con mi email, teléfono y perfiles para tu agenda</small>
+              <strong>{t('Guardar mi contacto', 'Save my contact')}</strong>
+              <small>
+                {t(
+                  'Descarga una tarjeta .vcf con mi email, teléfono y perfiles para tu agenda',
+                  'Download a .vcf card with my email, phone and profiles for your contacts',
+                )}
+              </small>
             </span>
             <Icon name="download" size={18} />
           </a>

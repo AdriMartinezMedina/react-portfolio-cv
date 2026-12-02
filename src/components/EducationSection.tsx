@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
-import { awards, certifications, education, experience } from '../data/profile';
+import { awards, certifications, education, experience } from '../data';
+import { t } from '../i18n';
 import type { Education } from '../types';
 import { duration, formatDate, formatMonths, formatRange, monthsBetween } from '../utils';
 import { Icon } from './Icon';
@@ -50,26 +51,27 @@ export function EducationSection() {
   const steps = [...education].sort((a, b) => a.start.localeCompare(b.start));
   const months = steps.reduce((n, ed) => n + monthsBetween(ed.start, ed.end), 0);
   const first = steps[0]?.start.slice(0, 4);
-  const last = steps.at(-1)?.end?.slice(0, 4) ?? 'actualidad';
+  const last = steps.at(-1)?.end?.slice(0, 4) ?? t('actualidad', 'present');
   const studiedWhileWorking = steps.some((ed) => parallelJobs(ed).length > 0);
 
   return (
-    <Section id="formacion" index={3} title="Formación" subtitle="Mi recorrido formativo, cursos y reconocimientos.">
+    <Section id="formacion" index={3} title={t('Formación', 'Education')}
+      subtitle={t('Mi recorrido formativo, cursos y reconocimientos.', 'My education, courses and awards.')}>
       {steps.length > 1 && (
         <Reveal as="div" className="edu-summary">
           <span>
-            <Icon name="cap" size={16} /> <strong>{steps.length}</strong> etapas formativas
+            <Icon name="cap" size={16} /> <strong>{steps.length}</strong> {t('etapas formativas', 'stages of study')}
           </span>
           <span>
             <Icon name="book" size={16} /> <strong>{formatMonths(months)}</strong>{' '}
-            de estudios
+            {t('de estudios', 'of study')}
           </span>
           <span>
-            <Icon name="layers" size={16} /> De <strong>{first}</strong> a <strong>{last}</strong>
+            <Icon name="layers" size={16} /> {t('De', 'From')} <strong>{first}</strong> {t('a', 'to')} <strong>{last}</strong>
           </span>
           {studiedWhileWorking && (
             <span>
-              <Icon name="briefcase" size={16} /> Compaginando estudios y trabajo
+              <Icon name="briefcase" size={16} /> {t('Compaginando estudios y trabajo', 'Combining study and work')}
             </span>
           )}
         </Reveal>
@@ -87,7 +89,7 @@ export function EducationSection() {
               <div className="edu-step__node" aria-hidden="true">
                 <span className="edu-step__year">
                   {ed.start.slice(0, 4)}
-                  <span> → {ed.end ? ed.end.slice(0, 4) : 'hoy'}</span>
+                  <span> → {ed.end ? ed.end.slice(0, 4) : t('hoy', 'now')}</span>
                 </span>
                 <span className="edu-step__dot" />
               </div>
@@ -135,7 +137,7 @@ export function EducationSection() {
                     <p className="edu__link">
                       <Icon name="briefcase" size={14} />
                       <span>
-                        En paralelo a: <strong>{jobs.join(', ')}</strong>
+                        {t('En paralelo a:', 'Alongside:')} <strong>{jobs.join(', ')}</strong>
                       </span>
                     </p>
                   )}
@@ -143,12 +145,12 @@ export function EducationSection() {
                     <p className="edu__link edu__link--next">
                       <Icon name="arrow" size={14} />
                       <span>
-                        Después: <strong>{next.company}</strong>
+                        {t('Después:', 'Next:')} <strong>{next.company}</strong>
                         {next.type ? ` (${next.type.toLowerCase()})` : ''}, {formatDate(next.start)}
                       </span>
                     </p>
                   )}
-                  {isLast && !next && jobs.length === 0 && <span className="edu__latest">Formación más reciente</span>}
+                  {isLast && !next && jobs.length === 0 && <span className="edu__latest">{t('Formación más reciente', 'Most recent studies')}</span>}
                 </footer>
               </article>
             </Reveal>
@@ -159,7 +161,7 @@ export function EducationSection() {
       {certifications.length > 0 && (
         <>
           <Reveal as="h3" className="subheading">
-            Cursos y certificaciones
+            {t('Cursos y certificaciones', 'Courses and certifications')}
           </Reveal>
           <ul className="award-list">
             {certifications.map((c, i) => (
@@ -174,7 +176,7 @@ export function EducationSection() {
                   </small>
                 </div>
                 {c.url && (
-                  <a href={c.url} target="_blank" rel="noreferrer" className="icon-btn" aria-label="Ver credencial">
+                  <a href={c.url} target="_blank" rel="noreferrer" className="icon-btn" aria-label={t('Ver credencial', 'View credential')}>
                     <Icon name="external" size={16} />
                   </a>
                 )}
@@ -187,7 +189,7 @@ export function EducationSection() {
       {awards.length > 0 && (
         <>
           <Reveal as="h3" className="subheading">
-            Premios y distinciones
+            {t('Premios y distinciones', 'Awards')}
           </Reveal>
           <ul className="award-list">
             {awards.map((a, i) => {
@@ -206,7 +208,7 @@ export function EducationSection() {
                   </div>
                   {during && (
                     <span className="award__during">
-                      <small>Conseguido durante</small>
+                      <small>{t('Conseguido durante', 'Won during')}</small>
                       {splitCode(during.title)[0]}
                     </span>
                   )}

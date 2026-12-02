@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { navLinks as links } from '../data/navigation';
-import { profile } from '../data/profile';
+import { navLinks as links, profile } from '../data';
+import { t } from '../i18n';
+import { useLang } from '../langContext';
 import { initials } from '../utils';
 import { Icon } from './Icon';
 
@@ -13,7 +14,32 @@ function getInitialTheme(): Theme {
 }
 
 /** Nombre corto para el logo: nombre + primer apellido. */
-const shortName = profile.name.split(/\s+/).slice(0, 2).join(' ');
+const shortName = () => profile.name.split(/\s+/).slice(0, 2).join(' ');
+
+/** Selector de idioma ES / EN. */
+function LangSwitch({ onPick }: { onPick?: () => void }) {
+  const { lang, setLang } = useLang();
+  return (
+    <div className="lang-switch" role="group" aria-label={t('Idioma', 'Language')}>
+      {(['es', 'en'] as const).map((l) => (
+        <button
+          key={l}
+          type="button"
+          lang={l}
+          className={lang === l ? 'is-active' : undefined}
+          aria-pressed={lang === l}
+          title={l === 'es' ? 'Ver en español' : 'View in English'}
+          onClick={() => {
+            setLang(l);
+            onPick?.();
+          }}
+        >
+          {l.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export function Header() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
@@ -110,17 +136,17 @@ export function Header() {
     <>
       <header className={`header ${scrolled ? 'header--scrolled' : ''} ${open ? 'header--open' : ''}`}>
         <div className="header__bar">
-          <a href="#inicio" className="logo" onClick={close} aria-label={`${profile.name}, ir al inicio`}>
+          <a href="#inicio" className="logo" onClick={close} aria-label={t(`${profile.name}, ir al inicio`, `${profile.name}, go to top`)}>
             <span className="logo__mark" aria-hidden="true">
               {initials(profile.name)}
             </span>
             <span className="logo__text" aria-hidden="true">
-              {shortName}
+              {shortName()}
               <small>{profile.role}</small>
             </span>
           </a>
 
-          <nav ref={navRef} className="nav" aria-label="Principal">
+          <nav ref={navRef} className="nav" aria-label={t('Principal', 'Main')}>
             <span
               className={`nav__indicator ${indicator.visible ? 'is-visible' : ''}`}
               style={{ transform: `translateX(${indicator.left}px)`, width: indicator.width }}
@@ -139,21 +165,22 @@ export function Header() {
           </nav>
 
           <div className="header__actions">
+            <LangSwitch />
             <button
               className="icon-btn theme-toggle"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              aria-label={theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'}
-              title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
+              aria-label={theme === 'dark' ? t('Activar modo claro', 'Switch to light mode') : t('Activar modo oscuro', 'Switch to dark mode')}
+              title={theme === 'dark' ? t('Modo claro', 'Light mode') : t('Modo oscuro', 'Dark mode')}
             >
               <Icon key={theme} name={theme === 'dark' ? 'sun' : 'moon'} />
             </button>
             <a href="#contacto" className="btn btn--primary btn--sm header__cta">
-              Contactar
+              {t('Contactar', 'Contact me')}
             </a>
             <button
               className="burger"
               onClick={() => setOpen(!open)}
-              aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+              aria-label={open ? t('Cerrar menú', 'Close menu') : t('Abrir menú', 'Open menu')}
               aria-expanded={open}
               aria-controls="mobile-menu"
             >
@@ -168,7 +195,7 @@ export function Header() {
       </header>
 
       <div id="mobile-menu" className={`mobile-menu ${open ? 'is-open' : ''}`} inert={!open}>
-        <nav aria-label="Menú móvil">
+        <nav aria-label={t('Menú móvil', 'Mobile menu')}>
           {links.map((l, i) => (
             <a
               key={l.id}
@@ -184,8 +211,9 @@ export function Header() {
         </nav>
 
         <div className="mobile-menu__footer">
+          <LangSwitch onPick={close} />
           <a href={`mailto:${profile.email}`} className="btn btn--primary btn--lg" onClick={close}>
-            <Icon name="mail" /> Escríbeme
+            <Icon name="mail" /> {t('Escríbeme', 'Email me')}
           </a>
           <div className="mobile-menu__socials">
             {others.map((s) => (

@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import { coreStack, experience } from '../data/profile';
+import { coreStack, experience } from '../data';
+import { t } from '../i18n';
 import type { Experience } from '../types';
 import { duration, formatMonths, formatRange, initials, jobId, monthsBetween } from '../utils';
 import { Icon } from './Icon';
@@ -34,10 +35,10 @@ function careerSummary(jobs: Experience[]) {
   const longest = [...jobs].sort((a, b) => monthsBetween(b.start, b.end) - monthsBetween(a.start, a.end))[0];
   const tech = new Set(jobs.flatMap((j) => j.tech ?? []));
   return [
-    { value: formatMonths(months.size), label: 'de experiencia' },
-    { value: String(new Set(jobs.map((j) => j.company)).size), label: 'empresas' },
-    { value: duration(longest.start, longest.end), label: `en ${longest.company}, mi etapa más larga` },
-    { value: String(tech.size), label: 'tecnologías en proyectos reales' },
+    { value: formatMonths(months.size), label: t('de experiencia', 'of experience') },
+    { value: String(new Set(jobs.map((j) => j.company)).size), label: t('empresas', 'companies') },
+    { value: duration(longest.start, longest.end), label: t(`en ${longest.company}, mi etapa más larga`, `at ${longest.company}, my longest role`) },
+    { value: String(tech.size), label: t('tecnologías en proyectos reales', 'technologies used on real projects') },
   ];
 }
 
@@ -66,7 +67,7 @@ function CareerChart({ jobs, active, setActive, tech }: { jobs: Experience[] } &
   return (
     <Reveal className="career card">
       <div className="career__head">
-        <h3>Trayectoria</h3>
+        <h3>{t('Trayectoria', 'Career')}</h3>
         <span>
           {firstYear} — {lastYear - 1}
         </span>
@@ -158,8 +159,8 @@ export function ExperienceSection() {
     <Section
       id="experiencia"
       index={2}
-      title="Experiencia"
-      subtitle="Mi trayectoria profesional como desarrollador."
+      title={t('Experiencia', 'Experience')}
+      subtitle={t('Mi trayectoria profesional como desarrollador.', 'My professional career as a developer.')}
     >
       {sorted.length > 1 && <CareerChart jobs={sorted} active={active} setActive={setActive} tech={tech} />}
 
@@ -167,16 +168,18 @@ export function ExperienceSection() {
         {tech ? (
           <>
             <p>
-              Resaltando dónde he usado <strong>{tech}</strong>: {matching} de {sorted.length}{' '}
-              {sorted.length === 1 ? 'puesto' : 'puestos'}
+              {t('Resaltando dónde he usado', 'Highlighting where I’ve used')} <strong>{tech}</strong>: {matching}{' '}
+              {t('de', 'of')} {sorted.length}{' '}
+              {sorted.length === 1 ? t('puesto', 'role') : t('puestos', 'roles')}
             </p>
             <button type="button" className="xp-filter__clear" onClick={() => setTech(null)}>
-              <Icon name="close" size={14} /> Quitar
+              <Icon name="close" size={14} /> {t('Quitar', 'Clear')}
             </button>
           </>
         ) : (
           <span>
-            <Icon name="search" size={14} /> Pulsa una tecnología para ver en qué puestos la he usado.
+            <Icon name="search" size={14} />{' '}
+            {t('Pulsa una tecnología para ver en qué puestos la he usado.', 'Click a technology to see the roles where I’ve used it.')}
           </span>
         )}
       </div>
@@ -217,7 +220,7 @@ export function ExperienceSection() {
                   <div className="xp__title">
                     <h3>
                       {job.role}
-                      {i === 0 && <span className="badge xp__badge">Más reciente</span>}
+                      {i === 0 && <span className="badge xp__badge">{t('Más reciente', 'Most recent')}</span>}
                       {job.type && <span className="badge xp__badge xp__badge--type">{job.type}</span>}
                     </h3>
                     <p>
@@ -247,21 +250,21 @@ export function ExperienceSection() {
                 )}
 
                 {job.tech && job.tech.length > 0 && (
-                  <div className="tags" role="group" aria-label={`Tecnologías en ${job.company}`}>
-                    {job.tech.map((t) => {
-                      const brand = coreColor.get(t);
-                      const on = tech === t;
+                  <div className="tags" role="group" aria-label={t(`Tecnologías en ${job.company}`, `Technologies at ${job.company}`)}>
+                    {job.tech.map((tg) => {
+                      const brand = coreColor.get(tg);
+                      const on = tech === tg;
                       return (
                         <button
                           type="button"
-                          key={t}
+                          key={tg}
                           className={`tag tag--btn ${brand ? 'tag--core' : ''} ${on ? 'is-on' : ''}`}
                           style={brand ? ({ '--brand': brand } as CSSProperties) : undefined}
                           aria-pressed={on}
-                          title={on ? 'Quitar el resaltado' : `Ver en qué puestos he usado ${t}`}
-                          onClick={() => setTech(on ? null : t)}
+                          title={on ? t('Quitar el resaltado', 'Clear highlight') : t(`Ver en qué puestos he usado ${tg}`, `See where I’ve used ${tg}`)}
+                          onClick={() => setTech(on ? null : tg)}
                         >
-                          {t}
+                          {tg}
                         </button>
                       );
                     })}
