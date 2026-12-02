@@ -34,3 +34,13 @@ export function initials(name: string): string {
     .map((w) => w[0]?.toUpperCase())
     .join('');
 }
+
+/**
+ * Convierte rutas de /public ('/avatar.jpg') en rutas válidas con la base de Vite
+ * (necesario en GitHub Pages, donde la web vive en /react-portfolio-cv/).
+ * Las URLs externas (https://...) se devuelven sin cambios.
+ */
+export function asset(path: string): string {
+  if (!path.startsWith('/') || path.startsWith('//')) return path;
+  return import.meta.env.BASE_URL + path.slice(1);
+}

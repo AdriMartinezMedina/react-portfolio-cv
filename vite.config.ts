@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  // Si despliegas en GitHub Pages bajo /nombre-repo/, cambia base a '/nombre-repo/'
-  base: '/',
+  // La web se publica en https://adrimartinezmedina.github.io/react-portfolio-cv/
+  // Si usas un dominio propio o Vercel/Netlify, cambia base a '/'.
+  base: '/react-portfolio-cv/',
 });

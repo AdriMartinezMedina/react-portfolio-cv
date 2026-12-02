@@ -1,5 +1,5 @@
 import { profile } from '../data/profile';
-import { initials } from '../utils';
+import { asset, initials } from '../utils';
 import { Icon } from './Icon';
 
 export function Hero() {
@@ -43,7 +43,7 @@ export function Hero() {
               Ver proyectos <Icon name="arrow" size={16} />
             </a>
             {profile.cvPdf ? (
-              <a href={profile.cvPdf} className="btn btn--ghost" download>
+              <a href={asset(profile.cvPdf)} className="btn btn--ghost" download>
                 <Icon name="download" size={16} /> Descargar CV
               </a>
             ) : (
@@ -72,7 +72,7 @@ export function Hero() {
 
         <div className="hero__avatar">
           {profile.avatar ? (
-            <img src={profile.avatar} alt={`Foto de ${profile.name}`} />
+            <img src={asset(profile.avatar)} alt={`Foto de ${profile.name}`} />
           ) : (
             <span>{initials(profile.name)}</span>
           )}

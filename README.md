@@ -47,7 +47,10 @@ Los filtros por tecnología se generan automáticamente a partir de los `tags`.
 - Foto: pon `public/avatar.jpg` y en `profile.ts` usa `avatar: '/avatar.jpg'`.
 - CV PDF: pon `public/cv.pdf` y usa `cvPdf: '/cv.pdf'`. Si lo dejas vacío, el botón **Descargar CV** abre el diálogo de impresión con una versión optimizada para papel (puedes "Guardar como PDF").
 
-## Despliegue gratuito
+## Despliegue (GitHub Pages)
 
-- **Vercel / Netlify**: importa el repositorio de GitHub; detectan Vite automáticamente (build: `npm run build`, salida: `dist`).
-- **GitHub Pages**: cambia `base` en `vite.config.ts` a `'/nombre-del-repo/'` y publica la carpeta `dist`.
+La web se publica automáticamente en **https://adrimartinezmedina.github.io/react-portfolio-cv/** cada vez que haces `git push` a `main` (workflow en `.github/workflows/deploy.yml`). Puedes seguir el progreso en la pestaña **Actions** del repositorio.
+
+- Las rutas a archivos de `public/` en los datos (`/avatar.jpg`, `/cv.pdf`, `/projects/...`) se escriben empezando por `/`; la web les añade el prefijo `/react-portfolio-cv/` automáticamente.
+- Si cambias el nombre del repositorio, actualiza `base` en `vite.config.ts`.
+- Si más adelante usas un dominio propio o Vercel/Netlify, pon `base: '/'`.

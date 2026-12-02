@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { projects } from '../data/projects';
 import type { Project } from '../types';
-import { formatDate } from '../utils';
+import { asset, formatDate } from '../utils';
 import { Icon } from './Icon';
 import { Section } from './Section';
 
@@ -12,7 +12,7 @@ function ProjectCard({ project }: { project: Project }) {
     <article className="card project">
       <div className="project__media">
         {project.image ? (
-          <img src={project.image} alt={`Captura de ${project.title}`} loading="lazy" />
+          <img src={asset(project.image)} alt={`Captura de ${project.title}`} loading="lazy" />
         ) : (
           <span className="project__placeholder">{project.title}</span>
         )}

@@ -13,7 +13,7 @@ export const projects: Project[] = [
       'Esta misma web: un CV interactivo y portfolio construido con React, TypeScript y Vite, con modo oscuro y versión imprimible.',
     tags: ['React', 'TypeScript', 'Vite', 'CSS'],
     repoUrl: 'https://github.com/AdriMartinezMedina/react-portfolio-cv',
-    demoUrl: '',
+    demoUrl: 'https://adrimartinezmedina.github.io/react-portfolio-cv/',
     date: '2026-12',
     featured: true,
     status: 'completado',
