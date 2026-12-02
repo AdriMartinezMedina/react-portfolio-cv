@@ -110,7 +110,8 @@ export const experience: Experience[] = [
   },
   {
     company: 'Refineria Web',
-    role: 'Desarrollador web (prácticas)',
+    role: 'Desarrollador web',
+    type: 'Prácticas',
     start: '2021-03',
     end: '2021-05',
     location: 'Palma de Mallorca',

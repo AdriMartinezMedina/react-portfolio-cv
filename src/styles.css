@@ -1263,11 +1263,162 @@ img {
 }
 
 /* Experiencia */
-.timeline {
+
+/* Gráfico de trayectoria */
+.career {
+  --label-w: 170px;
+  margin-bottom: 2.5rem;
+  padding: 1.5rem 1.75rem 1.1rem;
+}
+
+.career__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.25rem;
+}
+
+.career__head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.career__head span {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.career__chart {
+  position: relative;
+}
+
+.career__grid {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: var(--label-w);
+  right: 0;
+  pointer-events: none;
+}
+
+.career__grid i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.career__rows {
   position: relative;
   list-style: none;
   margin: 0;
-  padding: 0 0 0 2.25rem;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.career__row {
+  display: grid;
+  grid-template-columns: var(--label-w) minmax(0, 1fr);
+  align-items: center;
+}
+
+.career__label {
+  padding-right: 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.career__track {
+  position: relative;
+  height: 26px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tag-bg) 55%, transparent);
+}
+
+.career__bar {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  min-width: 8px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--primary) 65%, transparent);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 120ms + 250ms),
+    filter 0.2s;
+}
+
+.career.is-visible .career__bar {
+  transform: scaleX(1);
+}
+
+.career__bar:hover,
+.career__bar:focus-visible {
+  filter: brightness(1.15);
+}
+
+.career__tip {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 8px);
+  left: 0;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  /* Solo existe al señalar la barra: oculto no ocupa espacio ni provoca scroll lateral */
+  display: none;
+}
+
+.career__bar--end .career__tip {
+  left: auto;
+  right: 0;
+}
+
+.career__bar:hover .career__tip,
+.career__bar:focus-visible .career__tip {
+  display: block;
+  animation: tip-in 0.2s ease;
+}
+
+@keyframes tip-in {
+  from { opacity: 0; translate: 0 4px; }
+}
+
+.career__axis {
+  position: relative;
+  height: 1.3rem;
+  margin: 0.7rem 0 0 var(--label-w);
+}
+
+.career__axis span {
+  position: absolute;
+  translate: -50% 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* Línea de tiempo: fechas a la izquierda, contenido a la derecha */
+.timeline {
+  --aside-w: 170px;
+  --line-gap: 2.75rem;
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   gap: 1.5rem;
 }
@@ -1275,7 +1426,7 @@ img {
 .timeline::before {
   content: '';
   position: absolute;
-  left: 7px;
+  left: calc(var(--aside-w) + var(--line-gap) / 2 - 1px);
   top: 0.5rem;
   bottom: 0.5rem;
   width: 2px;
@@ -1286,36 +1437,76 @@ img {
 
 .xp {
   position: relative;
+  /* Compensa los 24px de la animación de entrada al saltar desde el gráfico */
+  scroll-margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: var(--aside-w) minmax(0, 1fr);
+  column-gap: var(--line-gap);
+  align-items: start;
+}
+
+.xp__aside {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+  padding-top: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  text-align: right;
+}
+
+.xp__range {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.xp__dur {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.xp__loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
 .xp__dot {
   position: absolute;
-  left: calc(-2.25rem + 1px);
-  top: 1.85rem;
+  z-index: 1;
+  left: calc(var(--aside-w) + var(--line-gap) / 2 - 7px);
+  top: 1.65rem;
   width: 14px;
   height: 14px;
   border-radius: 50%;
   background: var(--bg);
   border: 3px solid var(--primary);
+  transition: background 0.25s, box-shadow 0.25s;
 }
 
-.xp__dot--latest {
+.xp__dot--latest,
+.xp:hover .xp__dot {
   background: var(--primary);
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 25%, transparent);
 }
 
 .xp__card {
-  transition: border-color 0.25s ease, translate 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.xp__card:hover {
-  translate: 4px 0;
+.xp:hover .xp__card {
   border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--primary) 60%, transparent);
 }
 
 .xp__head {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 1rem;
   align-items: center;
   margin-bottom: 0.9rem;
@@ -1336,8 +1527,21 @@ img {
 }
 
 .xp__title h3 {
-  margin: 0 0 0.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin: 0 0 0.2rem;
   font-size: 1.15rem;
+}
+
+.xp__badge {
+  padding: 0.1rem 0.55rem;
+  font-size: 0.7rem;
+}
+
+.xp__badge--type {
+  color: var(--muted);
 }
 
 .xp__title p {
@@ -1355,26 +1559,28 @@ img {
   font-weight: 600;
 }
 
-.xp__location {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
+/* En escritorio la ubicación y las fechas van en la columna izquierda */
+.xp__location,
 .xp__when {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.3rem;
-}
-
-.xp__when small {
-  color: var(--muted);
-  font-size: 0.8rem;
+  display: none;
 }
 
 .xp__desc {
   color: var(--muted);
+}
+
+.tag--core {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tag--core::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
 }
 
 .pill {
@@ -1414,6 +1620,71 @@ img {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E")
       center / 70% no-repeat,
     linear-gradient(135deg, var(--primary), var(--accent));
+}
+
+/* Móvil (y versión impresa): todo apilado dentro de la tarjeta */
+@media (max-width: 860px) {
+  .career {
+    --label-w: 0px;
+    padding: 1.25rem 1.1rem 1rem;
+  }
+
+  .career__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+
+  .career__label {
+    font-size: 0.8rem;
+  }
+
+  .career__rows {
+    gap: 0.75rem;
+  }
+
+  .timeline {
+    padding-left: 1.75rem;
+  }
+
+  .timeline::before {
+    left: 7px;
+  }
+
+  .xp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .xp__aside {
+    display: none;
+  }
+
+  .xp__dot {
+    left: calc(-1.75rem + 1px);
+    top: 1.85rem;
+  }
+
+  .xp__head {
+    align-items: start;
+  }
+
+  .xp__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .xp__when {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .xp__when small {
+    color: var(--muted);
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
 }
 
 /* Recomendaciones */
@@ -2537,29 +2808,6 @@ img {
     padding: 1.4rem 0.75rem;
   }
 
-  .timeline {
-    padding-left: 1.75rem;
-  }
-
-  .xp__dot {
-    left: calc(-1.75rem + 1px);
-  }
-
-  .xp__head {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .xp__when {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .xp__card:hover {
-    translate: none;
-  }
-
   .quote {
     padding: 1.75rem 1.5rem 1.5rem;
   }
@@ -2735,14 +2983,6 @@ img {
 
 /* Ajustes finos para móvil */
 @media (max-width: 860px) {
-  .xp__head {
-    align-items: start;
-  }
-
-  .xp__when small {
-    white-space: nowrap;
-  }
-
   .contact__actions {
     flex-direction: column;
     width: 100%;

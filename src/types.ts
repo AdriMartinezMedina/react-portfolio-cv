@@ -77,6 +77,8 @@ export interface Experience {
   /** Formato 'AAAA-MM'. Omítelo si es tu trabajo actual. */
   end?: string;
   location?: string;
+  /** Tipo de puesto, p. ej. 'Prácticas'. Se muestra como etiqueta. */
+  type?: string;
   description?: string;
   achievements?: string[];
   tech?: string[];
