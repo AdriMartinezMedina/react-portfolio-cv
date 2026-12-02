@@ -3,18 +3,37 @@ import { projects } from '../data/projects';
 import type { Project } from '../types';
 import { asset, formatDate } from '../utils';
 import { Icon } from './Icon';
+import { Reveal } from './Reveal';
 import { Section } from './Section';
 
 const ALL = 'Todos';
 
-function ProjectCard({ project }: { project: Project }) {
+function hostOf(url?: string): string {
+  if (!url) return '';
+  try {
+    return new URL(url).host.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
+
+function ProjectCard({ project, delay }: { project: Project; delay: number }) {
+  const host = hostOf(project.demoUrl);
   return (
-    <article className="card project">
+    <Reveal as="article" className="card project" delay={delay}>
       <div className="project__media">
         {project.image ? (
           <img src={asset(project.image)} alt={`Captura de ${project.title}`} loading="lazy" />
         ) : (
-          <span className="project__placeholder">{project.title}</span>
+          <div className="project__placeholder" aria-hidden="true">
+            <span className="project__browser">
+              <i />
+              <i />
+              <i />
+              {host && <em>{host}</em>}
+            </span>
+            <strong>{project.title.split('—')[0].trim()}</strong>
+          </div>
         )}
         <div className="project__badges">
           {project.featured && <span className="badge">★ Destacado</span>}
@@ -22,7 +41,7 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
       <div className="project__body">
-        <span className="muted small">{formatDate(project.date)}</span>
+        <span className="project__date">{formatDate(project.date)}</span>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
         <div className="tags">
@@ -45,7 +64,7 @@ function ProjectCard({ project }: { project: Project }) {
           )}
         </div>
       </div>
-    </article>
+    </Reveal>
   );
 }
 
@@ -55,7 +74,10 @@ export function ProjectsSection() {
   const tags = useMemo(() => {
     const count = new Map<string, number>();
     projects.forEach((p) => p.tags.forEach((t) => count.set(t, (count.get(t) ?? 0) + 1)));
-    return [ALL, ...[...count.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t)];
+    return [
+      { tag: ALL, count: projects.length },
+      ...[...count.entries()].sort((a, b) => b[1] - a[1]).map(([tag, n]) => ({ tag, count: n })),
+    ];
   }, []);
 
   const visible = useMemo(
@@ -67,22 +89,23 @@ export function ProjectsSection() {
   );
 
   return (
-    <Section id="proyectos" title="Proyectos" subtitle="Webs y aplicaciones reales que he desarrollado.">
-      <div className="filters no-print" role="group" aria-label="Filtrar por tecnología">
-        {tags.map((t) => (
+    <Section id="proyectos" index={5} title="Proyectos" subtitle="Webs y aplicaciones reales en las que he trabajado.">
+      <Reveal className="filters no-print" role="group" aria-label="Filtrar por tecnología">
+        {tags.map(({ tag, count }) => (
           <button
-            key={t}
-            className={`chip ${filter === t ? 'chip--active' : ''}`}
-            onClick={() => setFilter(t)}
-            aria-pressed={filter === t}
+            key={tag}
+            className={`chip ${filter === tag ? 'chip--active' : ''}`}
+            onClick={() => setFilter(tag)}
+            aria-pressed={filter === tag}
           >
-            {t}
+            {tag}
+            <span className="chip__count">{count}</span>
           </button>
         ))}
-      </div>
+      </Reveal>
       <div className="grid grid--projects">
-        {visible.map((p) => (
-          <ProjectCard key={p.id} project={p} />
+        {visible.map((p, i) => (
+          <ProjectCard key={p.id} project={p} delay={(i % 3) * 100} />
         ))}
       </div>
       {visible.length === 0 && <p className="muted">No hay proyectos con esta tecnología.</p>}

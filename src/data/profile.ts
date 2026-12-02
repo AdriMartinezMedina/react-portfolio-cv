@@ -168,27 +168,33 @@ export const recommendations: Recommendation[] = [
 export const skills: SkillGroup[] = [
   {
     category: 'Lenguajes',
+    icon: 'code',
     items: ['Java', 'PHP', 'C#', 'JavaScript', 'HTML', 'CSS', 'SCSS / SASS', 'Kotlin'],
   },
   {
     category: 'Frameworks y CMS',
+    icon: 'layers',
     items: ['.NET', 'Laravel', 'WordPress', 'OctoberCMS', 'PrestaShop', 'jQuery', 'Bootstrap', 'WinDev'],
   },
-  { category: 'Bases de datos', items: ['MySQL', 'SQL', 'Oracle', 'PostgreSQL'] },
+  { category: 'Bases de datos', icon: 'database', items: ['MySQL', 'SQL', 'Oracle', 'PostgreSQL'] },
   {
     category: 'Herramientas',
+    icon: 'tool',
     items: ['Git', 'GitFlow', 'GitHub', 'Sourcetree', 'Subversion', 'Maven', 'Gradle', 'TomEE', 'XAMPP / WAMP / MAMP', 'Linux', 'Codex'],
   },
   {
     category: 'Entornos de desarrollo',
+    icon: 'monitor',
     items: ['IntelliJ', 'Eclipse', 'NetBeans', 'Visual Studio', 'VS Code', 'PyCharm'],
   },
   {
     category: 'Ofimática',
+    icon: 'file',
     items: ['Microsoft Office (Word, Excel, PowerPoint)', 'Google Workspace (Gmail, Drive, Forms)'],
   },
   {
     category: 'Competencias personales',
+    icon: 'users',
     items: [
       'Resolución de problemas',
       'Trabajo en equipo',

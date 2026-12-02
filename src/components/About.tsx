@@ -38,7 +38,11 @@ function Stat({ value, suffix = '', label, start, delay }: StatProps) {
   return (
     <div className="about-stat reveal" style={delay}>
       <strong>
-        {current}
+        {/* En pantalla se anima; al imprimir se muestra directamente el valor final */}
+        <span className="count-anim" aria-hidden="true">
+          {current}
+        </span>
+        <span className="count-final">{value}</span>
         {suffix}
       </strong>
       <span>{label}</span>
@@ -66,7 +70,7 @@ export function About() {
   const [lead, ...rest] = profile.about;
 
   return (
-    <Section id="sobre-mi" title="Sobre mí" subtitle="Un poco de mí, más allá del código.">
+    <Section id="sobre-mi" index={1} title="Sobre mí" subtitle="Un poco de mí, más allá del código.">
       <div ref={ref} className={`about ${inView ? 'is-visible' : ''}`}>
         <div className="about__main">
           <div className="about__text reveal">

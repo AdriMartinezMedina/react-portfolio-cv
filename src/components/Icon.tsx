@@ -1,7 +1,18 @@
 import type { ReactElement } from 'react';
 import type { IconName } from '../types';
 
-type Name = IconName | 'sun' | 'moon' | 'menu' | 'close' | 'external' | 'download' | 'arrow';
+type Name =
+  | IconName
+  | 'sun'
+  | 'moon'
+  | 'menu'
+  | 'close'
+  | 'external'
+  | 'download'
+  | 'arrow'
+  | 'arrowUp'
+  | 'copy'
+  | 'check';
 
 const paths: Record<Name, ReactElement> = {
   github: (
@@ -44,6 +55,35 @@ const paths: Record<Name, ReactElement> = {
   external: <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
   download: <path d="M12 4v12M6 10l6 6 6-6M4 20h16" />,
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+  arrowUp: <path d="M12 19V5M6 11l6-6 6 6" />,
+  copy: (
+    <>
+      <rect x="9" y="9" width="12" height="12" rx="2" />
+      <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+    </>
+  ),
+  check: <path d="m5 12 5 5 9-10" />,
+  layers: <path d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17.5l9 5 9-5" />,
+  database: (
+    <>
+      <ellipse cx="12" cy="5.5" rx="8" ry="3" />
+      <path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+    </>
+  ),
+  tool: <path d="M14.7 6.3a4 4 0 0 0 5 5L21 13a6 6 0 0 1-7.6 1.4L6 21.8a2 2 0 0 1-2.8-2.8l7.4-7.4A6 6 0 0 1 12 4l1.7 1.3-1.4 1.4 1.4 1.4 1.4-1.4" />,
+  monitor: (
+    <>
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M8 20h8M12 16v4" />
+    </>
+  ),
+  file: <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5ZM14 3v5h5M9 13h6M9 17h6" />,
+  award: (
+    <>
+      <circle cx="12" cy="9" r="6" />
+      <path d="m8.5 14 -1.5 8 5-3 5 3-1.5-8" />
+    </>
+  ),
   code: <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
   briefcase: (
     <>

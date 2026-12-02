@@ -13,7 +13,13 @@ export type IconName =
   | 'zap'
   | 'car'
   | 'cap'
-  | 'globe';
+  | 'globe'
+  | 'layers'
+  | 'database'
+  | 'tool'
+  | 'monitor'
+  | 'file'
+  | 'award';
 
 export interface Social {
   label: string;
@@ -84,6 +90,8 @@ export interface Education {
 
 export interface SkillGroup {
   category: string;
+  /** Icono de la tarjeta. */
+  icon?: IconName;
   items: string[];
 }
 
