@@ -7,6 +7,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { HowItsMade } from './components/HowItsMade';
+import { PrintCV } from './components/PrintCV';
 import { ProjectsSection } from './components/ProjectsSection';
 import { Recommendations } from './components/Recommendations';
 import { SkillsSection } from './components/SkillsSection';
@@ -113,6 +114,8 @@ export default function App() {
           )}
         </main>
         <Footer />
+        {/* CV en formato documento: solo aparece al imprimir ("Descargar CV") */}
+        <PrintCV />
       </Fragment>
     </LangContext.Provider>
   );

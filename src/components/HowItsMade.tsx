@@ -112,10 +112,13 @@ const decisions = (): Decision[] => [
     icon: 'download',
     title: t('Un CV imprimible', 'A printable CV'),
     text: t(
-      '"Descargar CV" genera un PDF desde la propia web con una hoja de estilos de impresión: sin adornos, sin modo oscuro y con los casos de estudio desplegados.',
-      '"Download CV" produces a PDF from the site itself with a print stylesheet: no decoration, no dark mode and with case studies expanded.',
+      '"Descargar CV" no imprime la web: genera un CV de 2 páginas en formato documento, con los mismos datos y en el idioma elegido.',
+      '"Download CV" does not print the website: it produces a 2-page CV in document format, from the same data and in the chosen language.',
     ),
-    points: [t('Un solo sitio que mantener: la web es el CV', 'One thing to maintain: the site is the CV')],
+    points: [
+      t('Un solo sitio que mantener: la web es el CV', 'One thing to maintain: the site is the CV'),
+      t('Tipografía sobria y sin adornos para leerlo en papel o PDF', 'Plain typography for reading on paper or as a PDF'),
+    ],
   },
   {
     icon: 'check',
@@ -140,6 +143,7 @@ const decisions = (): Decision[] => [
       t('Formulario que prepara el email y guarda el borrador', 'A form that drafts the email and saves it'),
       t('Tarjeta .vcf para guardar el contacto', '.vcf card to save the contact'),
       t('Resaltar en qué puestos usé cada tecnología', 'Highlight where I used each technology'),
+      t('Vista previa con foto al compartir el enlace (LinkedIn, WhatsApp…)', 'Rich preview with photo when sharing the link (LinkedIn, WhatsApp…)'),
     ],
   },
 ];

@@ -1,7 +1,7 @@
 {
   "measuredAt": "2026-12-02",
-  "tests": 28,
-  "testsPassed": 28,
+  "tests": 29,
+  "testsPassed": 29,
   "lighthouse": {
     "mobile": {
       "performance": 86,
@@ -17,7 +17,7 @@
     }
   },
   "bundleKb": {
-    "js": 102,
+    "js": 103,
     "css": 18
   }
 }

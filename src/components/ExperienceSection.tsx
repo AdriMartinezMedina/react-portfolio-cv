@@ -246,22 +246,6 @@ export function ExperienceSection() {
     return () => window.removeEventListener('hashchange', openFromHash);
   }, []);
 
-  // Al imprimir (Descargar CV) los casos de estudio salen desplegados
-  useEffect(() => {
-    let opened: HTMLDetailsElement[] = [];
-    const before = () => {
-      opened = [...document.querySelectorAll<HTMLDetailsElement>('details.case:not([open])')];
-      opened.forEach((d) => (d.open = true));
-    };
-    const after = () => opened.forEach((d) => (d.open = false));
-    window.addEventListener('beforeprint', before);
-    window.addEventListener('afterprint', after);
-    return () => {
-      window.removeEventListener('beforeprint', before);
-      window.removeEventListener('afterprint', after);
-    };
-  }, []);
-
   // Otras secciones (p. ej. Habilidades) pueden pedir que se resalte una tecnología
   useEffect(() => {
     const onFilter = (e: Event) => setTech((e as CustomEvent<string>).detail);

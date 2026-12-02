@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from './App';
-import { applyLang } from './data';
+import { applyLang, education, experience, projects } from './data';
 import { saveLang } from './i18n';
 
 function renderIn(lang: 'es' | 'en') {
@@ -66,6 +66,16 @@ describe('la web completa', () => {
     window.location.hash = '#proyectos';
     fireEvent(window, new HashChangeEvent('hashchange'));
     expect(screen.getByRole('heading', { level: 2, name: 'Proyectos' })).toBeInTheDocument();
+  });
+
+  it('incluye el CV en formato documento para imprimir, con todos los puestos y estudios', () => {
+    renderIn('en');
+    const cv = document.querySelector('.print-cv')!;
+    expect(cv).toBeInTheDocument();
+    expect(cv.querySelector('h1')).toHaveTextContent('Adrián Martínez Medina');
+    // Un bloque por puesto, estudio y proyecto
+    expect(cv.querySelectorAll('.pcv-item')).toHaveLength(experience.length + education.length + projects.length);
+    expect(cv).toHaveTextContent('Experience');
   });
 
   it('el formulario de contacto avisa de los campos que faltan en vez de enviar', () => {
