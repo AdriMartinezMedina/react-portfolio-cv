@@ -5438,3 +5438,137 @@ button.skills-legend.is-on {
 .looking__chip--mode svg {
   color: var(--success);
 }
+
+/* Caso de estudio dentro de una tarjeta de experiencia */
+.case {
+  margin-top: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+
+.case summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  padding: 0.8rem 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.case summary::-webkit-details-marker {
+  display: none;
+}
+
+.case summary .letter__chevron {
+  margin-left: auto;
+  color: var(--primary);
+}
+
+.case[open] .letter__chevron {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+.case__label {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-contrast);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.case__title {
+  font-weight: 700;
+}
+
+.case summary:hover .case__title {
+  color: var(--primary);
+}
+
+.case__body {
+  padding: 0 1rem 1.1rem;
+  animation: letter-in 0.3s ease;
+}
+
+.case__metric {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.case__metric strong {
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.case__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.5rem;
+}
+
+.case__grid h4 {
+  margin: 0 0 0.4rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
+
+.case__grid p,
+.case__grid li {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.case__grid .check-list li {
+  color: var(--text);
+}
+
+.case__results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.case__results li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--text) !important;
+}
+
+.case__results li::before {
+  content: '↑';
+  position: absolute;
+  left: 0;
+  color: var(--success);
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .case__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

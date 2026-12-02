@@ -89,8 +89,26 @@ export const experience: Experience[] = [
     end: '2026-11',
     location: 'Sant Joan, Mallorca',
     description:
-      'Desarrollo de software con .NET, C#, JavaScript, PHP, HTML y CSS, entre otras tecnologías.',
-    tech: ['.NET', 'C#', 'JavaScript', 'PHP', 'HTML', 'CSS'],
+      'Desarrollo a medida en DEV STUDIO, el equipo de .NET: aplicaciones de validación de facturas y de gestión de empleados, fichajes y vacaciones, además de otros desarrollos con JavaScript, PHP, HTML y CSS.',
+    tech: ['.NET', 'C#', 'JavaScript', 'PHP', 'HTML', 'CSS', 'IA'],
+    caseStudy: {
+      title: 'La versión 2 de dos productos .NET',
+      metric: { value: 'x2', label: 'clientes usando las aplicaciones' },
+      context:
+        'Grupo Dynasoft desarrolla aplicaciones y webs a medida para otras empresas. Formé parte de DEV STUDIO, el equipo de .NET, que comercializa dos aplicaciones propias: una de validación de facturas y otra de gestión de empleados, fichajes y vacaciones.',
+      challenge:
+        'Durante mi etapa, las dos aplicaciones daban el salto a su versión 2. Al mismo tiempo había que seguir atendiendo a los clientes de la versión 1, cuyo soporte se quedó sin responsable cuando el desarrollador senior que lo llevaba dejó la empresa.',
+      actions: [
+        'Tomé el relevo del soporte a los clientes de la versión 1.',
+        'Participé en las nuevas versiones con ideas y desarrollos propios para que se implementaran bien.',
+        'Implementé mejoras y nuevas funcionalidades en C# con Visual Studio, apoyándome en agentes de IA.',
+      ],
+      results: [
+        'Se duplicó el número de clientes que usan las aplicaciones.',
+        'Los trabajadores gestionan sus fichajes y vacaciones de forma más cómoda.',
+        'La herramienta de validación de facturas ganó muchas mejoras visuales y de funcionamiento para el usuario.',
+      ],
+    },
   },
   {
     company: 'Travel Compositor',

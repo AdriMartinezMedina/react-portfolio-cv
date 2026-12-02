@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { coreStack, experience } from '../data';
 import { t } from '../i18n';
-import type { Experience } from '../types';
+import type { CaseStudy, Experience } from '../types';
 import { duration, formatMonths, formatRange, initials, jobId, monthsBetween } from '../utils';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
@@ -142,6 +142,52 @@ function CareerChart({ jobs, active, setActive, tech }: { jobs: Experience[] } &
   );
 }
 
+/** Caso de estudio desplegable: contexto, reto, qué hice y resultado. */
+function CaseStudyPanel({ study }: { study: CaseStudy }) {
+  return (
+    <details className="case">
+      <summary>
+        <span className="case__label">{t('Caso de estudio', 'Case study')}</span>
+        <span className="case__title">{study.title}</span>
+        <span className="letter__chevron" aria-hidden="true" />
+      </summary>
+      <div className="case__body">
+        {study.metric && (
+          <p className="case__metric">
+            <strong>{study.metric.value}</strong> {study.metric.label}
+          </p>
+        )}
+        <div className="case__grid">
+          <section>
+            <h4>{t('Contexto', 'Context')}</h4>
+            <p>{study.context}</p>
+          </section>
+          <section>
+            <h4>{t('El reto', 'The challenge')}</h4>
+            <p>{study.challenge}</p>
+          </section>
+          <section>
+            <h4>{t('Qué hice', 'What I did')}</h4>
+            <ul className="check-list">
+              {study.actions.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+          </section>
+          <section>
+            <h4>{t('Resultado', 'Outcome')}</h4>
+            <ul className="case__results">
+              {study.results.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </details>
+  );
+}
+
 export function ExperienceSection() {
   const sorted = [...experience].sort((a, b) => b.start.localeCompare(a.start));
   const [active, setActive] = useState<string | null>(null);
@@ -270,6 +316,8 @@ export function ExperienceSection() {
                     })}
                   </div>
                 )}
+
+                {job.caseStudy && <CaseStudyPanel study={job.caseStudy} />}
               </article>
             </Reveal>
           );

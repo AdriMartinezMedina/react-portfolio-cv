@@ -58,7 +58,27 @@ export const enProfile: Partial<Profile> = {
 export const enExperience: Record<string, Partial<Experience>> = {
   'Grupo Dynasoft': {
     role: 'Software Developer',
-    description: 'Software development with .NET, C#, JavaScript, PHP, HTML and CSS, among other technologies.',
+    description:
+      'Custom development in DEV STUDIO, the .NET team: applications for invoice validation and for managing employees, clock-ins and holidays, plus other work with JavaScript, PHP, HTML and CSS.',
+    tech: ['.NET', 'C#', 'JavaScript', 'PHP', 'HTML', 'CSS', 'AI'],
+    caseStudy: {
+      title: 'Version 2 of two .NET products',
+      metric: { value: 'x2', label: 'clients using the applications' },
+      context:
+        'Grupo Dynasoft builds custom applications and websites for other companies. I was part of DEV STUDIO, the .NET team, which sells two in-house applications: one for invoice validation and one for managing employees, clock-ins and holidays.',
+      challenge:
+        'During my time there, both applications were moving to version 2. At the same time, version 1 clients still needed support, which was left without an owner when the senior developer in charge of it left the company.',
+      actions: [
+        'I took over support for the version 1 clients.',
+        'I contributed ideas and my own developments to the new versions so they were implemented well.',
+        'I built improvements and new features in C# with Visual Studio, using AI agents along the way.',
+      ],
+      results: [
+        'The number of clients using the applications doubled.',
+        'Employees can manage their clock-ins and holidays more easily.',
+        'The invoice validation tool gained many visual and usability improvements.',
+      ],
+    },
   },
   'Travel Compositor': {
     role: 'Full Stack Java & Kotlin Developer',

@@ -81,6 +81,17 @@ export interface Profile {
   };
 }
 
+/** Caso de estudio de un puesto: contexto, reto, qué hiciste y resultado. */
+export interface CaseStudy {
+  title: string;
+  /** Cifra destacada, p. ej. { value: 'x2', label: 'clientes' }. */
+  metric?: { value: string; label: string };
+  context: string;
+  challenge: string;
+  actions: string[];
+  results: string[];
+}
+
 export interface Experience {
   company: string;
   role: string;
@@ -94,6 +105,8 @@ export interface Experience {
   description?: string;
   achievements?: string[];
   tech?: string[];
+  /** Caso de estudio desplegable en la tarjeta del puesto. */
+  caseStudy?: CaseStudy;
 }
 
 export interface Education {
