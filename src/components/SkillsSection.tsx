@@ -1,9 +1,28 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { coreStack, experience, languages, skills, softSkills } from '../data/profile';
 import type { CoreTech } from '../types';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { Section } from './Section';
+
+/** Minúsculas y sin tildes, para buscar sin preocuparse de acentos. */
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+
+/**
+ * Empresas en las que se ha usado una habilidad, según las etiquetas `tech` de la experiencia.
+ * 'SCSS / SASS' cuenta si aparece 'SCSS' o 'SASS'; se ignora lo que va entre paréntesis.
+ */
+function usedAt(item: string): string[] {
+  const parts = item.split('/').map((p) => norm(p.replace(/\(.*\)/, '')));
+  return [
+    ...new Set(experience.filter((e) => e.tech?.some((t) => parts.includes(norm(t)))).map((e) => e.company)),
+  ];
+}
 
 /** Convierte el nivel de idioma en un porcentaje para la barra. */
 function levelPercent(level: string): number {
@@ -38,6 +57,26 @@ function usage(tech: CoreTech) {
 }
 
 export function SkillsSection() {
+  const [query, setQuery] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+  const q = norm(query);
+
+  const total = skills.reduce((n, g) => n + g.items.length, 0);
+  const pro = useMemo(() => new Map(skills.flatMap((g) => g.items).map((i) => [i, usedAt(i)])), []);
+  const matches = q ? skills.reduce((n, g) => n + g.items.filter((i) => norm(i).includes(q)).length, 0) : 0;
+
+  // Atajo: "/" lleva al buscador (si no se está escribiendo en otro campo)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.key !== '/' || t.closest('input, textarea, select, [contenteditable="true"]')) return;
+      e.preventDefault();
+      inputRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   return (
     <Section
       id="habilidades"
@@ -88,27 +127,77 @@ export function SkillsSection() {
       )}
 
       <Reveal as="h3" className="subheading">
-        Tecnologías y herramientas
+        Tecnologías y herramientas <span className="subheading__count">{total}</span>
       </Reveal>
+
+      <Reveal className="skills-toolbar no-print">
+        <label className="search">
+          <Icon name="search" size={18} />
+          <input
+            ref={inputRef}
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => e.key === 'Escape' && setQuery('')}
+            placeholder="Busca una tecnología… (p. ej. SQL)"
+            aria-label="Buscar una tecnología o herramienta"
+          />
+          {query ? (
+            <button type="button" className="search__clear" onClick={() => setQuery('')} aria-label="Borrar búsqueda">
+              <Icon name="close" size={14} />
+            </button>
+          ) : (
+            <kbd aria-hidden="true">/</kbd>
+          )}
+        </label>
+        <p className="skills-toolbar__info" aria-live="polite">
+          {q
+            ? matches > 0
+              ? `${matches} ${matches === 1 ? 'coincidencia' : 'coincidencias'}`
+              : `Sin coincidencias para «${query.trim()}»`
+            : 'Escribe para resaltar dónde aparece'}
+        </p>
+        <span className="skills-legend">
+          <span className="pro-dot" aria-hidden="true" /> Usada en un trabajo
+        </span>
+      </Reveal>
+
       <div className="skills-masonry">
-        {skills.map((group, i) => (
-          <Reveal as="article" key={group.category} className="card skill-card" delay={(i % 3) * 90}>
-            <header className="skill-card__head">
-              <span className="icon-tile icon-tile--soft">
-                <Icon name={group.icon ?? 'code'} size={20} />
-              </span>
-              <h3>{group.category}</h3>
-              <span className="count">{group.items.length}</span>
-            </header>
-            <div className="tags">
-              {group.items.map((item) => (
-                <span key={item} className="tag tag--lg">
-                  {item}
+        {skills.map((group, i) => {
+          const groupHits = q ? group.items.filter((item) => norm(item).includes(q)).length : 0;
+          return (
+            <Reveal
+              as="article"
+              key={group.category}
+              className={`card skill-card ${q && groupHits === 0 ? 'is-dim' : ''}`}
+              delay={(i % 3) * 90}
+            >
+              <header className="skill-card__head">
+                <span className="icon-tile icon-tile--soft">
+                  <Icon name={group.icon ?? 'code'} size={20} />
                 </span>
-              ))}
-            </div>
-          </Reveal>
-        ))}
+                <h3>{group.category}</h3>
+                <span className="count">{group.items.length}</span>
+              </header>
+              <div className="tags">
+                {group.items.map((item) => {
+                  const companies = pro.get(item) ?? [];
+                  const state = q ? (norm(item).includes(q) ? 'is-match' : 'is-dim') : '';
+                  return (
+                    <span
+                      key={item}
+                      className={`tag tag--lg ${companies.length ? 'tag--pro' : ''} ${state}`}
+                      title={companies.length ? `Usada en: ${companies.join(', ')}` : undefined}
+                    >
+                      {item}
+                      {companies.length > 0 && <span className="sr-only"> (usada en {companies.join(', ')})</span>}
+                    </span>
+                  );
+                })}
+              </div>
+            </Reveal>
+          );
+        })}
       </div>
 
       <div className="skills-bottom">

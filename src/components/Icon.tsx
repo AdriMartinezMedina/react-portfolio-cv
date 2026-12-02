@@ -12,7 +12,8 @@ type Name =
   | 'arrow'
   | 'arrowUp'
   | 'copy'
-  | 'check';
+  | 'check'
+  | 'search';
 
 const paths: Record<Name, ReactElement> = {
   github: (
@@ -63,6 +64,12 @@ const paths: Record<Name, ReactElement> = {
     </>
   ),
   check: <path d="m5 12 5 5 9-10" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </>
+  ),
   layers: <path d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17.5l9 5 9-5" />,
   database: (
     <>
