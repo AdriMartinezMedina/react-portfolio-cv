@@ -43,21 +43,25 @@ export const profile: Profile = {
       icon: 'code',
       title: 'Todoterreno',
       text: 'Desarrollo webs y aplicaciones, en frontend y backend, adaptándome al lenguaje y al framework de cada proyecto.',
+      proof: { label: 'Ver mi stack', href: '#habilidades' },
     },
     {
       icon: 'book',
       title: 'Autodidacta',
       text: 'Aprendo de forma continua y me pongo al día rápido con nuevas tecnologías y herramientas.',
+      proof: { label: 'Ver mis proyectos', href: '#proyectos' },
     },
     {
       icon: 'users',
       title: 'Trabajo en equipo',
       text: 'Acostumbrado al desarrollo colaborativo con Git y GitFlow y a una comunicación clara con equipo y clientes.',
+      proof: { label: 'Leer recomendación', href: '#recomendaciones' },
     },
     {
       icon: 'zap',
       title: 'Resolutivo',
       text: 'Afronto los problemas con método y minuciosidad hasta dar con la solución.',
+      proof: { label: 'Ver caso de estudio', href: '#experiencia' },
     },
   ],
   cvPdf: '', // vacío: el botón "Descargar CV" genera un PDF desde la propia web

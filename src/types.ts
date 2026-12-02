@@ -37,6 +37,8 @@ export interface Highlight {
   icon: IconName;
   title: string;
   text: string;
+  /** Enlace a la parte de la web que lo demuestra, p. ej. { label: 'Leer recomendación', href: '#recomendaciones' }. */
+  proof?: { label: string; href: string };
 }
 
 export interface Profile {

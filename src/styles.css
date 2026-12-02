@@ -5572,3 +5572,137 @@ button.skills-legend.is-on {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Sobre mí: stack principal y proyecto destacado bajo el texto */
+.about__stack {
+  margin-top: 1.75rem;
+}
+
+.about__stack small,
+.about__project-text small {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.about__stack ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.about__stack a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: border-color 0.2s, translate 0.2s;
+}
+
+.about__stack a::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent);
+}
+
+.about__stack a:hover {
+  border-color: var(--brand);
+  translate: 0 -2px;
+  text-decoration: none;
+}
+
+.about__project {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.1rem 0.9rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 60% 120% at 0% 50%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%),
+    var(--bg-elev);
+  color: var(--text);
+  transition: border-color 0.2s, translate 0.2s;
+}
+
+.about__project:hover {
+  border-color: color-mix(in srgb, var(--primary) 60%, var(--border));
+  translate: 0 -2px;
+  text-decoration: none;
+}
+
+.about__project-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.about__project-text small {
+  margin-bottom: 0.15rem;
+}
+
+.about__project-text strong {
+  font-size: 1.05rem;
+}
+
+.about__project-text span {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.about__project > svg {
+  flex: none;
+  color: var(--primary);
+  transition: translate 0.2s;
+}
+
+.about__project:hover > svg {
+  translate: 3px 0;
+}
+
+/* "Lo que me define": enlace a la prueba de cada cualidad */
+.highlight {
+  display: flex;
+  flex-direction: column;
+}
+
+.highlight__proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.highlight__proof svg {
+  transition: translate 0.2s;
+}
+
+.highlight__proof:hover {
+  text-decoration: none;
+}
+
+.highlight__proof:hover svg {
+  translate: 3px 0;
+}

@@ -1,7 +1,8 @@
-import { experience, languages, profile, projects } from '../data';
+import { coreStack, experience, languages, profile, projects } from '../data';
 import { t } from '../i18n';
 import { useCountUp, useInView } from '../hooks';
 import { asset, formatDate } from '../utils';
+import type { CSSProperties } from 'react';
 import { Icon } from './Icon';
 import { Reveal } from './Reveal';
 import { RichText } from './RichText';
@@ -101,6 +102,10 @@ export function About() {
   ];
 
   const [lead, ...rest] = profile.about;
+  // Proyecto que se enseña junto al texto: el destacado o, si no hay, el más reciente
+  const latestProject = [...projects].sort(
+    (a, b) => Number(!!b.featured) - Number(!!a.featured) || b.date.localeCompare(a.date),
+  )[0];
 
   return (
     <Section id="sobre-mi" index={1} title={t('Sobre mí', 'About me')} subtitle={t('Un poco de mí, más allá del código.', 'A bit about me, beyond the code.')}>
@@ -117,6 +122,35 @@ export function About() {
                 <RichText text={p} />
               </p>
             ))}
+
+            {coreStack.length > 0 && (
+              <div className="about__stack">
+                <small>{t('Mi stack principal', 'My core stack')}</small>
+                <ul>
+                  {coreStack.map((tech) => (
+                    <li key={tech.name} style={{ '--brand': tech.color } as CSSProperties}>
+                      <a href="#habilidades">{tech.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {latestProject && (
+              <a href="#proyectos" className="about__project no-print">
+                <span className="icon-tile icon-tile--soft" aria-hidden="true">
+                  <Icon name="layers" size={20} />
+                </span>
+                <span className="about__project-text">
+                  <small>
+                    {latestProject.featured ? t('Proyecto destacado', 'Featured project') : t('Último proyecto', 'Latest project')}
+                  </small>
+                  <strong>{latestProject.title}</strong>
+                  <span>{latestProject.tags.slice(0, 4).join(' · ')}</span>
+                </span>
+                <Icon name="arrow" size={18} />
+              </a>
+            )}
           </Reveal>
 
           <Reveal as="aside" className="card facts" delay={120}>
@@ -184,6 +218,11 @@ export function About() {
                   </span>
                   <h4>{h.title}</h4>
                   <p>{h.text}</p>
+                  {h.proof && (
+                    <a href={h.proof.href} className="highlight__proof no-print">
+                      {h.proof.label} <Icon name="arrow" size={13} />
+                    </a>
+                  )}
                 </Reveal>
               ))}
             </div>
