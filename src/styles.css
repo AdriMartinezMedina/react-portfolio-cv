@@ -2563,7 +2563,8 @@ img {
 
 .feature:hover .browser--scroll .browser__screen img {
   object-position: center bottom;
-  transition: object-position 7s linear;
+  /* ~2 s por cada 1000 px de captura (la actual mide unos 7000 px) */
+  transition: object-position 14s linear;
 }
 
 .browser__placeholder {
