@@ -4003,6 +4003,88 @@ button.skills-legend.is-on {
   }
 }
 
+/* Destacado: la captura ocupa toda la altura de la tarjeta (escritorio) */
+@media (min-width: 861px) {
+  .feature {
+    align-items: stretch;
+  }
+
+  .feature__media {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .feature__media .preview-trigger {
+    flex: 1;
+    display: flex;
+  }
+
+  .feature__media .browser {
+    flex: 1;
+    aspect-ratio: auto;
+    min-height: 380px;
+  }
+
+  /* La imagen no debe dar altura al marco (es una captura muy alta): se coloca encima */
+  .feature__media .browser__screen img {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+/* Barra de desplazamiento que acompaña al recorrido de la captura */
+.browser__scrollbar {
+  position: absolute;
+  top: 6px;
+  right: 5px;
+  bottom: 6px;
+  width: 5px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.browser__scrollbar span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14%;
+  border-radius: inherit;
+  background: rgb(255 255 255 / 0.55);
+  transition: top 1.2s ease;
+}
+
+.feature:hover .browser__scrollbar {
+  opacity: 1;
+}
+
+.feature:hover .browser__scrollbar span {
+  top: 86%;
+  /* Mismo ritmo que el recorrido de la imagen */
+  transition: top 20s linear;
+}
+
+/* Ficha del proyecto en 2 × 2 */
+.feature__facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* "Más proyectos en camino" con dos acciones */
+.soon__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature:hover .browser__scrollbar span {
+    top: 0;
+  }
+}
+
 /* En pantallas táctiles no hay hover: la pista invita a tocar para ver la captura completa */
 .hint--touch {
   display: none;

@@ -64,7 +64,15 @@ function BrowserPreview({ project, scroll = false }: { project: Project; scroll?
       </div>
       <div className="browser__screen">
         {project.image ? (
-          <img src={asset(project.image)} alt={`Captura de ${project.title}`} loading="lazy" />
+          <>
+            <img src={asset(project.image)} alt={`Captura de ${project.title}`} loading="lazy" />
+            {/* Barra de desplazamiento que avanza a la vez que el recorrido de la captura */}
+            {scroll && (
+              <span className="browser__scrollbar no-print" aria-hidden="true">
+                <span />
+              </span>
+            )}
+          </>
         ) : (
           <div className="browser__placeholder" aria-hidden="true">
             <strong>{project.title.split('—')[0].trim()}</strong>
@@ -222,13 +230,26 @@ function ComingSoon({ wide, delay }: { wide: boolean; delay: number }) {
       </span>
       <div className="soon__text">
         <h3>Más proyectos en camino</h3>
-        <p>Estoy preparando nuevos proyectos para mostrar aquí. Mientras tanto, puedes ver mi código en GitHub.</p>
+        <p>
+          Estoy preparando nuevos proyectos para mostrar aquí. Mientras tanto, puedes ver mi código en GitHub o
+          contarme tu idea.
+        </p>
       </div>
-      {github && (
-        <a href={github.url} target="_blank" rel="noreferrer" className="btn btn--ghost btn--sm">
-          <Icon name="github" size={15} /> Ver mi GitHub
+      <div className="soon__actions">
+        {github && (
+          <a href={github.url} target="_blank" rel="noreferrer" className="btn btn--ghost btn--sm">
+            <Icon name="github" size={15} /> Ver mi GitHub
+          </a>
+        )}
+        <a
+          href="#contacto"
+          className="btn btn--primary btn--sm"
+          // Deja elegido "Proyecto" como motivo en el formulario de contacto
+          onClick={() => window.dispatchEvent(new CustomEvent('contact:reason', { detail: 'proyecto' }))}
+        >
+          <Icon name="mail" size={15} /> Hablemos de tu proyecto
         </a>
-      )}
+      </div>
     </Reveal>
   );
 }

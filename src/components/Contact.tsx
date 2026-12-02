@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { languages, profile } from '../data/profile';
 import { useNow, zonedTime } from '../hooks';
 import type { IconName } from '../types';
@@ -243,6 +243,16 @@ function MessageForm() {
   const [copied, copy] = useCopy();
   const nameRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  // Otras secciones pueden dejar elegido un motivo (p. ej. "Hablemos de tu proyecto")
+  useEffect(() => {
+    const onReason = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (reasons.some((r) => r.id === id)) setReasonId(id);
+    };
+    window.addEventListener('contact:reason', onReason);
+    return () => window.removeEventListener('contact:reason', onReason);
+  }, []);
 
   const reason = reasons.find((r) => r.id === reasonId) ?? reasons[0];
   const sender = [name.trim(), company.trim()].filter(Boolean).join(' · ');
