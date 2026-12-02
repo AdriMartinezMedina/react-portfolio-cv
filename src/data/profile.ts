@@ -61,6 +61,7 @@ export const profile: Profile = {
   ],
   cvPdf: '', // vacío: el botón "Descargar CV" genera un PDF desde la propia web
   availability: 'Disponibilidad inmediata',
+  roles: ['Desarrollador de software', 'Full stack Java y Kotlin', 'Desarrollo web PHP y .NET'],
   heroTech: ['Java', 'Kotlin', '.NET', 'PHP'],
   sourceUrl: 'https://github.com/AdriMartinezMedina/react-portfolio-cv',
   socials: [

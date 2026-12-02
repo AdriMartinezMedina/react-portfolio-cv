@@ -58,3 +58,46 @@ export function useCountUp(target: number, start: boolean, duration = 1400) {
 
   return value;
 }
+
+/**
+ * Efecto máquina de escribir: escribe, espera, borra y pasa al siguiente texto.
+ * Con "reducir movimiento" (o un solo texto) devuelve el primero sin animar.
+ */
+export function useTypewriter(words: string[], { type = 70, erase = 35, hold = 1800, gap = 350 } = {}) {
+  const [text, setText] = useState(words[0] ?? '');
+
+  useEffect(() => {
+    if (words.length < 2 || prefersReducedMotion()) {
+      setText(words[0] ?? '');
+      return;
+    }
+    let word = 0;
+    let len = words[0].length;
+    let deleting = false;
+    let timer: ReturnType<typeof setTimeout>;
+
+    const tick = () => {
+      const current = words[word];
+      if (!deleting && len === current.length) {
+        deleting = true;
+        timer = setTimeout(tick, hold);
+        return;
+      }
+      if (deleting && len === 0) {
+        deleting = false;
+        word = (word + 1) % words.length;
+        timer = setTimeout(tick, gap);
+        return;
+      }
+      len += deleting ? -1 : 1;
+      setText(words[word].slice(0, len));
+      timer = setTimeout(tick, deleting ? erase : type);
+    };
+
+    // Empieza mostrando el primer texto completo y luego lo borra
+    timer = setTimeout(tick, hold);
+    return () => clearTimeout(timer);
+  }, [words, type, erase, hold, gap]);
+
+  return text;
+}

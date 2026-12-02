@@ -62,6 +62,11 @@ export interface Profile {
   cvPdf?: string;
   /** Texto de disponibilidad (p. ej. "Disponible para nuevas oportunidades"). Déjalo vacío para ocultarlo. */
   availability?: string;
+  /**
+   * Perfiles que se van escribiendo en el inicio (efecto máquina de escribir).
+   * Mejor textos cortos (máx. ~25 caracteres) para que quepan en móvil.
+   */
+  roles?: string[];
   /** Tecnologías que flotan junto a tu foto en el inicio (máx. 4). */
   heroTech?: string[];
   socials: Social[];
