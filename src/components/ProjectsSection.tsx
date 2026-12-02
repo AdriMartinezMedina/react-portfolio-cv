@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 import type { Project } from '../types';
@@ -75,14 +75,74 @@ function BrowserPreview({ project, scroll = false }: { project: Project; scroll?
   );
 }
 
-function FeaturedProject({ project }: { project: Project }) {
+type OnPreview = (project: Project) => void;
+
+/** Ventana a pantalla completa para recorrer la captura entera (útil sobre todo en móvil). */
+function PreviewDialog({ project, onClose }: { project: Project; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const host = hostOf(project.demoUrl);
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (dialog && !dialog.open) dialog.showModal();
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
+
+  return (
+    <dialog
+      ref={ref}
+      className="preview"
+      aria-label={`Captura completa de ${project.title}`}
+      onClose={onClose}
+      // Pulsar fuera del contenido (en el fondo) cierra la ventana
+      onClick={(e) => e.target === ref.current && ref.current.close()}
+    >
+      <div className="browser__bar preview__bar">
+        <i />
+        <i />
+        <i />
+        {host && <em>{host}</em>}
+        <button type="button" className="preview__close" onClick={() => ref.current?.close()} aria-label="Cerrar" autoFocus>
+          <Icon name="close" size={16} />
+        </button>
+      </div>
+      <div className="preview__body">
+        {project.image && <img src={asset(project.image)} alt={`Captura completa de ${project.title}`} />}
+      </div>
+    </dialog>
+  );
+}
+
+/** Captura pulsable: abre la vista previa a pantalla completa. */
+function PreviewTrigger({ project, onPreview, scroll = false }: { project: Project; onPreview: OnPreview; scroll?: boolean }) {
+  if (!project.image) return <BrowserPreview project={project} scroll={scroll} />;
+  return (
+    <button
+      type="button"
+      className="preview-trigger"
+      onClick={() => onPreview(project)}
+      aria-label={`Ver la captura completa de ${project.title}`}
+    >
+      <BrowserPreview project={project} scroll={scroll} />
+      <span className="preview-trigger__badge no-print" aria-hidden="true">
+        <Icon name="expand" size={14} /> Ver completa
+      </span>
+    </button>
+  );
+}
+
+function FeaturedProject({ project, onPreview }: { project: Project; onPreview: OnPreview }) {
   return (
     <Reveal as="article" className="feature">
       <div className="feature__media">
-        <BrowserPreview project={project} scroll />
+        <PreviewTrigger project={project} onPreview={onPreview} scroll />
         {project.image && (
           <p className="feature__hint no-print" aria-hidden="true">
-            Pasa el ratón para recorrer la web
+            <span className="hint--hover">Pasa el ratón para recorrerla o pulsa para verla completa</span>
+            <span className="hint--touch">Toca para ver la web completa</span>
           </p>
         )}
       </div>
@@ -90,11 +150,33 @@ function FeaturedProject({ project }: { project: Project }) {
       <div className="feature__body">
         <div className="feature__meta">
           <span className="badge">★ Destacado</span>
-          {project.status === 'en desarrollo' && <span className="badge badge--warn">En desarrollo</span>}
-          <span className="project__date">{formatDate(project.date)}</span>
         </div>
         <h3 className="feature__title">{project.title}</h3>
-        {project.role && <p className="feature__role">{project.role}</p>}
+        <dl className="feature__facts">
+          {project.role && (
+            <div>
+              <dt>Rol</dt>
+              <dd>{project.role}</dd>
+            </div>
+          )}
+          <div>
+            <dt>Fecha</dt>
+            <dd>{formatDate(project.date)}</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd>
+              <span className={`status-dot ${project.status === 'en desarrollo' ? 'status-dot--wip' : ''}`} />
+              {project.status === 'en desarrollo' ? 'En desarrollo' : 'Completado'}
+            </dd>
+          </div>
+          {project.kind && (
+            <div>
+              <dt>Tipo</dt>
+              <dd>{project.kind}</dd>
+            </div>
+          )}
+        </dl>
         <p className="feature__desc">{project.description}</p>
         {project.highlights && project.highlights.length > 0 && (
           <ul className="check-list feature__list">
@@ -110,11 +192,11 @@ function FeaturedProject({ project }: { project: Project }) {
   );
 }
 
-function ProjectCard({ project, delay }: { project: Project; delay: number }) {
+function ProjectCard({ project, delay, onPreview }: { project: Project; delay: number; onPreview: OnPreview }) {
   return (
     <Reveal as="article" className="card project" delay={delay}>
       <div className="project__media">
-        <BrowserPreview project={project} />
+        <PreviewTrigger project={project} onPreview={onPreview} />
         <div className="project__badges">
           {project.featured && <span className="badge">★ Destacado</span>}
           {project.status === 'en desarrollo' && <span className="badge badge--warn">En desarrollo</span>}
@@ -153,6 +235,7 @@ function ComingSoon({ wide, delay }: { wide: boolean; delay: number }) {
 
 export function ProjectsSection() {
   const [filter, setFilter] = useState(ALL);
+  const [preview, setPreview] = useState<Project | null>(null);
   const showFilters = projects.length >= MIN_PROJECTS_FOR_FILTERS;
 
   const tags = useMemo(() => {
@@ -192,15 +275,16 @@ export function ProjectsSection() {
         </Reveal>
       )}
 
-      {featured && <FeaturedProject project={featured} />}
+      {featured && <FeaturedProject project={featured} onPreview={setPreview} />}
 
       <div className="grid grid--projects">
         {grid.map((p, i) => (
-          <ProjectCard key={p.id} project={p} delay={(i % 3) * 100} />
+          <ProjectCard key={p.id} project={p} delay={(i % 3) * 100} onPreview={setPreview} />
         ))}
         {filter === ALL && <ComingSoon wide={grid.length === 0} delay={(grid.length % 3) * 100} />}
       </div>
       {filter !== ALL && grid.length === 0 && <p className="muted">No hay proyectos con esta tecnología.</p>}
+      {preview && <PreviewDialog project={preview} onClose={() => setPreview(null)} />}
     </Section>
   );
 }

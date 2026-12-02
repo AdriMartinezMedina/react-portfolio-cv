@@ -13,6 +13,7 @@ export const projects: Project[] = [
       'Esta misma web: un CV interactivo y portfolio construido con React, TypeScript y Vite, con modo oscuro y versión imprimible.',
     image: '/projects/portfolio-cv.jpg',
     role: 'Diseño y desarrollo',
+    kind: 'Web personal',
     highlights: [
       'Diseño propio responsive, con modo claro y oscuro y animaciones que respetan la accesibilidad.',
       'Contenido gestionado desde archivos de datos tipados con TypeScript, sin tocar componentes.',

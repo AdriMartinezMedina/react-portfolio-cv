@@ -169,6 +169,8 @@ export interface Project {
    * En el proyecto destacado, si la captura es una página larga, se recorre al pasar el ratón.
    */
   image?: string;
+  /** Tipo de proyecto, p. ej. 'Web personal' o 'Tienda online'. */
+  kind?: string;
   /** Tu papel en el proyecto, p. ej. 'Diseño y desarrollo'. */
   role?: string;
   /** Puntos clave de lo que hiciste (se muestran en el proyecto destacado). */
