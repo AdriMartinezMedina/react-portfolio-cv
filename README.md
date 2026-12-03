@@ -7,6 +7,19 @@
 
 Web personal hecha con **React + TypeScript + Vite** que funciona como CV online y portfolio de proyectos.
 
+![Portfolio: inicio](docs/capturas/portfolio-inicio.png)
+
+| Proyectos | Modo oscuro |
+| --- | --- |
+| ![Sección de proyectos con el proyecto destacado](docs/capturas/portfolio-proyectos.png) | ![Sección de habilidades en modo oscuro](docs/capturas/portfolio-oscuro.png) |
+
+<details>
+<summary>Versión móvil</summary>
+
+<img src="docs/capturas/portfolio-movil.png" alt="Portfolio en el móvil" width="320">
+
+</details>
+
 ## Documentación
 
 | Documento | Contenido |
