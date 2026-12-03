@@ -223,9 +223,9 @@ export const skills: SkillGroup[] = [
   {
     category: 'Frameworks y CMS',
     icon: 'layers',
-    items: ['.NET', 'Spring Boot', 'JPA / Hibernate', 'React', 'Laravel', 'WordPress', 'OctoberCMS', 'PrestaShop', 'jQuery', 'Bootstrap', 'WinDev'],
+    items: ['.NET', 'Spring Boot', 'JPA / Hibernate', 'React', 'Vue', 'Nuxt', 'Laravel', 'WordPress', 'OctoberCMS', 'PrestaShop', 'jQuery', 'Bootstrap', 'WinDev'],
   },
-  { category: 'Bases de datos', icon: 'database', items: ['MySQL', 'SQL', 'Oracle', 'PostgreSQL'] },
+  { category: 'Bases de datos', icon: 'database', items: ['MySQL', 'SQL', 'Oracle', 'PostgreSQL', 'SQLite'] },
   {
     category: 'Herramientas',
     icon: 'tool',
