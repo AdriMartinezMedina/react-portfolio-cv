@@ -7,6 +7,16 @@
 
 Web personal hecha con **React + TypeScript + Vite** que funciona como CV online y portfolio de proyectos.
 
+## Documentación
+
+| Documento | Contenido |
+| --- | --- |
+| [docs/FUNCIONALIDADES.md](./docs/FUNCIONALIDADES.md) | Secciones, idiomas, tema, accesibilidad y CV para imprimir |
+| [docs/TECNOLOGIAS.md](./docs/TECNOLOGIAS.md) | Lenguajes, stack y herramientas de calidad |
+| [docs/ARQUITECTURA.md](./docs/ARQUITECTURA.md) | Carpetas, flujo de los datos y decisiones de diseño |
+| [docs/DESPLIEGUE.md](./docs/DESPLIEGUE.md) | GitHub Pages y configuración |
+| [CONTRIBUTING.md](./CONTRIBUTING.md) | Ramas (`master`, `develop`, `feature/*`) y cómo publicar una versión |
+
 ## Comandos
 
 ```bash
@@ -65,7 +75,7 @@ Los filtros por tecnología se generan automáticamente a partir de los `tags`.
 
 ## Despliegue (GitHub Pages)
 
-La web se publica automáticamente en **https://adrimartinezmedina.github.io/react-portfolio-cv/** cada vez que haces `git push` a `main` (workflow en `.github/workflows/deploy.yml`). Puedes seguir el progreso en la pestaña **Actions** del repositorio.
+La web se publica automáticamente en **https://adrimartinezmedina.github.io/react-portfolio-cv/** cada vez que se publica una versión en `master` (workflow en `.github/workflows/deploy.yml`; ver [CONTRIBUTING.md](./CONTRIBUTING.md)). Puedes seguir el progreso en la pestaña **Actions** del repositorio.
 
 - Las rutas a archivos de `public/` en los datos (`/avatar.jpg`, `/cv.pdf`, `/projects/...`) se escriben empezando por `/`; la web les añade el prefijo `/react-portfolio-cv/` automáticamente.
 - Si cambias el nombre del repositorio, actualiza `base` en `vite.config.ts`.
