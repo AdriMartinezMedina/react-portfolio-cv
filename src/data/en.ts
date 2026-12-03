@@ -198,7 +198,7 @@ export const enProjects: Record<string, Partial<Project>> = {
       'Flight and hotel search with filters and sorting, plus bookings with a reference code and cancellation.',
       'Hotel availability worked out night by night, with no overbooking thanks to optimistic and pessimistic locking.',
       'Consistent errors (RFC 9457), Bean Validation and interactive Swagger documentation.',
-      '26 tests with CI on GitHub Actions, a versioned schema with Flyway and a live demo on Vercel on PostgreSQL (Neon), reset every day.',
+      '26 tests, Git Flow with CI on GitHub Actions, a versioned schema with Flyway and a live demo on Vercel on PostgreSQL (Neon), reset every day.',
     ],
   },
   legato: {
@@ -210,7 +210,7 @@ export const enProjects: Record<string, Partial<Project>> = {
       'Attendance with RSVP, QR codes and geolocation, sheet music per instrument and stage plans.',
       'Public REST API documented with OpenAPI and an MCP server with OAuth 2.1 for AI assistants.',
       'Native SQLite in Node 24 or Turso (libSQL) to scale out, secure sessions, installable PWA and Android and iOS apps with Capacitor.',
-      '90 tests (Vitest and Playwright), CI with GitHub Actions and a live demo on Vercel with Docker and Turso, reset every day.',
+      '90 tests (node:test and Playwright), Git Flow with CI on GitHub Actions and a live demo on Vercel with Docker and Turso, reset every day.',
     ],
   },
   'nuxt-calendar': {
@@ -222,7 +222,7 @@ export const enProjects: Record<string, Partial<Project>> = {
       'Calendars with roles and invitations, 4 views and recurring events with exceptions.',
       'Shifts with templates and cycles, private events, a common free-time finder and plans with voting.',
       'Drizzle ORM on Postgres or PGlite, session auth, CSRF protection, rate limiting and Zod validation.',
-      '278 unit and 128 e2e tests, strict TypeScript, CI on every push and a live demo on Vercel on Neon, reset every day.',
+      '278 unit and 128 e2e tests, strict TypeScript, Git Flow with CI and a live demo on Vercel on Neon, reset every day.',
     ],
   },
   coachhub: {
@@ -234,7 +234,7 @@ export const enProjects: Record<string, Partial<Project>> = {
       'Content built with Nuxt Content: methodologies, age-based teaching, a glossary and 22 drills with diagrams.',
       'Tactics board, session builder, timer, squad call-ups, match mode and match report.',
       'Offline-first with optional Supabase sync, installable PWA and Android and iOS apps with Capacitor.',
-      'Unit and e2e tests, CI with GitHub Actions and static deployment on Vercel.',
+      'Unit and e2e tests, Git Flow with CI on GitHub Actions and static deployment on Vercel.',
     ],
   },
   lumbre: {
@@ -259,7 +259,7 @@ export const enProjects: Record<string, Partial<Project>> = {
       'Custom responsive design with light and dark modes and accessibility-friendly animations.',
       'Content managed from typed TypeScript data files, without touching components, in Spanish and English.',
       'Printable version to download the CV as a PDF straight from the website.',
-      'Continuous deployment to GitHub Pages with GitHub Actions on every push.',
+      'Git Flow with tests and Lighthouse on every pull request, and publishing to GitHub Pages with GitHub Actions on every release.',
     ],
   },
 };
