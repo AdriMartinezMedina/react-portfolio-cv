@@ -3643,15 +3643,23 @@ button.skills-legend.is-on {
   object-position: center top;
 }
 
-/* Recorrido de la captura al pasar el ratón (proyecto destacado) */
+/* Recorrido de la captura al pasar el ratón (proyecto destacado). La captura ocupa siempre todo el ancho
+   (con object-fit: cover un marco más alto que ella la escalaba por la altura y recortaba los lados) y es la
+   propia imagen la que se desplaza: top 0 → 100% junto a translate 0 → -100% deja su borde inferior en el
+   del marco, a ritmo constante. */
 .browser--scroll .browser__screen img {
-  transition: object-position 1.2s ease;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: auto;
+  transition: top 1.2s ease, translate 1.2s ease;
 }
 
 .feature:hover .browser--scroll .browser__screen img {
-  object-position: center bottom;
+  top: 100%;
+  translate: 0 -100%;
   /* ~2 s por cada 1000 px de captura: --scroll-time se calcula al cargar la imagen */
-  transition: object-position var(--scroll-time, 20s) linear;
+  transition: top var(--scroll-time, 20s) linear, translate var(--scroll-time, 20s) linear;
 }
 
 .browser__placeholder {
@@ -4160,7 +4168,8 @@ button.skills-legend.is-on {
 
 @media (prefers-reduced-motion: reduce) {
   .feature:hover .browser--scroll .browser__screen img {
-    object-position: center top;
+    top: 0;
+    translate: none;
   }
 }
 
