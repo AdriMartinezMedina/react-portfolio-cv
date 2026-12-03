@@ -4,7 +4,7 @@ name: Quality
 # o el SEO bajan de 95, o el rendimiento en móvil baja de 80.
 on:
   push:
-    branches: [main]
+    branches: [master, develop]
   pull_request:
   workflow_dispatch:
 
