@@ -198,7 +198,7 @@ export const enProjects: Record<string, Partial<Project>> = {
       'Flight and hotel search with filters and sorting, plus bookings with a reference code and cancellation.',
       'Hotel availability worked out night by night, with no overbooking thanks to optimistic and pessimistic locking.',
       'Consistent errors (RFC 9457), Bean Validation and interactive Swagger documentation.',
-      '19 integration and unit tests, Docker and GitHub Actions on every push.',
+      '26 tests with CI on GitHub Actions, a versioned schema with Flyway and a live demo on Vercel on PostgreSQL (Neon), reset every day.',
     ],
   },
   legato: {
@@ -209,8 +209,8 @@ export const enProjects: Record<string, Partial<Project>> = {
     highlights: [
       'Attendance with RSVP, QR codes and geolocation, sheet music per instrument and stage plans.',
       'Public REST API documented with OpenAPI and an MCP server with OAuth 2.1 for AI assistants.',
-      'Native SQLite in Node 24, secure sessions, installable PWA and Android and iOS apps with Capacitor.',
-      '90 tests (Vitest and Playwright), CI with GitHub Actions and a live demo on Vercel with Docker.',
+      'Native SQLite in Node 24 or Turso (libSQL) to scale out, secure sessions, installable PWA and Android and iOS apps with Capacitor.',
+      '90 tests (Vitest and Playwright), CI with GitHub Actions and a live demo on Vercel with Docker and Turso, reset every day.',
     ],
   },
   'nuxt-calendar': {
@@ -222,7 +222,7 @@ export const enProjects: Record<string, Partial<Project>> = {
       'Calendars with roles and invitations, 4 views and recurring events with exceptions.',
       'Shifts with templates and cycles, private events, a common free-time finder and plans with voting.',
       'Drizzle ORM on Postgres or PGlite, session auth, CSRF protection, rate limiting and Zod validation.',
-      '278 unit tests and 128 Playwright e2e tests, strict TypeScript and CI on every push.',
+      '278 unit and 128 e2e tests, strict TypeScript, CI on every push and a live demo on Vercel on Neon, reset every day.',
     ],
   },
   coachhub: {
