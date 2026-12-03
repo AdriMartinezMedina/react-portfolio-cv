@@ -201,6 +201,54 @@ export const enProjects: Record<string, Partial<Project>> = {
       '19 integration and unit tests, Docker and GitHub Actions on every push.',
     ],
   },
+  legato: {
+    description:
+      'Management software for bands, choirs and orchestras: rehearsals and concerts, attendance, repertoire and sheet music, payments and inventory, plus a music society module with membership fees and SEPA direct debits.',
+    role: 'Full-stack design & development',
+    kind: 'Web & mobile SaaS',
+    highlights: [
+      'Attendance with RSVP, QR codes and geolocation, sheet music per instrument and stage plans.',
+      'Public REST API documented with OpenAPI and an MCP server with OAuth 2.1 for AI assistants.',
+      'Native SQLite in Node 24, secure sessions, installable PWA and Android and iOS apps with Capacitor.',
+      '90 tests (Vitest and Playwright), CI with GitHub Actions and a live demo on Vercel with Docker.',
+    ],
+  },
+  'nuxt-calendar': {
+    description:
+      'Shared calendar (PWA) for couples, families and friends who work shifts: see at a glance when you are all free, who is working and what plans are coming up.',
+    role: 'Full-stack design & development',
+    kind: 'Web app (PWA)',
+    highlights: [
+      'Calendars with roles and invitations, 4 views and recurring events with exceptions.',
+      'Shifts with templates and cycles, private events, a common free-time finder and plans with voting.',
+      'Drizzle ORM on Postgres or PGlite, session auth, CSRF protection, rate limiting and Zod validation.',
+      '278 unit tests and 128 Playwright e2e tests, strict TypeScript and CI on every push.',
+    ],
+  },
+  coachhub: {
+    description:
+      'A pocket assistant for grassroots football coaches: methodologies and tactics, drills with diagrams, a tactics board, session planning and squad and match management. Works offline.',
+    role: 'Design & development',
+    kind: 'PWA & mobile app',
+    highlights: [
+      'Content built with Nuxt Content: methodologies, age-based teaching, a glossary and 22 drills with diagrams.',
+      'Tactics board, session builder, timer, squad call-ups, match mode and match report.',
+      'Offline-first with optional Supabase sync, installable PWA and Android and iOS apps with Capacitor.',
+      'Unit and e2e tests, CI with GitHub Actions and static deployment on Vercel.',
+    ],
+  },
+  lumbre: {
+    description:
+      'A 3D survivors-style web game: you are a little lantern who must survive 10 minutes of endless night, and light is both your weapon and your life. The code is private; the linked repository is a showcase with documentation.',
+    role: 'Game design & development',
+    kind: 'Web game',
+    highlights: [
+      'Three.js with real tactical shadows, hundreds of instanced enemies and shader-driven animation in a single draw call.',
+      '5 characters, 6 weapons with evolutions, 21 relics, a boss, 2 biomes and generative music with WebAudio.',
+      'Accounts and leaderboards on Supabase with server-validated scores (RLS and SQL functions).',
+      'Vitest, Playwright on Chromium and WebKit, Git Flow with CI and deployment on Vercel.',
+    ],
+  },
   'portfolio-cv': {
     title: 'Personal portfolio & CV',
     description:
