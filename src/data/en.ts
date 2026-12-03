@@ -191,14 +191,14 @@ export const enProjects: Record<string, Partial<Project>> = {
    "seatsLeft": 47 }, …]`,
     },
     description:
-      'REST API to search and book flights and hotels, inspired by the travel industry I have worked in. My own code and data: airlines and hotels are fictional.',
-    role: 'Back-end design & development',
-    kind: 'REST API',
+      'REST API to search and book flights and hotels, with an Angular web console to use and test it, inspired by the travel industry I have worked in. My own code and data: airlines and hotels are fictional.',
+    role: 'Full-stack design & development',
+    kind: 'REST API and web app',
     highlights: [
       'Flight and hotel search with filters and sorting, plus bookings with a reference code and cancellation.',
       'Hotel availability worked out night by night, with no overbooking thanks to optimistic and pessimistic locking.',
-      'Consistent errors (RFC 9457), Bean Validation and interactive Swagger documentation.',
-      '26 tests, Git Flow with CI on GitHub Actions, a versioned schema with Flyway and a live demo on Vercel on PostgreSQL (Neon), reset every day.',
+      'Web console built with Angular and Angular Material: bookings from the browser and an API explorer with error scenarios, cURL and a request log.',
+      'RFC 9457 errors and Swagger, 26 integration and 15 unit tests, Git Flow with CI and a live demo on Vercel on PostgreSQL (Neon), reset every day.',
     ],
   },
   legato: {
