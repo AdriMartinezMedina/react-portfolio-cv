@@ -210,7 +210,8 @@ export const enProjects: Record<string, Partial<Project>> = {
       'Attendance with RSVP, QR codes and geolocation, sheet music per instrument and stage plans.',
       'Public REST API documented with OpenAPI and an MCP server with OAuth 2.1 for AI assistants.',
       'Native SQLite in Node 24 or Turso (libSQL) to scale out, secure sessions, installable PWA and Android and iOS apps with Capacitor.',
-      '90 tests (node:test and Playwright), Git Flow with CI on GitHub Actions and a live demo on Vercel with Docker and Turso, reset every day.',
+      'Interface redesigned with its own design system: mobile-first, with dark mode and WCAG 2.1 AA accessibility checked with axe-core.',
+      '94 tests (node:test and Playwright), Git Flow with CI on GitHub Actions and a live demo on Vercel with Docker and Turso, reset every day.',
     ],
   },
   'nuxt-calendar': {
