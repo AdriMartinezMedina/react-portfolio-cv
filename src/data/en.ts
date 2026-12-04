@@ -235,7 +235,7 @@ export const enProjects: Record<string, Partial<Project>> = {
       'Content built with Nuxt Content: methodologies, age-based teaching, a glossary and 22 drills with diagrams.',
       'Tactics board, session builder, timer, squad call-ups, match mode and match report.',
       'Offline-first with optional Supabase sync, installable PWA and Android and iOS apps with Capacitor.',
-      'Unit and e2e tests, Git Flow with CI on GitHub Actions and static deployment on Vercel.',
+      'Mobile-first interface with dark mode and WCAG 2.1 AA accessibility checked with axe on every page; unit and e2e tests, CI on GitHub Actions and deployment on Vercel.',
     ],
   },
   lumbre: {
