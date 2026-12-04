@@ -69,7 +69,7 @@ export const projects: Project[] = [
       'Calendarios con roles e invitaciones, 4 vistas y eventos recurrentes con excepciones.',
       'Turnos con plantillas y ciclos, eventos privados, buscador de huecos comunes y planes con votación.',
       'Drizzle ORM sobre Postgres o PGlite, autenticación con sesiones, CSRF, límites de peticiones y validación con Zod.',
-      '278 tests unitarios y 128 e2e, TypeScript estricto, Git Flow con CI y demo en Vercel sobre Neon, reiniciada cada día.',
+      'Design system propio en claro y oscuro, auditado con axe (WCAG 2.1 AA); 280 tests unitarios y 136 e2e, Git Flow con CI y demo en Vercel.',
     ],
     tags: ['Nuxt', 'TypeScript', 'PostgreSQL', 'Drizzle', 'PWA'],
     repoUrl: 'https://github.com/AdriMartinezMedina/nuxt-calendar',
