@@ -90,7 +90,7 @@ export const projects: Project[] = [
       'Contenido con Nuxt Content: metodologías, pedagogía por edad, glosario y 22 ejercicios con diagramas.',
       'Pizarra táctica, constructor de sesiones, cronómetro, convocatorias, modo partido e informe.',
       'Offline-first con sincronización opcional en Supabase, PWA instalable y apps Android e iOS con Capacitor.',
-      'Tests unitarios y e2e, Git Flow con CI en GitHub Actions y despliegue estático en Vercel.',
+      'Interfaz mobile-first con modo oscuro y accesibilidad WCAG 2.1 AA comprobada con axe en todas las páginas; tests unitarios y e2e, CI en GitHub Actions y despliegue en Vercel.',
     ],
     tags: ['Nuxt', 'Vue', 'TypeScript', 'Supabase', 'Capacitor'],
     repoUrl: 'https://github.com/AdriMartinezMedina/coachhub',
