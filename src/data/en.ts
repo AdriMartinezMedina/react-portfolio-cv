@@ -222,7 +222,7 @@ export const enProjects: Record<string, Partial<Project>> = {
       'Calendars with roles and invitations, 4 views and recurring events with exceptions.',
       'Shifts with templates and cycles, private events, a common free-time finder and plans with voting.',
       'Drizzle ORM on Postgres or PGlite, session auth, CSRF protection, rate limiting and Zod validation.',
-      '278 unit and 128 e2e tests, strict TypeScript, Git Flow with CI and a live demo on Vercel on Neon, reset every day.',
+      'Custom light and dark design system audited with axe (WCAG 2.1 AA); 280 unit and 136 e2e tests, Git Flow with CI and a live demo on Vercel.',
     ],
   },
   coachhub: {
