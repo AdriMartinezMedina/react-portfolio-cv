@@ -201,6 +201,19 @@ export const awards: Award[] = [
 
 export const recommendations: Recommendation[] = [
   {
+    author: 'Antonio Maymó Dickman',
+    role: 'Director Adjunto',
+    company: 'Grupo Dynasoft',
+    text: 'Durante este periodo de tiempo, el Sr. Martínez ha mostrado, entre otros, una **actitud positiva**, un **trato excelente con los compañeros**, un **alto nivel de puntualidad y respeto por las normas internas**, y **predisposición plena hacia las tareas** que se le han encomendado, además de contribuir a mantener el buen ambiente que impera en nuestra empresa.',
+    highlights: ['Actitud positiva', 'Trato excelente con el equipo', 'Puntualidad y respeto por las normas', 'Plena predisposición'],
+    // Sin el NIF que aparece en la carta original: la web es pública
+    fullText: [
+      'Pongo en su conocimiento que D. Adrián Martínez Medina ha estado contratado en Dynasoft Dev Studio, de la que soy Director Adjunto, entre el 01 de junio de 2026 y el 27 de noviembre de 2026, desarrollando labores de Programador/Desarrollador.',
+      'Durante este periodo de tiempo, el Sr. Martínez ha mostrado, entre otros, una actitud positiva, un trato excelente con los compañeros, un alto nivel de puntualidad y respeto por las normas internas, y predisposición plena hacia las tareas que se le han encomendado, además de contribuir a mantener el buen ambiente que impera en nuestra empresa.',
+      'Por ello, otorgo mi recomendación ante cualquier proceso de selección al que esté interesado en presentarse y me pongo a disposición para comentar de primera mano nuestra experiencia con el Sr. Martínez.',
+    ],
+  },
+  {
     author: 'Rebeca Pérez',
     role: 'Consultora IT',
     company: 'Refineria Web',

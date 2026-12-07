@@ -46,7 +46,6 @@ export function PrintCV() {
     .map((c) => ({ name: c.name, months: monthsWith(c.match) }))
     .filter((c) => c.months > 0)
     .sort((a, b) => b.months - a.months);
-  const reco = recommendations[0];
 
   return (
     <article className="print-cv" aria-hidden="true">
@@ -179,16 +178,20 @@ export function PrintCV() {
         </section>
       )}
 
-      {reco && (
+      {recommendations.length > 0 && (
         <section>
-          <h2>{t('Recomendación', 'Recommendation')}</h2>
-          <blockquote>
-            “{plain(reco.text)}”
-            <footer>
-              — {reco.author}, {reco.role}
-              {reco.company && t(` en ${reco.company}`, ` at ${reco.company}`)}
-            </footer>
-          </blockquote>
+          <h2>
+            {recommendations.length > 1 ? t('Recomendaciones', 'Recommendations') : t('Recomendación', 'Recommendation')}
+          </h2>
+          {recommendations.map((reco) => (
+            <blockquote key={reco.author}>
+              “{plain(reco.text)}”
+              <footer>
+                — {reco.author}, {reco.role}
+                {reco.company && t(` en ${reco.company}`, ` at ${reco.company}`)}
+              </footer>
+            </blockquote>
+          ))}
         </section>
       )}
 
