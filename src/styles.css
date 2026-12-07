@@ -6676,6 +6676,10 @@ main:focus {
     color: #333;
   }
 
+  .print-cv blockquote + blockquote {
+    margin-top: 2.5mm;
+  }
+
   .print-cv blockquote footer {
     margin-top: 1mm;
     font-style: normal;

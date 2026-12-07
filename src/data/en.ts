@@ -138,6 +138,16 @@ export const enAwards: Record<string, Partial<Award>> = {
 
 /** Clave: autor. La carta original está en español; esto es una traducción. */
 export const enRecommendations: Record<string, Partial<Recommendation>> = {
+  'Antonio Maymó Dickman': {
+    role: 'Deputy Director',
+    text: 'During this period, Mr. Martínez has shown, among other things, a **positive attitude**, **excellent rapport with his colleagues**, a **high level of punctuality and respect for internal rules**, and **full willingness towards the tasks** assigned to him, as well as helping to maintain the good atmosphere that prevails in our company.',
+    highlights: ['Positive attitude', 'Excellent rapport with the team', 'Punctuality and respect for rules', 'Full willingness'],
+    fullText: [
+      'I hereby certify that Mr. Adrián Martínez Medina was employed at Dynasoft Dev Studio, of which I am Deputy Director, from 1 June 2026 to 27 November 2026, working as a Programmer/Developer.',
+      'During this period, Mr. Martínez has shown, among other things, a positive attitude, excellent rapport with his colleagues, a high level of punctuality and respect for internal rules, and full willingness towards the tasks assigned to him, as well as helping to maintain the good atmosphere that prevails in our company.',
+      'For this reason, I give him my recommendation for any selection process he may wish to apply for, and I am available to discuss our experience with Mr. Martínez first-hand.',
+    ],
+  },
   'Rebeca Pérez': {
     role: 'IT Consultant',
     text: 'During that time he not only showed a **proactive attitude** focused on improving his skills, but also **great resilience in resolving conflicts**. Adrián Martínez has always shown a **commitment to improving, training and keeping his knowledge up to date**.',
