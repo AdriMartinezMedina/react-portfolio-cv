@@ -13,7 +13,7 @@ confirmación entre fases; solo para si algo es irreversible y no está cubierto
   las cifras de `src/data/quality.json`.
 - Calidad: tests con Vitest, Lighthouse en cada PR (workflow *Quality*: accesibilidad, buenas prácticas y SEO ≥ 95;
   rendimiento móvil ≥ 80).
-- Producción: GitHub Pages, <https://adrimartinezmedina.github.io/react-portfolio-cv/>, desde `master`.
+- Producción: GitHub Pages, <https://adrianmartinezmedina.dev/>, desde `master`.
 
 # OBJETIVO
 Rediseñar TODA la web en escritorio (1440px), tablet (834px) y móvil (390px). Para ello:
@@ -34,7 +34,7 @@ Rediseñar TODA la web en escritorio (1440px), tablet (834px) y móvil (390px). 
 # FASE 1: Análisis (sin tocar código)
 1. Lee README, CONTRIBUTING, docs/ARQUITECTURA.md, docs/FUNCIONALIDADES.md, docs/TECNOLOGIAS.md, `vite.config.ts`,
    `src/styles.css`, `src/App.tsx` y los componentes.
-2. Arranca la web (`npm run dev`, <http://localhost:5173/react-portfolio-cv/>).
+2. Arranca la web (`npm run dev`, <http://localhost:5173/>).
 3. Con un script de Playwright en `scripts/screenshots.mjs` (reutilizable después; añade `playwright` como
    devDependency y justifícalo en el PR), captura cada sección y la página completa × 3 viewports × claro/oscuro × es/en,
    más la vista de impresión en PDF. Guárdalas en `docs/capturas/before/`.

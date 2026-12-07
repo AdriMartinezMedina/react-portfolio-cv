@@ -51,7 +51,7 @@ export function initials(name: string): string {
 
 /**
  * Convierte rutas de /public ('/avatar.jpg') en rutas válidas con la base de Vite
- * (necesario en GitHub Pages, donde la web vive en /react-portfolio-cv/).
+ * (hoy '/', con dominio propio; sin él, en GitHub Pages la web viviría en /react-portfolio-cv/).
  * Las URLs externas (https://...) se devuelven sin cambios.
  */
 export function asset(path: string): string {

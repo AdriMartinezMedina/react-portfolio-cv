@@ -17,7 +17,7 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const PORT = 4179;
-const URL = `http://localhost:${PORT}/react-portfolio-cv/?lang=es`;
+const URL = `http://localhost:${PORT}/?lang=es`;
 const tmp = mkdtempSync(join(tmpdir(), 'quality-'));
 const run = (cmd) => execSync(cmd, { stdio: 'inherit', shell: true });
 

@@ -51,7 +51,7 @@ docs/                   Esta documentación
   secciones. Antes de saltar a una sección se desactiva `content-visibility` (`renderAllSections`) para que la
   posición de destino se calcule con las alturas reales.
 - **Rutas de `public/` independientes de dónde se publique.** En los datos se escriben como `/projects/x.jpg` y
-  `asset()` les añade la base de Vite (`/react-portfolio-cv/` en GitHub Pages).
+  `asset()` les añade la base de Vite (`/` con el dominio propio; sería `/react-portfolio-cv/` sin él).
 - **Datos en directo solo cuando hacen falta.** La fecha del último cambio de cada proyecto se pide a GitHub cuando
   la tarjeta se acerca a la pantalla, se guarda en `sessionStorage` y, si falla, simplemente no se muestra.
 - **Formulario de contacto sin servidor.** Prepara un email con `mailto:` (asunto según el motivo) y guarda el
