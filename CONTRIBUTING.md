@@ -132,5 +132,5 @@ de `master` a `develop`.
 
 | Rama | Resultado |
 |---|---|
-| `master` | **Producción** en GitHub Pages: [adrimartinezmedina.github.io/react-portfolio-cv](https://adrimartinezmedina.github.io/react-portfolio-cv/) (workflow *Deploy*; el entorno `github-pages` solo admite `master`) |
+| `master` | **Producción** en GitHub Pages: [adrianmartinezmedina.dev](https://adrianmartinezmedina.dev/) (workflow *Deploy*; el entorno `github-pages` solo admite `master`) |
 | `develop`, `feature/*`, `release/*` | No se publican. Pasan el workflow *Quality* (tests, build y Lighthouse) |

@@ -3,7 +3,7 @@
 [![Deploy](https://github.com/AdriMartinezMedina/react-portfolio-cv/actions/workflows/deploy.yml/badge.svg)](https://github.com/AdriMartinezMedina/react-portfolio-cv/actions/workflows/deploy.yml)
 [![Quality](https://github.com/AdriMartinezMedina/react-portfolio-cv/actions/workflows/quality.yml/badge.svg)](https://github.com/AdriMartinezMedina/react-portfolio-cv/actions/workflows/quality.yml)
 
-🌐 **[adrimartinezmedina.github.io/react-portfolio-cv](https://adrimartinezmedina.github.io/react-portfolio-cv/)** · [English version](https://adrimartinezmedina.github.io/react-portfolio-cv/?lang=en) · [Cómo está hecha](https://adrimartinezmedina.github.io/react-portfolio-cv/#como-esta-hecha)
+🌐 **[adrianmartinezmedina.dev](https://adrianmartinezmedina.dev/)** · [English version](https://adrianmartinezmedina.dev/?lang=en) · [Cómo está hecha](https://adrianmartinezmedina.dev/#como-esta-hecha)
 
 Web personal hecha con **React + TypeScript + Vite** que funciona como CV online y portfolio de proyectos.
 
@@ -88,8 +88,8 @@ Los filtros por tecnología se generan automáticamente a partir de los `tags`.
 
 ## Despliegue (GitHub Pages)
 
-La web se publica automáticamente en **https://adrimartinezmedina.github.io/react-portfolio-cv/** cada vez que se publica una versión en `master` (workflow en `.github/workflows/deploy.yml`; ver [CONTRIBUTING.md](./CONTRIBUTING.md)). Puedes seguir el progreso en la pestaña **Actions** del repositorio.
+La web se publica automáticamente en **https://adrianmartinezmedina.dev/** cada vez que se publica una versión en `master` (workflow en `.github/workflows/deploy.yml`; ver [CONTRIBUTING.md](./CONTRIBUTING.md)). Puedes seguir el progreso en la pestaña **Actions** del repositorio.
 
-- Las rutas a archivos de `public/` en los datos (`/avatar.jpg`, `/cv.pdf`, `/projects/...`) se escriben empezando por `/`; la web les añade el prefijo `/react-portfolio-cv/` automáticamente.
+- Las rutas a archivos de `public/` en los datos (`/avatar.jpg`, `/cv.pdf`, `/projects/...`) se escriben empezando por `/`; la web les añade la base de Vite automáticamente (hoy `/`, con el dominio propio).
 - Si cambias el nombre del repositorio, actualiza `base` en `vite.config.ts`.
 - Si más adelante usas un dominio propio o Vercel/Netlify, pon `base: '/'`.
