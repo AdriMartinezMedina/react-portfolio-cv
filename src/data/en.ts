@@ -95,7 +95,25 @@ export const enExperience: Record<string, Partial<Experience>> = {
   'Soft Line Informática': {
     role: 'Application Developer',
     description:
-      'Development in Java and PHP of the applications the company supplies to its clients, plus fixes and maintenance of those applications.',
+      'Development in WinDev and PHP of the applications the company supplies to its clients, plus fixes and maintenance of those applications.',
+    caseStudy: {
+      title: 'Maintaining, improving and connecting a live ERP',
+      metric: { value: '4+ years', label: 'maintaining and improving FACT LINE' },
+      context:
+        'Soft Line Informática, founded in Palma in 1989, is the technology provider for many small and medium businesses in the Balearic Islands. Its main product is FACT LINE, an in-house multi-company, multi-user ERP for invoicing, sales, warehouse and financial control, used mostly by wholesale distributors. It is the core that the rest of its software connects to: accounting, POS, advanced warehouse management, online stores and mobile apps.',
+      challenge:
+        'Clients invoice, collect payments and run their warehouses with FACT LINE every day, so the software cannot stop. Even so, it has to keep growing, adapt to regulatory changes and work with the third-party software each company uses.',
+      actions: [
+        'I was in charge of maintaining FACT LINE, built in WinDev with WLanguage: fixing issues in the live software.',
+        'I built improvements and new features for the ERP in WLanguage and PHP.',
+        'I built connectors between FACT LINE and PrestaShop, Gesmesa and other online stores and services.',
+        "I managed the department's APIs, which fed the connectors and third-party software with the data created and managed in FACT LINE.",
+      ],
+      results: [
+        'FACT LINE kept running and improving for its clients throughout my more than four years on the team.',
+        "Through the connectors and APIs, the data created and managed in FACT LINE reached clients' online stores and third-party services.",
+      ],
+    },
   },
   'Refineria Web': {
     role: 'Web Developer',
