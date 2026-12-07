@@ -2,7 +2,7 @@
 
 ## GitHub Pages
 
-La web se publica en **https://adrimartinezmedina.github.io/react-portfolio-cv/** con el workflow
+La web se publica en **https://adrianmartinezmedina.dev/** (dominio propio sobre GitHub Pages) con el workflow
 [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml):
 
 1. Se ejecuta en cada push a **`master`** (es decir, al publicar una versión; ver [CONTRIBUTING.md](../CONTRIBUTING.md))
@@ -16,10 +16,17 @@ La web se publica en **https://adrimartinezmedina.github.io/react-portfolio-cv/*
 
 ## Configuración
 
-- `base: '/react-portfolio-cv/'` en [`vite.config.ts`](../vite.config.ts): la web vive en una subcarpeta del dominio
-  de GitHub Pages. Si se cambia el nombre del repositorio hay que actualizarla; con un dominio propio, Vercel o
-  Netlify, `base: '/'`.
-- En el repositorio, *Settings → Pages → Source*: **GitHub Actions**.
+- `base: '/'` en [`vite.config.ts`](../vite.config.ts): con el dominio propio la web vive en la raíz. Sin él,
+  GitHub Pages la serviría en `https://adrimartinezmedina.github.io/react-portfolio-cv/` y habría que volver a
+  `base: '/react-portfolio-cv/'`.
+- En el repositorio, *Settings → Pages → Source*: **GitHub Actions**, y *Custom domain*:
+  `adrianmartinezmedina.dev` con **Enforce HTTPS**. La antigua dirección de `github.io` redirige al dominio.
+- Dominio comprado en **Vercel** (equipo `amm-devs`), que gestiona su DNS:
+  - Raíz: registros `A` a `185.199.108.153`, `.109.153`, `.110.153` y `.111.153`, y `AAAA` a
+    `2606:50c0:8000::153` … `8003::153` (los servidores de GitHub Pages).
+  - `www`: `CNAME` a `adrimartinezmedina.github.io` (GitHub redirige `www` a la raíz).
+  - El resto de subdominios sigue en Vercel (registro `*` por defecto), para publicar ahí las demos de los
+    proyectos, p. ej. `legato.adrianmartinezmedina.dev`.
 - No hay variables de entorno ni secretos: es una web estática.
 - `__BUILD_DATE__` (mes de la build) se inyecta al compilar y aparece en el pie.
 
@@ -27,7 +34,7 @@ La web se publica en **https://adrimartinezmedina.github.io/react-portfolio-cv/*
 
 ```bash
 npm run build
-npm run preview   # http://localhost:4173/react-portfolio-cv/
+npm run preview   # http://localhost:4173/
 ```
 
 ## Capturas de los proyectos
