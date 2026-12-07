@@ -134,8 +134,26 @@ export const experience: Experience[] = [
     end: '2025-11',
     location: 'Palma de Mallorca',
     description:
-      'Desarrollo en Java y PHP de las aplicaciones que la empresa suministra a sus clientes, así como correcciones y mantenimiento de dichas aplicaciones.',
-    tech: ['Java', 'PHP'],
+      'Desarrollo en WinDev y PHP de las aplicaciones que la empresa suministra a sus clientes, así como correcciones y mantenimiento de dichas aplicaciones.',
+    tech: ['WinDev', 'WLanguage', 'PHP'],
+    caseStudy: {
+      title: 'Mantener, mejorar y conectar un ERP en producción',
+      metric: { value: '+4 años', label: 'manteniendo y mejorando FACT LINE' },
+      context:
+        'Soft Line Informática, fundada en Palma en 1989, es el proveedor tecnológico de muchas pymes de Baleares. Su producto principal es FACT LINE, un ERP propio de facturación, gestión comercial, almacén y control financiero, multiempresa y multiusuario, que usan sobre todo distribuidoras mayoristas. Es el núcleo al que se conectan el resto de sus programas: contabilidad, TPV, almacén avanzado, tiendas online y apps móviles.',
+      challenge:
+        'Los clientes facturan, cobran y gestionan su almacén con FACT LINE cada día, así que el programa no puede pararse. Aun así tiene que seguir creciendo, adaptarse a los cambios normativos y entenderse con los programas de terceros que usa cada empresa.',
+      actions: [
+        'Me encargué del mantenimiento de FACT LINE, desarrollado en WinDev con WLanguage: corrección de incidencias sobre el programa en producción.',
+        'Desarrollé mejoras y nuevas funcionalidades para el ERP en WLanguage y PHP.',
+        'Creé conectores de FACT LINE con PrestaShop, Gesmesa y otras tiendas online y servicios.',
+        'Gestioné las API del departamento, que alimentaban los conectores y los programas de terceros con los datos creados y gestionados en FACT LINE.',
+      ],
+      results: [
+        'FACT LINE siguió funcionando y mejorando para sus clientes durante los más de cuatro años que estuve en el equipo.',
+        'Los datos creados y gestionados en FACT LINE llegaban, a través de los conectores y las API, a las tiendas online y servicios de terceros de los clientes.',
+      ],
+    },
   },
   {
     company: 'Refineria Web',
@@ -231,7 +249,7 @@ export const skills: SkillGroup[] = [
   {
     category: 'Lenguajes',
     icon: 'code',
-    items: ['Java', 'PHP', 'C#', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'SCSS / SASS', 'Kotlin'],
+    items: ['Java', 'PHP', 'C#', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'SCSS / SASS', 'Kotlin', 'WLanguage'],
   },
   {
     category: 'Frameworks y CMS',
