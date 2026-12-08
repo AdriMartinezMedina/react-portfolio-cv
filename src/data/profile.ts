@@ -125,7 +125,26 @@ export const experience: Experience[] = [
     achievements: [
       'Trabajo en el producto principal: un motor de búsqueda y reserva de vuelos, viajes, coches y hoteles, con inteligencia artificial integrada.',
     ],
-    tech: ['Java', 'Kotlin', 'Full stack', 'IA'],
+    tech: ['Java', 'Kotlin', 'Spring', 'SQL', 'XHTML', 'CSS', 'Full stack', 'IA'],
+    caseStudy: {
+      title: 'Estabilizar un motor de reservas multicomponente en producción',
+      metric: { value: '3', label: 'verticales del motor: vuelos, hoteles y coches' },
+      context:
+        'Travel Compositor es una empresa TravelTech de Palma que desarrolla un motor de reservas de paquetes dinámicos: en una sola reserva se combinan vuelos, hoteles, coches, traslados, actividades y seguros. Vende su plataforma SaaS B2B a touroperadores, agencias de viajes y agencias online de más de 50 países, y desde 2023 forma parte del grupo europeo Travelsoft. Formé parte del equipo full stack que trabaja sobre el núcleo del producto: el motor de búsqueda y reservas.',
+      challenge:
+        'En un motor de reservas multicomponente conviven varias verticales con reglas de negocio complejas en tiempo real, sobre una plataforma en producción con mucha concurrencia. Tenía que aterrizar en una base de código extensa y crítica para el negocio, diagnosticar errores complejos en producción y mejorar los flujos de búsqueda y reserva sin provocar regresiones en los entornos de los clientes.',
+      actions: [
+        'Depuré y corregí errores en la lógica de búsqueda, filtrado y visualización de resultados de vuelos, hoteles y alquiler de coches.',
+        'Ajusté la confirmación y la gestión de estados del flujo de reserva para que el cierre de las reservas fuera más fiable.',
+        'Mejoré las vistas del flujo de usuario y módulos del BackOffice.',
+        'Corregí inconsistencias en el tratamiento de los datos y en las consultas entre el motor y la base de datos.',
+      ],
+      results: [
+        'Menos incidencias recurrentes en las verticales de vuelos, hoteles y coches, y menos bloqueos en los momentos críticos de la compra.',
+        'Búsquedas y confirmaciones más estables y predecibles para las agencias y los usuarios finales.',
+        'Código más limpio y estable en las partes que toqué, más fácil de evolucionar para el equipo.',
+      ],
+    },
   },
   {
     company: 'Soft Line Informática',
