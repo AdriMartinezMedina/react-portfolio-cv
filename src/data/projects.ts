@@ -69,14 +69,14 @@ export const projects: Project[] = [
     highlights: [
       'Calendarios con roles e invitaciones, 4 vistas y eventos recurrentes con excepciones.',
       'Turnos con plantillas y ciclos, eventos privados, buscador de huecos comunes y planes con votación.',
-      'Drizzle ORM sobre Postgres o PGlite, autenticación con sesiones, CSRF, límites de peticiones y validación con Zod.',
-      'Design system propio en claro y oscuro, auditado con axe (WCAG 2.1 AA); 280 tests unitarios y 136 e2e, Git Flow con CI y demo en Vercel.',
+      'Cuentas con email o Google (Apple preparado), Drizzle ORM sobre Postgres o PGlite, CSRF, límites de peticiones y validación con Zod.',
+      'Design system propio con temas a elegir (claro/oscuro, 8 acentos, colores por persona o categoría), auditado con axe (WCAG 2.1 AA); 299 tests unitarios y 146 e2e, Git Flow con CI y versión estable 1.0 en Vercel.',
     ],
     tags: ['Nuxt', 'TypeScript', 'PostgreSQL', 'Drizzle', 'PWA'],
     repoUrl: 'https://github.com/AdriMartinezMedina/nuxt-calendar',
     demoUrl: 'https://calendar.adrianmartinezmedina.dev',
     date: '2026-12',
-    status: 'en desarrollo',
+    status: 'completado',
   },
   {
     id: 'coachhub',
