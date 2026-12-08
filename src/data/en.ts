@@ -90,7 +90,26 @@ export const enExperience: Record<string, Partial<Experience>> = {
     achievements: [
       'Worked on the main product: a search and booking engine for flights, trips, cars and hotels, with built-in artificial intelligence.',
     ],
-    tech: ['Java', 'Kotlin', 'Full stack', 'AI'],
+    tech: ['Java', 'Kotlin', 'Spring', 'SQL', 'XHTML', 'CSS', 'Full stack', 'AI'],
+    caseStudy: {
+      title: 'Stabilising a live multi-component booking engine',
+      metric: { value: '3', label: 'engine verticals: flights, hotels and cars' },
+      context:
+        'Travel Compositor is a TravelTech company in Palma that builds a dynamic packaging booking engine: a single booking can combine flights, hotels, cars, transfers, activities and insurance. It sells its B2B SaaS platform to tour operators, travel agencies and online travel agencies in more than 50 countries, and since 2023 it has been part of the European Travelsoft group. I was on the full-stack team working on the core of the product: the search and booking engine.',
+      challenge:
+        'In a multi-component booking engine, several verticals with complex real-time business rules live side by side, on a live platform with high concurrency. I had to get up to speed with a large, business-critical codebase, diagnose complex production bugs and improve the search and booking flows without causing regressions in client environments.',
+      actions: [
+        'I debugged and fixed issues in the search, filtering and results display logic for flights, hotels and car rental.',
+        'I adjusted confirmation and state handling in the booking flow so that bookings closed more reliably.',
+        'I improved views in the user flow and BackOffice modules.',
+        'I fixed inconsistencies in data handling and in the queries between the engine and the database.',
+      ],
+      results: [
+        'Fewer recurring issues in the flight, hotel and car verticals, and fewer blockages at critical points of the purchase.',
+        'More stable and predictable searches and confirmations for agencies and end users.',
+        'Cleaner, more stable code in the areas I worked on, easier for the team to evolve.',
+      ],
+    },
   },
   'Soft Line Informática': {
     role: 'Application Developer',
