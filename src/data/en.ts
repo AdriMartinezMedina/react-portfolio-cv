@@ -47,7 +47,7 @@ export const enProfile: Partial<Profile> = {
       icon: 'zap',
       title: 'Problem solver',
       text: 'I tackle problems methodically and thoroughly until I find the solution.',
-      proof: { label: 'See case study', href: '#caso-grupo-dynasoft' },
+      proof: { label: 'See case study', href: '#caso-soft-line-informatica' },
     },
   ],
   availability: 'Available immediately',
