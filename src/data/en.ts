@@ -269,8 +269,8 @@ export const enProjects: Record<string, Partial<Project>> = {
     highlights: [
       'Calendars with roles and invitations, 4 views and recurring events with exceptions.',
       'Shifts with templates and cycles, private events, a common free-time finder and plans with voting.',
-      'Drizzle ORM on Postgres or PGlite, session auth, CSRF protection, rate limiting and Zod validation.',
-      'Custom light and dark design system audited with axe (WCAG 2.1 AA); 280 unit and 136 e2e tests, Git Flow with CI and a live demo on Vercel.',
+      'Email or Google sign-in (Apple ready), Drizzle ORM on Postgres or PGlite, CSRF protection, rate limiting and Zod validation.',
+      'Custom design system with user-selectable themes (light/dark, 8 accents, colors by person or category), audited with axe (WCAG 2.1 AA); 299 unit and 146 e2e tests, Git Flow with CI and a stable 1.0 release on Vercel.',
     ],
   },
   coachhub: {
